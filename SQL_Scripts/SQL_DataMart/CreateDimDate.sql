@@ -12,7 +12,8 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'DimDate')
 		[DayNumberOfMonth] [tinyint] NOT NULL,
 		[DayNumberOfWeek] [tinyint] NOT NULL,
 		[DayOfWeek] [nvarchar](10) NOT NULL,
-		[Weekend] [nvarchar](3) NOT NULL
+		[Weekend] [nvarchar](3) NOT NULL,
+		[Season] [nvarchar](6) NOT NULL
 	 CONSTRAINT [PK_DimDate] PRIMARY KEY CLUSTERED 
 	(
 		[DateKey] ASC

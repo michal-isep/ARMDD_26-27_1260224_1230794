@@ -7,7 +7,6 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'FactSales')
 		[EmployeeKey] [int] NOT NULL,
 		[SupplierKey] [int] NOT NULL,
 		[DateKey] [int] NOT NULL,
-		[TimeKey] [int] NOT NULL,
 		[CurrencyKey] [int] NOT NULL,
 		[Quantity] [numeric](14,4) NOT NULL,
 		[UnitPriceOriginalCurrency] [numeric](19,6) NOT NULL,
@@ -23,6 +22,12 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'FactSales')
 	 CONSTRAINT [PK_FactSales] PRIMARY KEY CLUSTERED 
 	(
 		[InvoiceID] ASC,
-		[InvoiceLineID] ASC
+		[InvoiceLineID] ASC,
+		[CustomerKey] ASC,
+		[ProductKey] ASC,
+		[EmployeeKey] ASC,
+		[SupplierKey] ASC,
+		[DateKey] ASC,
+		[CurrencyKey] ASC
 	)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
 	) ON [PRIMARY]
