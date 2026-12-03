@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="master"
+  DTS:DTSID="{0A79D58B-E196-455D-B2FD-B90994D1BE11}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-MoreRhythm_ETL-{0A79D58B-E196-455D-B2FD-B90994D1BE11}localhost.master1;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
