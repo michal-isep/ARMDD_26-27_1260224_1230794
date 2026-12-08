@@ -86,7 +86,7 @@
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{0A79D58B-E196-455D-B2FD-B90994D1BE11}"
-              SQLTask:SqlStatementSource="IF DB_ID(@DBName) IS NULL EXEC('CREATE DATABASE [' + @DBName + ']')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              SQLTask:SqlStatementSource="IF DB_ID(@DBName) IS NULL EXEC('CREATE DATABASE [' + @DBName + '] COLLATE Latin1_General_CI_AS')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="@DBName"
                 SQLTask:DtsVariableName="$Project::DataMartDBName"
@@ -110,7 +110,7 @@
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{0A79D58B-E196-455D-B2FD-B90994D1BE11}"
-              SQLTask:SqlStatementSource="IF DB_ID(@DBName) IS NULL EXEC('CREATE DATABASE [' + @DBName + ']')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              SQLTask:SqlStatementSource="IF DB_ID(@DBName) IS NULL EXEC('CREATE DATABASE [' + @DBName + '] COLLATE Latin1_General_CI_AS')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="@DBName"
                 SQLTask:DtsVariableName="$Project::StagingAreaDBName"
