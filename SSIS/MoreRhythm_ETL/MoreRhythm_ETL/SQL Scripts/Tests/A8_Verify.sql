@@ -2,7 +2,7 @@
 USE MoreRhythm_StagingArea;
 
 -- 1. Run log: RowsExtracted = RowsLoaded + RowsRejected
-SELECT TOP 5 RunID, Status, RowsExtracted, RowsRejected, RowsLoaded, StartTime, EndTime
+SELECT TOP 2 RunID, Status, RowsExtracted, RowsRejected, RowsLoaded, StartTime, EndTime
 FROM dbo.etl_RunLog ORDER BY RunID DESC;
 
 -- 2. Rejected rows (REJECT): expected Z001 and CORSR with rule P01
