@@ -18,7 +18,10 @@ SELECT  c.number                                                      AS Custome
         CAST(c.days_pay_invoices AS NUMERIC(3,0))                     AS DaysToPay,
         CAST(NULLIF(LTRIM(RTRIM(c.BBAN)), '') AS VARCHAR(28))         AS BBAN,
         CAST(CAST(c.create_date AS datetime) + CAST(c.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
-        CAST(CAST(c.last_update_date AS datetime) + CAST(c.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt
+        CAST(CAST(c.last_update_date AS datetime) + CAST(c.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt,
+        -- A8: reject rule (NULL = valid row, otherwise the row goes to stg_CustomersDQP)
+        CAST(CASE WHEN NULLIF(LTRIM(RTRIM(c.name)), '') IS NULL
+                  THEN N'C01: customer name is missing' END AS NVARCHAR(200)) AS DQP
 FROM    dbo.customers c
 LEFT JOIN dbo.zones z ON z.code = c.zone
 WHERE   CAST(CAST(c.last_update_date AS datetime) + CAST(c.last_update_time AS datetime) AS datetime2(0)) > ?
