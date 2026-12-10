@@ -1,0 +1,23 @@
+# Part 2 screenshots (Person A)
+
+Save each screenshot here with exactly this file name. `Documentation/Part2_Report_PersonA.md` already links to them.
+
+| File | Figure | What to capture |
+|---|---|---|
+| `a6_project_params.png` | 1 | Visual Studio: `Project.params` open, all 6 parameters visible |
+| `a6_solution_explorer.png` | 2 | Solution Explorer: Connection Managers (4) and SSIS Packages (5) expanded |
+| `a6_master_package.png` | 3 | `Data Mart ETL Package` after F5, everything green |
+| `a6_foreach_settings.png` | 4 | Double-click `Foreach SA Create Table Script` → Collection page (Foreach File Enumerator, `*.sql`, Directory expression) |
+| `a6_databases.png` | 5 | SSMS Object Explorer: Tables of `MoreRhythm_StagingArea` (15) and `MoreRhythm_DataMart` (8) |
+| `a7_control_flow.png` | 6 | `Load Staging Area` Control Flow after a run, all 11 tasks green |
+| `a7_dataflow_invoice_lines.png` | 7 | Data Flow tab → `Extract Invoice Lines` during/after the 1st run, "93 rows" on the arrows |
+| `a7_source_parameters.png` | 8 | `Extract Invoice Lines` → OLE DB Source → Parameters… (Parameter0, Parameter1) |
+| `a7_run1_counts.png` | 10 | SSMS: row count query after the 1st run (26, 65, 14, 6, 37, 93) |
+| `a7_run2_counts.png` | 11 | SSMS: same query after the 2nd run (all 0) |
+| `a7_watermarks_runlog.png` | 12 | SSMS: `SELECT * FROM etl_LoadControl` and `SELECT * FROM etl_RunLog ORDER BY RunID DESC` |
+| `a7_onerror_handler.png` | 9 | Event Handlers tab: Executable `Load Staging Area`, Event handler `OnError`, task `Mark Run Failed` |
+| `a8_control_flow.png` | 13 | `Load Staging Area` Control Flow after a run, all 12 tasks green (with `Cleanse Staging`) |
+| `a8_dataflow_products.png` | 14 | Data Flow tab → `Extract Products` during/after the 1st run: 67 rows in, `Valid` 65, `Rejected` 2 |
+| `a8_conditional_split.png` | 15 | `Extract Products` → double-click `Check DQP`: output `Rejected`, condition `!ISNULL(DQP)`, default output `Valid` |
+| `a8_verify_results.png` | 16 | SSMS: whole result of `SQL Scripts/Tests/A8_Verify.sql` after the 1st run (saved) |
+| `a8_verify_run2.png` | 17 | SSMS: `A8_Verify.sql` after the 2nd run: run log 0 / 243, DQP still 2 rows (saved) |
