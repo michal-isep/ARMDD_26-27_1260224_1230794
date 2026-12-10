@@ -7583,6 +7583,51 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TaxNumber]"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[TaxNumber]" />
                     <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Phone]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Phone"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mobile]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Mobile"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobile]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ContactName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ContactName"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactName]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ContactPosition]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="ContactPosition"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactPosition]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Address"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]" />
+                    <inputColumn
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="43"
@@ -7632,6 +7677,13 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       cachedName="Nationality"
                       externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nationality]"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nationality]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PaymentTerms]"
+                      cachedDataType="numeric"
+                      cachedName="PaymentTerms"
+                      cachedPrecision="3"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTerms]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]" />
                     <inputColumn
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
                       cachedDataType="dbTimeStamp2"
@@ -7717,6 +7769,44 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
                       dataType="i4"
                       name="RunID" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ContactName" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      name="ContactPosition" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      name="Address" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTerms]"
+                      dataType="numeric"
+                      name="PaymentTerms"
+                      precision="3" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -7773,6 +7863,12 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  CAST(s.number AS NUMERIC(10,0))                            AS SupplierID,
         CAST(LTRIM(RTRIM(s.name)) AS NVARCHAR(55))                 AS SupplierName,
         CAST(NULLIF(LTRIM(RTRIM(s.taxpayer_number)), '') AS VARCHAR(20)) AS TaxNumber,
+        CAST(NULLIF(LTRIM(RTRIM(s.phone)), '') AS VARCHAR(60))     AS Phone,
+        CAST(NULLIF(LTRIM(RTRIM(s.mobile)), '') AS VARCHAR(45))    AS Mobile,
+        CAST(NULLIF(LTRIM(RTRIM(s.email)), '') AS VARCHAR(45))     AS Email,
+        CAST(NULLIF(LTRIM(RTRIM(s.contact)), '') AS NVARCHAR(30))  AS ContactName,
+        CAST(NULLIF(LTRIM(RTRIM(s.contact_position)), '') AS NVARCHAR(15)) AS ContactPosition,
+        CAST(NULLIF(LTRIM(RTRIM(s.address)), '') AS NVARCHAR(55))  AS Address,
         CAST(NULLIF(LTRIM(RTRIM(s.city)), '') AS NVARCHAR(43))     AS City,
         CAST(LEFT(LTRIM(s.zip_code), CHARINDEX(' ', LTRIM(s.zip_code) + ' ') - 1) AS VARCHAR(10)) AS ZipCode,
         CAST(CASE WHEN z.zone LIKE 'Espanha%' THEN 'Espanha' WHEN s.zone IS NULL THEN NULL ELSE 'Portugal' END AS NVARCHAR(30)) AS Country,
@@ -7780,6 +7876,7 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
         CAST(LTRIM(RTRIM(z.zone)) AS NVARCHAR(50))                 AS ZoneName,
         CAST(NULLIF(LTRIM(RTRIM(s.type)), '') AS NVARCHAR(20))     AS SupplierType,
         CAST(NULLIF(LTRIM(RTRIM(s.nationality)), '') AS NVARCHAR(20)) AS Nationality,
+        CAST(s.days_pay_invoices AS NUMERIC(3,0))                  AS PaymentTerms,
         CAST(CAST(s.create_date AS datetime) + CAST(s.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
         CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt
 FROM    dbo.suplliers s
@@ -7850,6 +7947,69 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[TaxNumber]"
                       name="TaxNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      length="60"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]"
+                      name="Phone"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobile]"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]"
+                      name="Mobile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      name="Email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      length="30"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      name="ContactName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactPosition]"
+                      length="15"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]"
+                      name="ContactPosition"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]"
+                      name="Address"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
@@ -7923,6 +8083,16 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       name="Nationality"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaymentTerms]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]"
+                      name="PaymentTerms"
+                      precision="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
@@ -7960,6 +8130,39 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       name="TaxNumber" />
                     <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ContactName" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      name="ContactPosition" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      name="Address" />
+                    <externalMetadataColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       dataType="wstr"
                       length="43"
@@ -7996,6 +8199,11 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       name="Nationality" />
                     <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaymentTerms]"
+                      dataType="numeric"
+                      name="PaymentTerms"
+                      precision="3" />
+                    <externalMetadataColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
                       dataType="dbTimeStamp2"
                       name="CreatedAt" />
@@ -8029,6 +8237,45 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TaxNumber]"
                       name="TaxNumber" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      name="Phone" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobile]"
+                      name="Mobile" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      name="Email" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      name="ContactName" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactPosition]"
+                      name="ContactPosition" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      name="Address" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
                       dataType="wstr"
@@ -8072,6 +8319,12 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nationality]"
                       name="Nationality" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaymentTerms]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaymentTerms]"
+                      name="PaymentTerms"
+                      precision="3" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp2"
