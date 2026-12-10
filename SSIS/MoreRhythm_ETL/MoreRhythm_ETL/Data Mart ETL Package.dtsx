@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Data Mart ETL Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{73C42CC8-C624-47E2-A13D-67D4B95D6F08}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{9DB5CF87-5C46-4A84-AD3D-D109CCA380AE}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -138,7 +138,7 @@
             <DTS:ObjectData>
               <ForEachFileEnumeratorProperties>
                 <FEFEProperty
-                  Folder="C:\Users\Admin\Documents\ISEP\ARMDD\SSIS\MoreRhythm_ETL\MoreRhythm_ETL\SQL Scripts\Data Mart" />
+                  Folder="C:\Users\moale\Desktop\mestrado\ARMDD\trabalho pratico part2\SSIS\MoreRhythm_ETL\MoreRhythm_ETL\SQL Scripts\Data Mart" />
                 <FEFEProperty
                   FileSpec="*.sql" />
                 <FEFEProperty
@@ -196,7 +196,7 @@
             <DTS:ObjectData>
               <ForEachFileEnumeratorProperties>
                 <FEFEProperty
-                  Folder="C:\Users\Admin\Documents\ISEP\ARMDD\SSIS\MoreRhythm_ETL\MoreRhythm_ETL\SQL Scripts\Staging Area" />
+                  Folder="C:\Users\moale\Desktop\mestrado\ARMDD\trabalho pratico part2\SSIS\MoreRhythm_ETL\MoreRhythm_ETL\SQL Scripts\Staging Area" />
                 <FEFEProperty
                   FileSpec="*.sql" />
                 <FEFEProperty
@@ -372,24 +372,13 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="220,41.6"
-          Id="Package\Create DBs\Create Staging Area Database"
-          TopLeft="5.5,5.50000000000007" />
-        <NodeLayout
           Size="206.4,41.6"
           Id="Package\Create DBs\Create Data Mart Database"
           TopLeft="379.071429366664,8.45294126293861" />
         <NodeLayout
-          Size="160.8,41.6"
-          Id="Package\Create DBs\Foreach SA Create Table Script\Execute SA Script"
-          TopLeft="57.6571435657084,4.09411745133295" />
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="272.8,99.2"
-          Size="272.8,142.4"
-          Id="Package\Create DBs\Foreach SA Create Table Script"
-          TopLeft="7.85714295901806,113.541176302344" />
+          Size="220,41.6"
+          Id="Package\Create DBs\Create Staging Area Database"
+          TopLeft="5.5,5.50000000000007" />
         <NodeLayout
           Size="164,41.6"
           Id="Package\Create DBs\Foreach DM Create Table Script\Execute DM Script"
@@ -401,6 +390,17 @@
           Size="282.4,163.2"
           Id="Package\Create DBs\Foreach DM Create Table Script"
           TopLeft="343.571429387952,116.423529283068" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\Create DBs\Foreach SA Create Table Script\Execute SA Script"
+          TopLeft="57.6571435657084,4.09411745133295" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="272.8,99.2"
+          Size="272.8,142.4"
+          Id="Package\Create DBs\Foreach SA Create Table Script"
+          TopLeft="7.85714295901806,113.541176302344" />
         <EdgeLayout
           Id="Package\Create DBs.PrecedenceConstraints[Constraint]"
           TopLeft="483.521429377308,50.0529412629386">
@@ -473,13 +473,13 @@
           Id="Package\Load Facts"
           TopLeft="276.428572017015,733.105881933337" />
         <NodeLayout
-          Size="205.6,41.6"
-          Id="Package\Load Temporal Dimensions"
-          TopLeft="237.628571910578,571.235293844837" />
-        <NodeLayout
           Size="164.8,41.6"
           Id="Package\Load Staging Area"
           TopLeft="256.200000521541,493.235293913207" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Load Temporal Dimensions"
+          TopLeft="237.628571910578,571.235293844837" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="340.92857171367,443.352941240149">

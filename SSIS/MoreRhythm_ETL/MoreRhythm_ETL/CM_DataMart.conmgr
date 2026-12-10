@@ -11,6 +11,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=localhost;Initial Catalog=MoreRhythm_DataMart;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-MoreRhythm_ETL-{96567BC4-7892-4C3A-BCA5-419D23E8151B}localhost.master;Auto Translate=False;" />
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=MoreRhythm_DataMart;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MoreRhythm_ETL-{96567BC4-7892-4C3A-BCA5-419D23E8151B}localhost.master;Trust Server Certificate=True;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>
