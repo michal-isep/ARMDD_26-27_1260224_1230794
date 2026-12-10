@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="44"
-  DTS:VersionGUID="{AD30852F-92B1-47CF-9CBA-6AF215C93C6F}">
+  DTS:VersionBuild="45"
+  DTS:VersionGUID="{604A2D6A-6425-40D5-B8EA-8ADC7BB8FD4D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -4478,6 +4478,81 @@ WHERE [CustomerID] = ? AND [ExpiredDate] IS NULL</property>
               </outputs>
             </component>
             <component
+              refId="Package\Load DimEmployee\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployee\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployee\Derived Column.Inputs[Derived Column Input].Columns[ManagerName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ManagerName"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployee\Employee.Outputs[OLE DB Source Output].Columns[ManagerName]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL]([TRIM](#{Package\Load DimEmployee\Employee.Outputs[OLE DB Source Output].Columns[ManagerName]})) || [LEN]([TRIM](#{Package\Load DimEmployee\Employee.Outputs[OLE DB Source Output].Columns[ManagerName]})) == 0) ? "N/A" : [TRIM](#{Package\Load DimEmployee\Employee.Outputs[OLE DB Source Output].Columns[ManagerName]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(TRIM(ManagerName)) || LEN(TRIM(ManagerName)) == 0) ? "N/A" : TRIM(ManagerName)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimEmployee\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimEmployee\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load DimEmployee\Employee"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
@@ -6174,6 +6249,11 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
               name="Derived Column Output"
               startId="Package\Load DimEmployee\Set New Record Effective Date.Outputs[Derived Column Output]" />
             <path
+              refId="Package\Load DimEmployee.Paths[Derived Column Output2]"
+              endId="Package\Load DimEmployee\Data Conversion 1.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimEmployee\Derived Column.Outputs[Derived Column Output]" />
+            <path
               refId="Package\Load DimEmployee.Paths[Historical Attribute Inserts Output]"
               endId="Package\Load DimEmployee\Set Old Record Expired Date.Inputs[Derived Column Input]"
               name="Historical Attribute Inserts Output"
@@ -6190,7 +6270,7 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
               startId="Package\Load DimEmployee\Expire Old Record.Outputs[OLE DB Command Output]" />
             <path
               refId="Package\Load DimEmployee.Paths[OLE DB Source Output]"
-              endId="Package\Load DimEmployee\Data Conversion 1.Inputs[Data Conversion Input]"
+              endId="Package\Load DimEmployee\Derived Column.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
               startId="Package\Load DimEmployee\Employee.Outputs[OLE DB Source Output]" />
             <path
@@ -6232,41 +6312,37 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\Load DimCustomer\Expire Old Record"
-          TopLeft="77.2857144385272,532.123529237488" />
+          Size="155.2,41.6"
+          Id="Package\Load DimCustomer\Data Conversion"
+          TopLeft="236.507937011399,237.568627404804" />
         <NodeLayout
           Size="164.8,41.6"
           Id="Package\Load DimCustomer\Data Conversion 2"
           TopLeft="581.179139559173,163.960784287658" />
         <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Load DimCustomer\Expire Old Record"
+          TopLeft="77.2857144385272,532.123529237488" />
+        <NodeLayout
           Size="193.6,41.6"
           Id="Package\Load DimCustomer\Is CustomerName Valid?"
           TopLeft="215.30612290731,78.1519607175635" />
-        <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load DimCustomer\Update DimCustomer"
-          TopLeft="363.485714438527,430.523529237488" />
-        <NodeLayout
-          Size="208,41.6"
-          Id="Package\Load DimCustomer\Slowly Changing Dimension"
-          TopLeft="212.078571609894,326.055882181178" />
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\Load DimCustomer\CustomerDQP"
-          TopLeft="595.634921902872,235.857376078862" />
-        <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Load DimCustomer\Derived Column"
-          TopLeft="237.882653567615,168.050420022517" />
         <NodeLayout
           Size="120,41.6"
           Id="Package\Load DimCustomer\Union All"
           TopLeft="242.685714438527,633.723529237488" />
         <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Load DimCustomer\Derived Column"
+          TopLeft="237.882653567615,168.050420022517" />
+        <NodeLayout
           Size="164.8,41.6"
           Id="Package\Load DimCustomer\Data Conversion 1"
           TopLeft="216.89342449799,796.011203943003" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Load DimCustomer\Slowly Changing Dimension"
+          TopLeft="212.078571609894,326.055882181178" />
         <NodeLayout
           Size="212,41.6"
           Id="Package\Load DimCustomer\Set Old Record Expired Date"
@@ -6276,13 +6352,17 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
           Id="Package\Load DimCustomer\Customer"
           TopLeft="248.22857159659,0.584033617754365" />
         <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load DimCustomer\Update DimCustomer"
+          TopLeft="363.485714438527,430.523529237488" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Load DimCustomer\CustomerDQP"
+          TopLeft="595.634921902872,235.857376078862" />
+        <NodeLayout
           Size="194.4,41.6"
           Id="Package\Load DimCustomer\Insert into DimCustomer"
           TopLeft="198.965873120747,887.949439556908" />
-        <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\Load DimCustomer\Data Conversion"
-          TopLeft="236.507937011399,237.568627404804" />
         <NodeLayout
           Size="222.4,41.6"
           Id="Package\Load DimCustomer\Set New Record Effective Date"
@@ -6814,7 +6894,7 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimCustomer\CustomerDQP">
+    design-time-name="Package\Load DimCustomer\Customer">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6827,7 +6907,7 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimCustomer\Customer">
+    design-time-name="Package\Load DimCustomer\CustomerDQP">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6858,71 +6938,59 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="124,41.6"
-          Id="Package\Load DimEmployee\Employee"
-          TopLeft="184.284615155367,5.65384623408312" />
-        <NodeLayout
-          Size="208,41.6"
-          Id="Package\Load DimEmployee\Slowly Changing Dimension"
-          TopLeft="144.592307428672,154.176922457952" />
-        <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimEmployee\Set Old Record Expired Date"
-          TopLeft="21.3461537888417,255.776922457952" />
-        <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Historical Attribute Inserts Output]"
-          TopLeft="198.592307428672,195.776922457952">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-71.2461536398301,59.9999999999999"
-              Start="0,0"
-              End="-71.2461536398301,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.506329113924" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.506329113924"
-                    Point2="0,20.506329113924"
-                    Point3="-4,20.506329113924" />
-                  <mssgle:LineSegment
-                    End="-67.2461536398301,20.506329113924" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-67.2461536398301,20.506329113924"
-                    Point2="-71.2461536398301,20.506329113924"
-                    Point3="-71.2461536398301,24.506329113924" />
-                  <mssgle:LineSegment
-                    End="-71.2461536398301,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-110.679463538665,25.506329113924,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="222.4,41.6"
+          Id="Package\Load DimEmployee\Set New Record Effective Date"
+          TopLeft="141.93076934654,601.038460316566" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Load DimEmployee\Expire Old Record"
-          TopLeft="44.7307686461852,358.915383973488" />
+          TopLeft="47.7307686014817,418.915383079418" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Load DimEmployee\Insert into DimEmployee"
+          TopLeft="149.084615393785,748.869228858443" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\Load DimEmployee\Set Old Record Expired Date"
+          TopLeft="24.3461537441382,315.776921563882" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\Load DimEmployee\Union All"
+          TopLeft="191.592307383968,518.976921563882" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load DimEmployee\Update DimEmployee"
+          TopLeft="330.853845570408,318.853844594955" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load DimEmployee\Data Conversion 1"
+          TopLeft="167.61538211772,142.461536421226" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Load DimEmployee\Slowly Changing Dimension"
+          TopLeft="147.592307383968,214.176921563882" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load DimEmployee\Data Conversion"
+          TopLeft="169.153843633257,671.076919477721" />
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\Load DimEmployee\Employee"
+          TopLeft="184.284615155367,5.65384623408312" />
         <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Derived Column Output]"
-          TopLeft="126.638461217513,297.376922457952">
+          Id="Package\Load DimEmployee.Paths[Union All Output 1]"
+          TopLeft="252.361538365254,560.576921563882">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,61.5384615155366"
+              EndConnector="0,40.4615387526839"
               Start="0,0"
-              End="0,54.0384615155366">
+              End="0,32.9615387526839">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,54.0384615155366" />
+                    End="0,32.9615387526839" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6931,13 +6999,43 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load DimEmployee\Union All"
-          TopLeft="188.592307428672,458.976922457952" />
+        <EdgeLayout
+          Id="Package\Load DimEmployee.Paths[OLE DB Command Output]"
+          TopLeft="128.930768601482,460.515383079418">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="103.99487211582,58.4615384844632"
+              Start="0,0"
+              End="103.99487211582,50.9615384844632">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6153846289585" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.6153846289585"
+                    Point2="0,34.6153846289585"
+                    Point3="4,34.6153846289585" />
+                  <mssgle:LineSegment
+                    End="99.99487211582,34.6153846289585" />
+                  <mssgle:CubicBezierSegment
+                    Point1="99.99487211582,34.6153846289585"
+                    Point2="103.99487211582,34.6153846289585"
+                    Point3="103.99487211582,38.6153846289585" />
+                  <mssgle:LineSegment
+                    End="103.99487211582,50.9615384844632" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimEmployee.Paths[New Output]"
-          TopLeft="248.592307428672,195.776922457952">
+          TopLeft="251.592307383968,255.776921563882">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -6972,57 +7070,55 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[OLE DB Command Output]"
-          TopLeft="125.930768646185,400.515383973488">
+          Id="Package\Load DimEmployee.Paths[Historical Attribute Inserts Output]"
+          TopLeft="201.592307383968,255.776921563882">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="103.99487211582,58.4615384844632"
+              EndConnector="-71.2461536398301,59.9999999999999"
               Start="0,0"
-              End="103.99487211582,50.9615384844632">
+              End="-71.2461536398301,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.6153846289585" />
+                    End="0,16.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,30.6153846289585"
-                    Point2="0,34.6153846289585"
-                    Point3="4,34.6153846289585" />
+                    Point1="0,16.506329113924"
+                    Point2="0,20.506329113924"
+                    Point3="-4,20.506329113924" />
                   <mssgle:LineSegment
-                    End="99.9948721158199,34.6153846289585" />
+                    End="-67.2461536398301,20.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="99.9948721158199,34.6153846289585"
-                    Point2="103.99487211582,34.6153846289585"
-                    Point3="103.99487211582,38.6153846289585" />
+                    Point1="-67.2461536398301,20.506329113924"
+                    Point2="-71.2461536398301,20.506329113924"
+                    Point3="-71.2461536398301,24.506329113924" />
                   <mssgle:LineSegment
-                    End="103.99487211582,50.9615384844632" />
+                    End="-71.2461536398301,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-110.679463538665,25.506329113924,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="222.4,41.6"
-          Id="Package\Load DimEmployee\Set New Record Effective Date"
-          TopLeft="138.930769391243,559.038460942415" />
         <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Union All Output 1]"
-          TopLeft="249.361538409958,500.576922457952">
+          Id="Package\Load DimEmployee.Paths[Derived Column Output1]"
+          TopLeft="249.942306489898,642.638460316566">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,58.4615384844632"
+              EndConnector="0,28.4384591611544"
               Start="0,0"
-              End="0,50.9615384844632">
+              End="0,20.9384591611544">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,50.9615384844632" />
+                    End="0,20.9384591611544" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7031,17 +7127,75 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="194.4,41.6"
-          Id="Package\Load DimEmployee\Insert into DimEmployee"
-          TopLeft="145.08461545339,719.869229290577" />
-        <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load DimEmployee\Update DimEmployee"
-          TopLeft="327.853845615112,258.853845489025" />
+        <EdgeLayout
+          Id="Package\Load DimEmployee.Paths[Derived Column Output]"
+          TopLeft="129.638461172809,357.376921563882">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61.5384615155366"
+              Start="0,0"
+              End="0,54.0384615155366">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.0384615155366" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimEmployee.Paths[Data Conversion Output1]"
+          TopLeft="250.803844750844,184.061536421225">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.1153851426563"
+              Start="0,0"
+              End="0,22.6153851426563">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6153851426563" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimEmployee.Paths[Data Conversion Output]"
+          TopLeft="246.519229513521,712.676919477721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.1923093807226"
+              Start="0,0"
+              End="0,28.6923093807226">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.6923093807226" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimEmployee.Paths[Changing Attribute Updates Output]"
-          TopLeft="298.592307428672,195.776922457952">
+          TopLeft="301.592307383968,255.776921563882">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -7076,71 +7230,23 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\Load DimEmployee\Data Conversion"
-          TopLeft="166.153843677961,631.076920073767" />
-        <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Derived Column Output1]"
-          TopLeft="246.942306534602,600.638460942415">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,30.4384591313516"
-              Start="0,0"
-              End="0,22.9384591313516">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,22.9384591313516" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Data Conversion Output]"
-          TopLeft="243.019229565675,672.676920073767">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.1923092168103"
-              Start="0,0"
-              End="0,39.6923092168103">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.6923092168103" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Load DimEmployee\Data Conversion 1"
-          TopLeft="164.615382162424,82.4615373152954" />
+          Size="152.8,41.6"
+          Id="Package\Load DimEmployee\Derived Column"
+          TopLeft="170.999997451901,74.999998882413" />
         <EdgeLayout
           Id="Package\Load DimEmployee.Paths[OLE DB Source Output]"
-          TopLeft="246.649998658895,47.2538462340831">
+          TopLeft="246.842306303634,47.2538462340831">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,35.2076910812122"
+              EndConnector="0,27.7461526483298"
               Start="0,0"
-              End="0,27.7076910812122">
+              End="0,20.2461526483298">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.7076910812122" />
+                    End="0,20.2461526483298" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7150,19 +7256,19 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimEmployee.Paths[Data Conversion Output1]"
-          TopLeft="247.803844795548,124.061537315295">
+          Id="Package\Load DimEmployee.Paths[Derived Column Output2]"
+          TopLeft="248.707689784811,116.599998882413">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.1153851426563"
+              EndConnector="0,25.8615375388128"
               Start="0,0"
-              End="0,22.6153851426563">
+              End="0,18.3615375388128">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.6153851426563" />
+                    End="0,18.3615375388128" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7175,7 +7281,7 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimEmployee\Employee">
+    design-time-name="Package\Load DimEmployee\Insert into DimEmployee">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7265,7 +7371,7 @@ WHERE [EmployeeID] = ? AND [ExpiredDate] IS NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimEmployee\Insert into DimEmployee">
+    design-time-name="Package\Load DimEmployee\Employee">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
