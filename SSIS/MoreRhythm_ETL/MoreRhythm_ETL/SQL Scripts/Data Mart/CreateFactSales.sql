@@ -22,7 +22,6 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'FactSales')
 	 CONSTRAINT [PK_FactSales] PRIMARY KEY CLUSTERED 
 	(
 		[InvoiceID] ASC,
-		[InvoiceLineID] ASC,
 		[CustomerKey] ASC,
 		[ProductKey] ASC,
 		[EmployeeKey] ASC,

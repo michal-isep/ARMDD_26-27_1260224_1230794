@@ -6,6 +6,7 @@ BEGIN
 		[EmployeeCode] [varchar](20) NOT NULL,
 		[EmployeeName] [varchar](30) NOT NULL,
 		[Role] [varchar](20) NOT NULL,
+		[ManagerName] [varchar](30) NOT NULL,
 		[Department] [varchar](20) NOT NULL,
 		[Email] [varchar](100) NOT NULL,
 		[EffectiveDate] [datetime] NOT NULL,
