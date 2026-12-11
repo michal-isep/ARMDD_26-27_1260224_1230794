@@ -7583,6 +7583,51 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TaxNumber]"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[TaxNumber]" />
                     <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Phone]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Phone"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mobile]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Mobile"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobile]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ContactName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ContactName"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactName]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ContactPosition]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="ContactPosition"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactPosition]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Address"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]" />
+                    <inputColumn
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="43"
@@ -7632,6 +7677,13 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       cachedName="Nationality"
                       externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nationality]"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nationality]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PaymentTerms]"
+                      cachedDataType="numeric"
+                      cachedName="PaymentTerms"
+                      cachedPrecision="3"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTerms]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]" />
                     <inputColumn
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
                       cachedDataType="dbTimeStamp2"
@@ -7717,6 +7769,44 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                       refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
                       dataType="i4"
                       name="RunID" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ContactName" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      name="ContactPosition" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      name="Address" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTerms]"
+                      dataType="numeric"
+                      name="PaymentTerms"
+                      precision="3" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -7773,6 +7863,12 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  CAST(s.number AS NUMERIC(10,0))                            AS SupplierID,
         CAST(LTRIM(RTRIM(s.name)) AS NVARCHAR(55))                 AS SupplierName,
         CAST(NULLIF(LTRIM(RTRIM(s.taxpayer_number)), '') AS VARCHAR(20)) AS TaxNumber,
+        CAST(NULLIF(LTRIM(RTRIM(s.phone)), '') AS VARCHAR(60))     AS Phone,
+        CAST(NULLIF(LTRIM(RTRIM(s.mobile)), '') AS VARCHAR(45))    AS Mobile,
+        CAST(NULLIF(LTRIM(RTRIM(s.email)), '') AS VARCHAR(45))     AS Email,
+        CAST(NULLIF(LTRIM(RTRIM(s.contact)), '') AS NVARCHAR(30))  AS ContactName,
+        CAST(NULLIF(LTRIM(RTRIM(s.contact_position)), '') AS NVARCHAR(15)) AS ContactPosition,
+        CAST(NULLIF(LTRIM(RTRIM(s.address)), '') AS NVARCHAR(55))  AS Address,
         CAST(NULLIF(LTRIM(RTRIM(s.city)), '') AS NVARCHAR(43))     AS City,
         CAST(LEFT(LTRIM(s.zip_code), CHARINDEX(' ', LTRIM(s.zip_code) + ' ') - 1) AS VARCHAR(10)) AS ZipCode,
         CAST(CASE WHEN z.zone LIKE 'Espanha%' THEN 'Espanha' WHEN s.zone IS NULL THEN NULL ELSE 'Portugal' END AS NVARCHAR(30)) AS Country,
@@ -7780,6 +7876,7 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
         CAST(LTRIM(RTRIM(z.zone)) AS NVARCHAR(50))                 AS ZoneName,
         CAST(NULLIF(LTRIM(RTRIM(s.type)), '') AS NVARCHAR(20))     AS SupplierType,
         CAST(NULLIF(LTRIM(RTRIM(s.nationality)), '') AS NVARCHAR(20)) AS Nationality,
+        CAST(s.days_pay_invoices AS NUMERIC(3,0))                  AS PaymentTerms,
         CAST(CAST(s.create_date AS datetime) + CAST(s.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
         CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt
 FROM    dbo.suplliers s
@@ -7850,6 +7947,69 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[TaxNumber]"
                       name="TaxNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      length="60"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone]"
+                      name="Phone"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobile]"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobile]"
+                      name="Mobile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      name="Email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      length="30"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      name="ContactName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactPosition]"
+                      length="15"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[ContactPosition]"
+                      name="ContactPosition"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[Address]"
+                      name="Address"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
@@ -7923,6 +8083,16 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       name="Nationality"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaymentTerms]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaymentTerms]"
+                      name="PaymentTerms"
+                      precision="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
@@ -7960,6 +8130,39 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       name="TaxNumber" />
                     <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ContactName" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      name="ContactPosition" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      name="Address" />
+                    <externalMetadataColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       dataType="wstr"
                       length="43"
@@ -7996,6 +8199,11 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       name="Nationality" />
                     <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaymentTerms]"
+                      dataType="numeric"
+                      name="PaymentTerms"
+                      precision="3" />
+                    <externalMetadataColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
                       dataType="dbTimeStamp2"
                       name="CreatedAt" />
@@ -8029,6 +8237,45 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TaxNumber]"
                       name="TaxNumber" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      name="Phone" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobile]"
+                      name="Mobile" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      name="Email" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      name="ContactName" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactPosition]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ContactPosition]"
+                      name="ContactPosition" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      name="Address" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
                       dataType="wstr"
@@ -8072,6 +8319,12 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
                       length="20"
                       lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nationality]"
                       name="Nationality" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaymentTerms]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaymentTerms]"
+                      name="PaymentTerms"
+                      precision="3" />
                     <outputColumn
                       refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp2"
@@ -8216,6 +8469,712 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Prepare Customer Matching"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="A9: standardise customers into stg_CustomerMatchBase"
+      DTS:DTSID="{3D1B32E8-DBE6-416C-B5D4-43ECF46A6208}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Prepare Customer Matching"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1C0C3249-70AF-4220-9E8A-3273EA722581}"
+          SQLTask:SqlStatementSource="-- A9 step 1: standardise the extracted customers and keep them in the match base.&#xA;-- The base keeps every customer ever extracted, so later runs also compare new customers with old ones.&#xA;DECLARE @RunID INT = ?;&#xA;TRUNCATE TABLE dbo.stg_CustomerFuzzyGroups;&#xA;&#xA;WITH s AS (&#xA;    SELECT c.CustomerID, c.CustomerNameNorm, c.ZipCode, c.TaxNumber, c.IsTaxNumberValid,&#xA;           c.Phone, c.Mobile, c.Email, c.ContactName, c.Address, c.CreatedAt, c.UpdatedAt,&#xA;           -- phones: digits only (spaces, +, -, ., brackets removed)&#xA;           NULLIF(REPLACE(TRANSLATE(c.Phone,  '+-.()/', '      '), ' ', ''), '') AS PhoneDigits,&#xA;           NULLIF(REPLACE(TRANSLATE(c.Mobile, '+-.()/', '      '), ' ', ''), '') AS MobileDigits,&#xA;           -- address: upper case, no accents/punctuation, abbreviations expanded, single spaces&#xA;           LEFT(LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(&#xA;               REPLACE(REPLACE(REPLACE(&#xA;                   ' ' + REPLACE(REPLACE(REPLACE(&#xA;                       TRANSLATE(UPPER(c.Address),&#xA;                                 N'ÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑ.,;:-''&quot;&amp;()/ºª',&#xA;                                 N'AAAAAEEEEIIIIOOOOOUUUUCN             '),&#xA;                       ' ', '&lt;&gt;'), '&gt;&lt;', ''), '&lt;&gt;', ' ') + ' ',&#xA;               ' R ', ' RUA '), ' AV ', ' AVENIDA '), ' AVDA ', ' AVENIDA '),&#xA;               ' ', '&lt;&gt;'), '&gt;&lt;', ''), '&lt;&gt;', ' '))), 55) AS AddressNorm,&#xA;           -- filled identity / contact fields, used to choose the survivor&#xA;             CASE WHEN c.TaxNumber   IS NULL THEN 0 ELSE 1 END + CASE WHEN c.Phone   IS NULL THEN 0 ELSE 1 END&#xA;           + CASE WHEN c.Mobile      IS NULL THEN 0 ELSE 1 END + CASE WHEN c.Email   IS NULL THEN 0 ELSE 1 END&#xA;           + CASE WHEN c.ContactName IS NULL THEN 0 ELSE 1 END + CASE WHEN c.Address IS NULL THEN 0 ELSE 1 END AS Completeness,&#xA;           -- internal branches and generic cash customers are never merged&#xA;           CASE WHEN c.CustomerType = N'Interno' OR c.CustomerNameNorm LIKE N'VENDAS A DINHEIRO%' THEN 0 ELSE 1 END AS Matchable&#xA;    FROM dbo.stg_Customers c&#xA;)&#xA;MERGE dbo.stg_CustomerMatchBase AS t&#xA;USING s ON t.CustomerID = s.CustomerID&#xA;WHEN MATCHED THEN UPDATE SET&#xA;     CustomerNameNorm = s.CustomerNameNorm, AddressNorm = s.AddressNorm, ZipCode = s.ZipCode,&#xA;     TaxNumber = s.TaxNumber, IsTaxNumberValid = s.IsTaxNumberValid, PhoneDigits = s.PhoneDigits,&#xA;     MobileDigits = s.MobileDigits, Phone = s.Phone, Mobile = s.Mobile, Email = s.Email,&#xA;     ContactName = s.ContactName, Address = s.Address, Completeness = s.Completeness,&#xA;     Matchable = s.Matchable, CreatedAt = s.CreatedAt, UpdatedAt = s.UpdatedAt, RunID = @RunID&#xA;WHEN NOT MATCHED THEN INSERT&#xA;     (CustomerID, CustomerNameNorm, AddressNorm, ZipCode, TaxNumber, IsTaxNumberValid, PhoneDigits, MobileDigits,&#xA;      Phone, Mobile, Email, ContactName, Address, Completeness, Matchable, CreatedAt, UpdatedAt, RunID)&#xA;     VALUES (s.CustomerID, s.CustomerNameNorm, s.AddressNorm, s.ZipCode, s.TaxNumber, s.IsTaxNumberValid, s.PhoneDigits,&#xA;      s.MobileDigits, s.Phone, s.Mobile, s.Email, s.ContactName, s.Address, s.Completeness, s.Matchable,&#xA;      s.CreatedAt, s.UpdatedAt, @RunID);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fuzzy Group Customers"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="A9: groups customers with the same zip code and a similar name (0.80)"
+      DTS:DTSID="{68C4CE65-9528-45B5-BCBD-647A38C7F6EE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fuzzy Group Customers"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Fuzzy Group Customers\Fuzzy Grouping"
+              componentClassID="Microsoft.FuzzyGrouping"
+              contactInfo="Fuzzy Grouping;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Identifies potential duplicate rows and helps standardize the data by selecting canonical replacements. For example, reduce the occurrences of typos in a 'company name' column by referencing an approved list of company names."
+              name="Fuzzy Grouping"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Double"
+                  description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                  name="MinSimilarity">0.8</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the white-space and punctuation characters used to separate strings into multiple words."
+                  name="Delimiters"> ,.;:	
+-"'&amp;/\@!?()&lt;&gt;[]{}|#*^%</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the maximum amount of memory (MB) that transform should use.  A value of 0 will enable dynamic memory usage based upon requirements and available system memory."
+                  expressionType="Notify"
+                  name="MaxMemoryUsage" />
+                <property
+                  dataType="System.Boolean"
+                  description="If true, each input record will be directly compared against EVERY other input record.  This may produce slightly better results, but will be extremely slow unless the number of input records is very small.  This option is primarily intended for debugging purposes and should be used with care."
+                  name="Exhaustive">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Connections[OleDbConnection]"
+                  connectionManagerID="{1C0C3249-70AF-4220-9E8A-3273EA722581}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_StagingArea]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Inputs[Fuzzy Grouping Input]"
+                  name="Fuzzy Grouping Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[CustomerID]"
+                      cachedDataType="numeric"
+                      cachedName="CustomerID"
+                      cachedPrecision="10"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[CustomerNameNorm]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="CustomerNameNorm"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerNameNorm]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Double"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0.8</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[ZipCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="ZipCode"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[ZipCode]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output]"
+                  name="Fuzzy Grouping Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]"
+                      name="_key_in">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]"
+                      name="_key_out">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">2</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_score]"
+                      dataType="r4"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_score]"
+                      name="_score">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerID]"
+                      dataType="numeric"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerNameNorm]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerNameNorm]"
+                      name="CustomerNameNorm">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerNameNorm]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerNameNorm_clean]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerNameNorm_clean]"
+                      name="CustomerNameNorm_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerNameNorm]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[ZipCode]"
+                      name="ZipCode">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[ZipCode]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[ZipCode_clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[ZipCode_clean]"
+                      name="ZipCode_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[ZipCode]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fuzzy Group Customers\Matchable Customers"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Matchable Customers"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CustomerID, CustomerNameNorm, ZipCode
+FROM   dbo.stg_CustomerMatchBase
+WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AND ZipCode &lt;&gt; ''</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fuzzy Group Customers\Matchable Customers.Connections[OleDbConnection]"
+                  connectionManagerID="{1C0C3249-70AF-4220-9E8A-3273EA722581}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerNameNorm]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerNameNorm]"
+                      length="55"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[CustomerNameNorm]"
+                      name="CustomerNameNorm"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      length="10"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      name="ZipCode"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      dataType="numeric"
+                      name="CustomerID"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerNameNorm]"
+                      dataType="wstr"
+                      length="55"
+                      name="CustomerNameNorm" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ZipCode" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      dataType="numeric"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[CustomerNameNorm]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[CustomerNameNorm]"
+                      name="CustomerNameNorm" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      name="ZipCode" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_CustomerFuzzyGroups"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_CustomerFuzzyGroups]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Connections[OleDbConnection]"
+                  connectionManagerID="{1C0C3249-70AF-4220-9E8A-3273EA722581}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[_key_in]"
+                      cachedDataType="i4"
+                      cachedName="_key_in"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[KeyIn]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[_key_out]"
+                      cachedDataType="i4"
+                      cachedName="_key_out"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[KeyOut]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[_score]"
+                      cachedDataType="r4"
+                      cachedName="_score"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[Score]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_score]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[CustomerID]"
+                      cachedDataType="numeric"
+                      cachedName="CustomerID"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[CustomerNameNorm]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="CustomerNameNorm"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[CustomerNameNorm]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[CustomerNameNorm]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].Columns[ZipCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="ZipCode"
+                      externalMetadataColumnId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[ZipCode]"
+                      lineageId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[ZipCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      dataType="numeric"
+                      name="CustomerID"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[CustomerNameNorm]"
+                      dataType="wstr"
+                      length="55"
+                      name="CustomerNameNorm" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ZipCode" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[KeyIn]"
+                      dataType="i4"
+                      name="KeyIn" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[KeyOut]"
+                      dataType="i4"
+                      name="KeyOut" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input].ExternalColumns[Score]"
+                      dataType="r4"
+                      name="Score" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Fuzzy Group Customers.Paths[Fuzzy Grouping Output]"
+              endId="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups.Inputs[OLE DB Destination Input]"
+              name="Fuzzy Grouping Output"
+              startId="Package\Fuzzy Group Customers\Fuzzy Grouping.Outputs[Fuzzy Grouping Output]" />
+            <path
+              refId="Package\Fuzzy Group Customers.Paths[OLE DB Source Output]"
+              endId="Package\Fuzzy Group Customers\Fuzzy Grouping.Inputs[Fuzzy Grouping Input]"
+              name="OLE DB Source Output"
+              startId="Package\Fuzzy Group Customers\Matchable Customers.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Match Customers"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="A9: rules M1/M2, groups, survivor, CustomerDuplicate_Lookup, re-key"
+      DTS:DTSID="{844DC605-172E-452D-BD25-288820D4195F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Match Customers"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1C0C3249-70AF-4220-9E8A-3273EA722581}"
+          SQLTask:SqlStatementSource="-- A9 step 3: decide the duplicates, choose one survivor per group and re-key the staging rows.&#xA;-- Input: stg_CustomerMatchBase + stg_CustomerFuzzyGroups (written by the Fuzzy Grouping data flow).&#xA;DECLARE @RunID INT = ?;&#xA;&#xA;/* ---------- 1. candidate pairs ---------- */&#xA;CREATE TABLE #Pairs (A NUMERIC(10,0), B NUMERIC(10,0), MatchRule NVARCHAR(30), Score DECIMAL(5,4));&#xA;&#xA;-- M1: same tax number (blocking on NIF) -&gt; duplicate, score 1&#xA;INSERT INTO #Pairs (A, B, MatchRule, Score)&#xA;SELECT a.CustomerID, b.CustomerID, N'SAME_NIF', 1&#xA;FROM   dbo.stg_CustomerMatchBase a&#xA;JOIN   dbo.stg_CustomerMatchBase b ON b.TaxNumber = a.TaxNumber AND b.CustomerID &gt; a.CustomerID&#xA;WHERE  a.Matchable = 1 AND b.Matchable = 1 AND a.TaxNumber IS NOT NULL;&#xA;&#xA;-- M2: Fuzzy Grouping put them in one group (same zip code, name similarity &gt;= 0.80) ...&#xA;SELECT CASE WHEN g.CustomerID &lt; k.CustomerID THEN g.CustomerID ELSE k.CustomerID END AS A,&#xA;       CASE WHEN g.CustomerID &lt; k.CustomerID THEN k.CustomerID ELSE g.CustomerID END AS B,&#xA;       CAST(g.Score AS DECIMAL(5,4)) AS Score&#xA;INTO   #Fuzzy&#xA;FROM   dbo.stg_CustomerFuzzyGroups g&#xA;JOIN   dbo.stg_CustomerFuzzyGroups k ON k.KeyIn = g.KeyOut      -- k = canonical row of the group&#xA;WHERE  g.KeyIn &lt;&gt; g.KeyOut;&#xA;&#xA;-- ... and at least one more piece of evidence:&#xA;--     tax numbers differ in at most 2 digits, same phone / mobile / e-mail, or address words overlap &gt;= 80 %&#xA;WITH words AS (&#xA;    SELECT DISTINCT m.CustomerID, w.value AS Word&#xA;    FROM   dbo.stg_CustomerMatchBase m CROSS APPLY STRING_SPLIT(m.AddressNorm, ' ') w&#xA;    WHERE  w.value &lt;&gt; ''&#xA;), addr AS (&#xA;    SELECT f.A, f.B,&#xA;           CAST((SELECT COUNT(*) FROM words x JOIN words y ON y.Word = x.Word AND y.CustomerID = f.B WHERE x.CustomerID = f.A) AS DECIMAL(9,4))&#xA;         / NULLIF((SELECT COUNT(DISTINCT Word) FROM words z WHERE z.CustomerID IN (f.A, f.B)), 0) AS AddressSimilarity&#xA;    FROM   #Fuzzy f&#xA;)&#xA;INSERT INTO #Pairs (A, B, MatchRule, Score)&#xA;SELECT f.A, f.B, N'FUZZY_NAME_ZIP', f.Score&#xA;FROM   #Fuzzy f&#xA;JOIN   dbo.stg_CustomerMatchBase a ON a.CustomerID = f.A&#xA;JOIN   dbo.stg_CustomerMatchBase b ON b.CustomerID = f.B&#xA;JOIN   addr ad ON ad.A = f.A AND ad.B = f.B&#xA;WHERE  NOT EXISTS (SELECT 1 FROM #Pairs p WHERE p.A = f.A AND p.B = f.B)&#xA;  AND (   (LEN(a.TaxNumber) = 9 AND LEN(b.TaxNumber) = 9&#xA;           AND (SELECT COUNT(*) FROM (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9)) d(i)&#xA;                WHERE SUBSTRING(a.TaxNumber, d.i, 1) &lt;&gt; SUBSTRING(b.TaxNumber, d.i, 1)) &lt;= 2)&#xA;       OR a.PhoneDigits  = b.PhoneDigits&#xA;       OR a.MobileDigits = b.MobileDigits&#xA;       OR a.Email        = b.Email&#xA;       OR ad.AddressSimilarity &gt;= 0.80);&#xA;&#xA;/* ---------- 2. groups: transitive closure (A~B and B~C -&gt; {A,B,C}) ---------- */&#xA;SELECT CustomerID, CustomerID AS GroupID INTO #Grp FROM dbo.stg_CustomerMatchBase;&#xA;WHILE 1 = 1&#xA;BEGIN&#xA;    UPDATE g SET GroupID = x.MinGroup&#xA;    FROM   #Grp g&#xA;    JOIN  (SELECT n.CustomerID, MIN(o.GroupID) AS MinGroup&#xA;           FROM   #Grp n&#xA;           JOIN   #Pairs p ON n.CustomerID IN (p.A, p.B)&#xA;           JOIN   #Grp o ON o.CustomerID = CASE WHEN p.A = n.CustomerID THEN p.B ELSE p.A END&#xA;           GROUP BY n.CustomerID) x ON x.CustomerID = g.CustomerID&#xA;    WHERE  x.MinGroup &lt; g.GroupID;&#xA;    IF @@ROWCOUNT = 0 BREAK;&#xA;END;&#xA;&#xA;/* ---------- 3. survivor of each group ---------- */&#xA;-- 1) already a survivor in an earlier run (keeps the Data Mart key stable), 2) valid NIF check digit,&#xA;-- 3) most complete, 4) created first, 5) lowest id&#xA;SELECT GroupID, CustomerID AS SurvivorID&#xA;INTO   #Survivor&#xA;FROM  (SELECT g.GroupID, g.CustomerID,&#xA;              ROW_NUMBER() OVER (PARTITION BY g.GroupID ORDER BY&#xA;                  CASE WHEN EXISTS (SELECT 1 FROM dbo.CustomerDuplicate_Lookup l&#xA;                                    WHERE l.SourceCustomerID = g.CustomerID AND l.SurvivorCustomerID = g.CustomerID) THEN 0 ELSE 1 END,&#xA;                  CASE WHEN m.IsTaxNumberValid = 1 THEN 0 ELSE 1 END,&#xA;                  m.Completeness DESC, m.CreatedAt, g.CustomerID) AS rn&#xA;       FROM   #Grp g JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = g.CustomerID) r&#xA;WHERE  rn = 1;&#xA;&#xA;/* ---------- 4. map every new customer to its survivor (existing entries are never re-pointed) ---------- */&#xA;INSERT INTO dbo.CustomerDuplicate_Lookup (SourceCustomerID, SurvivorCustomerID, MatchRule, MatchScore, RunID)&#xA;SELECT g.CustomerID, s.SurvivorID,&#xA;       CASE WHEN g.CustomerID = s.SurvivorID THEN N'SELF'&#xA;            WHEN EXISTS (SELECT 1 FROM #Pairs p WHERE g.CustomerID IN (p.A, p.B) AND p.MatchRule = N'SAME_NIF') THEN N'SAME_NIF'&#xA;            ELSE N'FUZZY_NAME_ZIP' END,&#xA;       CASE WHEN g.CustomerID = s.SurvivorID THEN 1&#xA;            ELSE (SELECT MAX(p.Score) FROM #Pairs p WHERE g.CustomerID IN (p.A, p.B)) END,&#xA;       @RunID&#xA;FROM   #Grp g&#xA;JOIN   #Survivor s ON s.GroupID = g.GroupID&#xA;WHERE  NOT EXISTS (SELECT 1 FROM dbo.CustomerDuplicate_Lookup l WHERE l.SourceCustomerID = g.CustomerID);&#xA;&#xA;/* ---------- 5. re-key the staging rows ---------- */&#xA;UPDATE c SET SurvivorCustomerID = l.SurvivorCustomerID&#xA;FROM   dbo.stg_Customers c JOIN dbo.CustomerDuplicate_Lookup l ON l.SourceCustomerID = c.CustomerID;&#xA;&#xA;UPDATE i SET SurvivorCustomerID = ISNULL(l.SurvivorCustomerID, i.CustomerID)&#xA;FROM   dbo.stg_Invoices i LEFT JOIN dbo.CustomerDuplicate_Lookup l ON l.SourceCustomerID = i.CustomerID;&#xA;&#xA;/* ---------- 6. survivorship per attribute ---------- */&#xA;-- an empty field of the survivor is filled from the other members, most recently updated first&#xA;UPDATE c&#xA;SET    Phone       = COALESCE(c.Phone,       (SELECT TOP 1 m.Phone       FROM dbo.CustomerDuplicate_Lookup l JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = l.SourceCustomerID&#xA;                                              WHERE l.SurvivorCustomerID = c.CustomerID AND l.SourceCustomerID &lt;&gt; c.CustomerID AND m.Phone       IS NOT NULL ORDER BY m.UpdatedAt DESC)),&#xA;       Mobile      = COALESCE(c.Mobile,      (SELECT TOP 1 m.Mobile      FROM dbo.CustomerDuplicate_Lookup l JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = l.SourceCustomerID&#xA;                                              WHERE l.SurvivorCustomerID = c.CustomerID AND l.SourceCustomerID &lt;&gt; c.CustomerID AND m.Mobile      IS NOT NULL ORDER BY m.UpdatedAt DESC)),&#xA;       Email       = COALESCE(c.Email,       (SELECT TOP 1 m.Email       FROM dbo.CustomerDuplicate_Lookup l JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = l.SourceCustomerID&#xA;                                              WHERE l.SurvivorCustomerID = c.CustomerID AND l.SourceCustomerID &lt;&gt; c.CustomerID AND m.Email       IS NOT NULL ORDER BY m.UpdatedAt DESC)),&#xA;       ContactName = COALESCE(c.ContactName, (SELECT TOP 1 m.ContactName FROM dbo.CustomerDuplicate_Lookup l JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = l.SourceCustomerID&#xA;                                              WHERE l.SurvivorCustomerID = c.CustomerID AND l.SourceCustomerID &lt;&gt; c.CustomerID AND m.ContactName IS NOT NULL ORDER BY m.UpdatedAt DESC)),&#xA;       Address     = COALESCE(c.Address,     (SELECT TOP 1 m.Address     FROM dbo.CustomerDuplicate_Lookup l JOIN dbo.stg_CustomerMatchBase m ON m.CustomerID = l.SourceCustomerID&#xA;                                              WHERE l.SurvivorCustomerID = c.CustomerID AND l.SourceCustomerID &lt;&gt; c.CustomerID AND m.Address     IS NOT NULL ORDER BY m.UpdatedAt DESC))&#xA;FROM   dbo.stg_Customers c&#xA;WHERE  c.SurvivorCustomerID = c.CustomerID;&#xA;&#xA;DROP TABLE #Pairs; DROP TABLE #Fuzzy; DROP TABLE #Grp; DROP TABLE #Survivor;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Update Watermarks"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -8328,6 +9287,30 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       DTS:From="Package\Cleanse Staging"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 10"
+      DTS:To="Package\Prepare Customer Matching" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 11]"
+      DTS:CreationName=""
+      DTS:DTSID="{87A46406-71A4-4937-A63C-AF16BC4ACA02}"
+      DTS:From="Package\Prepare Customer Matching"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 11"
+      DTS:To="Package\Fuzzy Group Customers" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 12]"
+      DTS:CreationName=""
+      DTS:DTSID="{4A419213-D65F-4016-A0F0-C18822AF691D}"
+      DTS:From="Package\Fuzzy Group Customers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 12"
+      DTS:To="Package\Match Customers" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 13]"
+      DTS:CreationName=""
+      DTS:DTSID="{1AADCC35-D385-4A97-91D0-CBA863104DEB}"
+      DTS:From="Package\Match Customers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 13"
       DTS:To="Package\Update Watermarks" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
@@ -8391,52 +9374,68 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\End Run Log"
-          TopLeft="104.8,720" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Customers"
-          TopLeft="104.8,230" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Employees"
-          TopLeft="104.8,440" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Invoice Lines"
-          TopLeft="104.8,580" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Invoices"
-          TopLeft="104.8,510" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Products"
-          TopLeft="104.8,300" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract Suppliers"
-          TopLeft="104.8,370" />
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Get Watermarks"
-          TopLeft="104.8,90" />
-        <NodeLayout
-          Size="190.4,41.6"
+          Size="210.4,41.6"
           Id="Package\Start Run Log"
-          TopLeft="104.8,20" />
+          TopLeft="94.8,20.0" />
         <NodeLayout
-          Size="190.4,41.6"
+          Size="210.4,41.6"
+          Id="Package\Get Watermarks"
+          TopLeft="94.8,90.0" />
+        <NodeLayout
+          Size="210.4,41.6"
           Id="Package\Truncate Staging"
-          TopLeft="104.8,160" />
+          TopLeft="94.8,160.0" />
         <NodeLayout
-          Size="190.4,41.6"
+          Size="210.4,41.6"
+          Id="Package\Extract Customers"
+          TopLeft="94.8,230.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Extract Products"
+          TopLeft="94.8,300.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Extract Suppliers"
+          TopLeft="94.8,370.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Extract Employees"
+          TopLeft="94.8,440.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Extract Invoices"
+          TopLeft="94.8,510.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Extract Invoice Lines"
+          TopLeft="94.8,580.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Cleanse Staging"
+          TopLeft="94.8,650.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Prepare Customer Matching"
+          TopLeft="94.8,720.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Fuzzy Group Customers"
+          TopLeft="94.8,790.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Match Customers"
+          TopLeft="94.8,860.0" />
+        <NodeLayout
+          Size="210.4,41.6"
           Id="Package\Update Watermarks"
-          TopLeft="104.8,650" />
+          TopLeft="94.8,930.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\End Run Log"
+          TopLeft="94.8,1000.0" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="200,61.6">
+          TopLeft="200.0,61.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8458,7 +9457,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="200,131.6">
+          TopLeft="200.0,131.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8480,7 +9479,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="200,201.6">
+          TopLeft="200.0,201.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8502,7 +9501,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="200,271.6">
+          TopLeft="200.0,271.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8524,7 +9523,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="200,691.6">
+          TopLeft="200.0,971.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8546,7 +9545,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="200,341.6">
+          TopLeft="200.0,341.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8568,7 +9567,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="200,411.6">
+          TopLeft="200.0,411.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8590,7 +9589,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
-          TopLeft="200,481.6">
+          TopLeft="200.0,481.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8612,7 +9611,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="200,551.6">
+          TopLeft="200.0,551.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -8634,7 +9633,95 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
-          TopLeft="200,621.6">
+          TopLeft="200.0,621.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="200.0,691.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="200.0,761.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 12]"
+          TopLeft="200.0,831.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 13]"
+          TopLeft="200.0,901.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -9940,6 +11027,91 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Extract Invoice Lines\DQP Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Fuzzy Group Customers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172.0,41.6"
+          Id="Package\Fuzzy Group Customers\Matchable Customers"
+          TopLeft="164.0,30" />
+        <NodeLayout
+          Size="148.0,41.6"
+          Id="Package\Fuzzy Group Customers\Fuzzy Grouping"
+          TopLeft="176.0,140" />
+        <NodeLayout
+          Size="196.0,41.6"
+          Id="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups"
+          TopLeft="152.0,250" />
+        <EdgeLayout
+          Id="Package\Fuzzy Group Customers.Paths[OLE DB Source Output]"
+          TopLeft="250,71.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.4"
+              Start="0,0"
+              End="0,60.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Group Customers.Paths[Fuzzy Grouping Output]"
+          TopLeft="250,181.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.4"
+              Start="0,0"
+              End="0,60.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fuzzy Group Customers\Matchable Customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
