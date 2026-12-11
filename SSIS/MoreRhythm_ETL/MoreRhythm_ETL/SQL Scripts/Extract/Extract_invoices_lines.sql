@@ -1,5 +1,7 @@
 -- Parameter0 = WM_InvoiceLines, Parameter1 = WM_Invoices
 -- a line is extracted when the line itself OR its invoice changed
+-- A10: the invoice also counts as changed when any of its lines changed -> all lines of a changed invoice
+--      are extracted, so the shipping allocation always sees the whole invoice
 SELECT  CAST(LTRIM(RTRIM(l.invoice_line_stamp_id)) AS VARCHAR(25)) AS InvoiceLineID,
         CAST(LTRIM(RTRIM(l.invoice_stamp_id)) AS VARCHAR(25))      AS InvoiceID,
         CAST(LTRIM(RTRIM(l.product)) AS VARCHAR(18))               AS ProductID,
@@ -33,4 +35,6 @@ LEFT JOIN dbo.products  p ON RTRIM(p.reference) = RTRIM(l.product)
 LEFT JOIN dbo.customers c ON c.number = i.customer
 LEFT JOIN dbo.employees e ON e.number = i.employee
 WHERE   CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS datetime) AS datetime2(0)) > ?
-   OR   CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) > ?
+   OR   GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),
+                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))
+                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) > ?
