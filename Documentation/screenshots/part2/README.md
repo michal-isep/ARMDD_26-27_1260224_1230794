@@ -21,3 +21,8 @@ Save each screenshot here with exactly this file name. `Documentation/Part2_Repo
 | `a8_conditional_split.png` | 15 | `Extract Products` → double-click `Check DQP`: output `Rejected`, condition `!ISNULL(DQP)`, default output `Valid` |
 | `a8_verify_results.png` | 16 | SSMS: whole result of `SQL Scripts/Tests/A8_Verify.sql` after the 1st run (saved) |
 | `a8_verify_run2.png` | 17 | SSMS: `A8_Verify.sql` after the 2nd run: run log 0 / 243, DQP still 2 rows (saved) |
+| `a9_control_flow.png` | 18 | `Load Staging Area` Control Flow after a run, all 15 tasks green (zoom out so all fit) |
+| `a9_dataflow_fuzzy.png` | 19 | Data Flow tab → `Fuzzy Group Customers` after a run: 22 rows on both arrows |
+| `a9_fuzzy_columns.png` | 20 | `Fuzzy Group Customers` → double-click `Fuzzy Grouping` → Columns tab (CustomerNameNorm Fuzzy 0.80, ZipCode Exact) |
+| `a9_verify_results.png` | 21 | SSMS: whole result of `SQL Scripts/Tests/A9_Verify.sql` (F5) |
+

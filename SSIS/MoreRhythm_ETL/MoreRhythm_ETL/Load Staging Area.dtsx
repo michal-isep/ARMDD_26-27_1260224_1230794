@@ -15,6 +15,55 @@
   DTS:VersionGUID="{667EC46E-5588-46ED-B4F8-5FD5D78D691F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_CurrencyRates]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="Files\CurrencyRates.csv (daily ECB rates, RateToEUR = 1 / ECB rate)"
+      DTS:DTSID="{934E8547-F6E2-4E78-8AEB-C920A0D58630}"
+      DTS:ObjectName="FF_CurrencyRates">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "Files\\CurrencyRates.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier=""
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\Admin\Documents\ISEP\ARMDD\SSIS\MoreRhythm_ETL\MoreRhythm_ETL\Files\CurrencyRates.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="130"
+              DTS:ObjectName="CurrencyCode"
+              DTS:DTSID="{4CE767F0-4168-472C-A537-2ED766248C67}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="133"
+              DTS:ObjectName="RateDate"
+              DTS:DTSID="{CF97BB5A-838D-49AE-8637-F1315C9A8DEE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="18"
+              DTS:DataScale="6"
+              DTS:ObjectName="RateToEUR"
+              DTS:DTSID="{9E8278DA-D7C9-4403-B37A-74CA6D60200A}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
@@ -3838,42 +3887,7 @@ WHERE   CAST(CAST(e.last_update_date AS datetime) + CAST(e.last_update_time AS d
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Parameter0 = WM_InvoiceLines, Parameter1 = WM_Invoices
--- a line is extracted when the line itself OR its invoice changed
-SELECT  CAST(LTRIM(RTRIM(l.invoice_line_stamp_id)) AS VARCHAR(25)) AS InvoiceLineID,
-        CAST(LTRIM(RTRIM(l.invoice_stamp_id)) AS VARCHAR(25))      AS InvoiceID,
-        CAST(LTRIM(RTRIM(l.product)) AS VARCHAR(18))               AS ProductID,
-        CAST(ABS(l.quantity)   AS DECIMAL(14,4))                   AS Quantity,
-        CAST(ABS(l.unit_price) AS DECIMAL(19,6))                   AS UnitPrice,
-        CAST(ABS(l.line_total) AS DECIMAL(19,6))                   AS LineTotal,
-        -- L05: missing VAT is recomputed from the product VAT rate
-        CAST(COALESCE(ABS(l.line_vat), ROUND(ABS(l.line_total) * p.vat_rate / 100, 2)) AS DECIMAL(19,6)) AS LineVAT,
-        CAST(CASE WHEN l.line_total = 0 THEN NULL
-                  ELSE ROUND(COALESCE(ABS(l.line_vat), ABS(l.line_total) * p.vat_rate / 100) / ABS(l.line_total) * 100, 2)
-             END AS DECIMAL(5,2)) AS VATRate,
-        CAST(CAST(l.create_date AS datetime) + CAST(l.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
-        CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt,
-        -- A8: corrections noted for the audit trail
-        CAST(NULLIF(CONCAT(
-             CASE WHEN l.quantity &lt; 0 OR l.unit_price &lt; 0 THEN 'L01;' END,
-             CASE WHEN l.line_vat IS NULL THEN 'L05-recomputed;'
-                  WHEN p.vat_rate IS NOT NULL AND ABS(ABS(l.line_vat) - ABS(l.line_total) * p.vat_rate / 100) &gt; 0.01
-                  THEN 'L05;' END), '') AS VARCHAR(200)) AS QualityFlags,
-        -- A8: reject rules (NULL = valid row, otherwise the row goes to stg_InvoiceLinesDQP)
-        CAST(CASE WHEN p.reference IS NULL THEN N'L02: product not found'
-                  WHEN NULLIF(LTRIM(RTRIM(p.designation)), '') IS NULL THEN N'L02: product was rejected (P01)'
-                  WHEN ABS(ABS(l.quantity) * ABS(l.unit_price) - ABS(l.line_total)) &gt; 0.01
-                  THEN N'L03: quantity x unit price does not match line total'
-                  WHEN i.invoice_date IS NULL OR i.invoice_date &gt; CAST(GETDATE() AS date)
-                    OR c.number IS NULL OR e.number IS NULL
-                  THEN N'L04: invoice was rejected' END AS NVARCHAR(200)) AS DQP
-FROM    dbo.invoices_lines l
-JOIN    dbo.invoices i ON i.invoice_stamp_id = l.invoice_stamp_id
-LEFT JOIN dbo.products  p ON RTRIM(p.reference) = RTRIM(l.product)
-LEFT JOIN dbo.customers c ON c.number = i.customer
-LEFT JOIN dbo.employees e ON e.number = i.employee
-WHERE   CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS datetime) AS datetime2(0)) &gt; ?
-   OR   CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) &gt; ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Parameter0 = WM_InvoiceLines, Parameter1 = WM_Invoices&#xA;-- a line is extracted when the line itself OR its invoice changed&#xA;-- A10: the invoice also counts as changed when any of its lines changed -&gt; all lines of a changed invoice&#xA;--      are extracted, so the shipping allocation always sees the whole invoice&#xA;SELECT  CAST(LTRIM(RTRIM(l.invoice_line_stamp_id)) AS VARCHAR(25)) AS InvoiceLineID,&#xA;        CAST(LTRIM(RTRIM(l.invoice_stamp_id)) AS VARCHAR(25))      AS InvoiceID,&#xA;        CAST(LTRIM(RTRIM(l.product)) AS VARCHAR(18))               AS ProductID,&#xA;        CAST(ABS(l.quantity)   AS DECIMAL(14,4))                   AS Quantity,&#xA;        CAST(ABS(l.unit_price) AS DECIMAL(19,6))                   AS UnitPrice,&#xA;        CAST(ABS(l.line_total) AS DECIMAL(19,6))                   AS LineTotal,&#xA;        -- L05: missing VAT is recomputed from the product VAT rate&#xA;        CAST(COALESCE(ABS(l.line_vat), ROUND(ABS(l.line_total) * p.vat_rate / 100, 2)) AS DECIMAL(19,6)) AS LineVAT,&#xA;        CAST(CASE WHEN l.line_total = 0 THEN NULL&#xA;                  ELSE ROUND(COALESCE(ABS(l.line_vat), ABS(l.line_total) * p.vat_rate / 100) / ABS(l.line_total) * 100, 2)&#xA;             END AS DECIMAL(5,2)) AS VATRate,&#xA;        CAST(CAST(l.create_date AS datetime) + CAST(l.create_time AS datetime) AS datetime2(0))           AS CreatedAt,&#xA;        CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt,&#xA;        -- A8: corrections noted for the audit trail&#xA;        CAST(NULLIF(CONCAT(&#xA;             CASE WHEN l.quantity &lt; 0 OR l.unit_price &lt; 0 THEN 'L01;' END,&#xA;             CASE WHEN l.line_vat IS NULL THEN 'L05-recomputed;'&#xA;                  WHEN p.vat_rate IS NOT NULL AND ABS(ABS(l.line_vat) - ABS(l.line_total) * p.vat_rate / 100) &gt; 0.01&#xA;                  THEN 'L05;' END), '') AS VARCHAR(200)) AS QualityFlags,&#xA;        -- A8: reject rules (NULL = valid row, otherwise the row goes to stg_InvoiceLinesDQP)&#xA;        CAST(CASE WHEN p.reference IS NULL THEN N'L02: product not found'&#xA;                  WHEN NULLIF(LTRIM(RTRIM(p.designation)), '') IS NULL THEN N'L02: product was rejected (P01)'&#xA;                  WHEN ABS(ABS(l.quantity) * ABS(l.unit_price) - ABS(l.line_total)) &gt; 0.01&#xA;                  THEN N'L03: quantity x unit price does not match line total'&#xA;                  WHEN i.invoice_date IS NULL OR i.invoice_date &gt; CAST(GETDATE() AS date)&#xA;                    OR c.number IS NULL OR e.number IS NULL&#xA;                  THEN N'L04: invoice was rejected' END AS NVARCHAR(200)) AS DQP&#xA;FROM    dbo.invoices_lines l&#xA;JOIN    dbo.invoices i ON i.invoice_stamp_id = l.invoice_stamp_id&#xA;LEFT JOIN dbo.products  p ON RTRIM(p.reference) = RTRIM(l.product)&#xA;LEFT JOIN dbo.customers c ON c.number = i.customer&#xA;LEFT JOIN dbo.employees e ON e.number = i.employee&#xA;WHERE   CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS datetime) AS datetime2(0)) &gt; ?&#xA;   OR   GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),&#xA;                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))&#xA;                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) &gt; ?</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -5499,35 +5513,7 @@ WHERE   CAST(CAST(l.last_update_date AS datetime) + CAST(l.last_update_time AS d
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  CAST(LTRIM(RTRIM(i.invoice_stamp_id)) AS VARCHAR(25))     AS InvoiceID,
-        i.invoice_date                                             AS InvoiceDate,
-        CAST(i.customer AS NUMERIC(10,0))                          AS CustomerID,
-        CAST(i.employee AS NUMERIC(6,0))                           AS EmployeeID,
-        i.payment_date                                             AS PaymentDate,
-        CAST(LTRIM(RTRIM(i.currency)) AS VARCHAR(11))              AS CurrencySource,
-        CAST(CASE UPPER(LTRIM(RTRIM(i.currency))) WHEN 'EURO' THEN 'EUR' WHEN 'LIBRA' THEN 'GBP'
-             ELSE LEFT(UPPER(LTRIM(RTRIM(i.currency))), 3) END AS CHAR(3)) AS CurrencyCode,
-        CAST(1 AS DECIMAL(19,10))                                  AS ExchangeRateToEUR,   -- real rate set in A10
-        CAST(i.products_total AS DECIMAL(19,6))                    AS ProductsTotal,
-        CAST(i.shipping_cost  AS DECIMAL(19,6))                    AS ShippingCost,
-        CAST(i.total_for_vat  AS DECIMAL(19,6))                    AS TotalForVAT,
-        CAST(i.vat_value      AS DECIMAL(19,6))                    AS VATValue,
-        CAST(i.final_total    AS DECIMAL(19,6))                    AS FinalTotal,
-        CAST((SELECT SUM(ABS(l.line_total)) FROM dbo.invoices_lines l
-              WHERE l.invoice_stamp_id = i.invoice_stamp_id) AS DECIMAL(19,6)) AS SumLinesTotal,
-        CAST(CAST(i.create_date AS datetime) + CAST(i.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
-        CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt,
-        -- A8: reject rules (NULL = valid row, otherwise the row goes to stg_InvoicesDQP)
-        CAST(CASE WHEN i.invoice_date IS NULL OR i.invoice_date &gt; CAST(GETDATE() AS date)
-                  THEN N'I01: invoice date is missing or in the future'
-                  WHEN NOT EXISTS (SELECT 1 FROM dbo.invoices_lines l WHERE l.invoice_stamp_id = i.invoice_stamp_id)
-                  THEN N'I02: invoice without lines'
-                  WHEN c.number IS NULL THEN N'I03: customer not found'
-                  WHEN e.number IS NULL THEN N'I03: employee not found' END AS NVARCHAR(200)) AS DQP
-FROM    dbo.invoices i
-LEFT JOIN dbo.customers c ON c.number = i.customer
-LEFT JOIN dbo.employees e ON e.number = i.employee
-WHERE   CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) &gt; ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  CAST(LTRIM(RTRIM(i.invoice_stamp_id)) AS VARCHAR(25))     AS InvoiceID,&#xA;        i.invoice_date                                             AS InvoiceDate,&#xA;        CAST(i.customer AS NUMERIC(10,0))                          AS CustomerID,&#xA;        CAST(i.employee AS NUMERIC(6,0))                           AS EmployeeID,&#xA;        i.payment_date                                             AS PaymentDate,&#xA;        CAST(LTRIM(RTRIM(i.currency)) AS VARCHAR(11))              AS CurrencySource,&#xA;        CAST(CASE UPPER(LTRIM(RTRIM(i.currency))) WHEN 'EURO' THEN 'EUR' WHEN 'LIBRA' THEN 'GBP'&#xA;             ELSE LEFT(UPPER(LTRIM(RTRIM(i.currency))), 3) END AS CHAR(3)) AS CurrencyCode,&#xA;        CAST(1 AS DECIMAL(19,10))                                  AS ExchangeRateToEUR,   -- real rate set in A10&#xA;        CAST(i.products_total AS DECIMAL(19,6))                    AS ProductsTotal,&#xA;        CAST(i.shipping_cost  AS DECIMAL(19,6))                    AS ShippingCost,&#xA;        CAST(i.total_for_vat  AS DECIMAL(19,6))                    AS TotalForVAT,&#xA;        CAST(i.vat_value      AS DECIMAL(19,6))                    AS VATValue,&#xA;        CAST(i.final_total    AS DECIMAL(19,6))                    AS FinalTotal,&#xA;        CAST((SELECT SUM(ABS(l.line_total)) FROM dbo.invoices_lines l&#xA;              WHERE l.invoice_stamp_id = i.invoice_stamp_id) AS DECIMAL(19,6)) AS SumLinesTotal,&#xA;        CAST(CAST(i.create_date AS datetime) + CAST(i.create_time AS datetime) AS datetime2(0))           AS CreatedAt,&#xA;        -- A10: last change of the invoice OR any of its lines, so a changed invoice is always extracted complete&#xA;        GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),&#xA;                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))&#xA;                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) AS UpdatedAt,&#xA;        -- A8: reject rules (NULL = valid row, otherwise the row goes to stg_InvoicesDQP)&#xA;        CAST(CASE WHEN i.invoice_date IS NULL OR i.invoice_date &gt; CAST(GETDATE() AS date)&#xA;                  THEN N'I01: invoice date is missing or in the future'&#xA;                  WHEN NOT EXISTS (SELECT 1 FROM dbo.invoices_lines l WHERE l.invoice_stamp_id = i.invoice_stamp_id)&#xA;                  THEN N'I02: invoice without lines'&#xA;                  WHEN c.number IS NULL THEN N'I03: customer not found'&#xA;                  WHEN e.number IS NULL THEN N'I03: employee not found' END AS NVARCHAR(200)) AS DQP&#xA;FROM    dbo.invoices i&#xA;LEFT JOIN dbo.customers c ON c.number = i.customer&#xA;LEFT JOIN dbo.employees e ON e.number = i.employee&#xA;WHERE   GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),&#xA;                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))&#xA;                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) &gt; ?</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -8441,7 +8427,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1C0C3249-70AF-4220-9E8A-3273EA722581}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_Customers;&#xA;TRUNCATE TABLE dbo.stg_Products;&#xA;TRUNCATE TABLE dbo.stg_Suppliers;&#xA;TRUNCATE TABLE dbo.stg_Employees;&#xA;TRUNCATE TABLE dbo.stg_Invoices;&#xA;TRUNCATE TABLE dbo.stg_InvoiceLines;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_Customers;&#xA;TRUNCATE TABLE dbo.stg_Products;&#xA;TRUNCATE TABLE dbo.stg_Suppliers;&#xA;TRUNCATE TABLE dbo.stg_Employees;&#xA;TRUNCATE TABLE dbo.stg_Invoices;&#xA;TRUNCATE TABLE dbo.stg_InvoiceLines;&#xA;-- A10: the rate file is small and always reloaded in full&#xA;TRUNCATE TABLE dbo.stg_CurrencyRate;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -9175,6 +9161,337 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Load Currency Rates"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="A10: Files\CurrencyRates.csv -&gt; stg_CurrencyRate"
+      DTS:DTSID="{AADF0A86-6636-4442-95E1-E27DA2F5D0B7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Currency Rates"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Currency Rates\CurrencyRates csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="CurrencyRates csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Currency Rates\CurrencyRates csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF_CurrencyRates]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF_CurrencyRates]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[CurrencyCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[CurrencyCode]"
+                      length="3"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[CurrencyCode]"
+                      name="CurrencyCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[RateDate]"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateDate]"
+                      name="RateDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateToEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[RateToEUR]"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateToEUR]"
+                      name="RateToEUR"
+                      precision="18"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[CurrencyCode]"
+                      dataType="wstr"
+                      length="3"
+                      name="CurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[RateDate]"
+                      dataType="dbDate"
+                      name="RateDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].ExternalColumns[RateToEUR]"
+                      dataType="numeric"
+                      name="RateToEUR"
+                      precision="18"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Currency Rates\stg_CurrencyRate"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_CurrencyRate"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_CurrencyRate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Currency Rates\stg_CurrencyRate.Connections[OleDbConnection]"
+                  connectionManagerID="{1C0C3249-70AF-4220-9E8A-3273EA722581}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].Columns[CurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CurrencyCode"
+                      externalMetadataColumnId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyCode]"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[CurrencyCode]" />
+                    <inputColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].Columns[RateDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate"
+                      externalMetadataColumnId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[RateDate]"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateDate]" />
+                    <inputColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].Columns[RateToEUR]"
+                      cachedDataType="numeric"
+                      cachedName="RateToEUR"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[RateToEUR]"
+                      lineageId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output].Columns[RateToEUR]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyCode]"
+                      dataType="wstr"
+                      length="3"
+                      name="CurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[RateDate]"
+                      dataType="dbDate"
+                      name="RateDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[RateToEUR]"
+                      dataType="numeric"
+                      name="RateToEUR"
+                      precision="18"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Currency Rates\stg_CurrencyRate.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Currency Rates\stg_CurrencyRate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Currency Rates\stg_CurrencyRate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Currency Rates\stg_CurrencyRate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Currency Rates.Paths[Flat File Source Output]"
+              endId="Package\Load Currency Rates\stg_CurrencyRate.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load Currency Rates\CurrencyRates csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Allocate Shipping and EUR"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="A10: rate per invoice, shipping per line, EUR measures"
+      DTS:DTSID="{B0E31349-CB7C-4933-A829-B469CDB5F20B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Allocate Shipping and EUR"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1C0C3249-70AF-4220-9E8A-3273EA722581}"
+          SQLTask:SqlStatementSource="DECLARE @RunID INT = ?;&#xA;/* =====================================================================================&#xA;   A10: exchange rate per invoice, shipping allocation per line, EUR measures.&#xA;   Runs after Cleanse Staging (rule S1 already corrected ShippingCost).&#xA;   ===================================================================================== */&#xA;&#xA;-- 1. I09: no rate for a foreign currency -&gt; REJECT the invoice and (L04) its lines&#xA;DECLARE @Rejected TABLE (InvoiceID VARCHAR(25) PRIMARY KEY);&#xA;INSERT INTO @Rejected (InvoiceID)&#xA;SELECT i.InvoiceID FROM dbo.stg_Invoices i&#xA;WHERE  i.CurrencyCode &lt;&gt; 'EUR'&#xA;  AND  NOT EXISTS (SELECT 1 FROM dbo.stg_CurrencyRate cr&#xA;                   WHERE cr.CurrencyCode = i.CurrencyCode AND cr.RateDate &lt;= i.InvoiceDate);&#xA;&#xA;INSERT INTO dbo.stg_InvoicesDQP (invoice_stamp_id, invoice_date, customer, employee, payment_date, currency,&#xA;       products_total, shipping_cost, total_for_vat, vat_value, final_total, create_datetime, last_update_datetime, DQP, RunID)&#xA;SELECT i.InvoiceID, CONVERT(NVARCHAR(40), i.InvoiceDate, 23), CONVERT(NVARCHAR(20), i.CustomerID), CONVERT(NVARCHAR(20), i.EmployeeID),&#xA;       CONVERT(NVARCHAR(40), i.PaymentDate, 23), i.CurrencySource, CONVERT(NVARCHAR(40), i.ProductsTotal), CONVERT(NVARCHAR(40), i.ShippingCost),&#xA;       CONVERT(NVARCHAR(40), i.TotalForVAT), CONVERT(NVARCHAR(40), i.VATValue), CONVERT(NVARCHAR(40), i.FinalTotal),&#xA;       CONVERT(NVARCHAR(40), i.CreatedAt, 120), CONVERT(NVARCHAR(40), i.UpdatedAt, 120),&#xA;       N'I09: no exchange rate for the currency on the invoice date', @RunID&#xA;FROM   dbo.stg_Invoices i JOIN @Rejected r ON r.InvoiceID = i.InvoiceID;&#xA;&#xA;INSERT INTO dbo.stg_InvoiceLinesDQP (invoice_line_stamp_id, invoice_stamp_id, product, quantity, unit_price, line_total, line_vat,&#xA;       create_datetime, last_update_datetime, DQP, RunID)&#xA;SELECT l.InvoiceLineID, l.InvoiceID, l.ProductID, CONVERT(NVARCHAR(40), l.Quantity), CONVERT(NVARCHAR(40), l.UnitPrice),&#xA;       CONVERT(NVARCHAR(40), l.LineTotal), CONVERT(NVARCHAR(40), l.LineVAT),&#xA;       CONVERT(NVARCHAR(40), l.CreatedAt, 120), CONVERT(NVARCHAR(40), l.UpdatedAt, 120),&#xA;       N'L04: invoice was rejected (I09)', @RunID&#xA;FROM   dbo.stg_InvoiceLines l JOIN @Rejected r ON r.InvoiceID = l.InvoiceID;&#xA;&#xA;DELETE l FROM dbo.stg_InvoiceLines l JOIN @Rejected r ON r.InvoiceID = l.InvoiceID;&#xA;DELETE i FROM dbo.stg_Invoices     i JOIN @Rejected r ON r.InvoiceID = i.InvoiceID;&#xA;&#xA;-- 2. Exchange rate of the invoice date: the last published rate on or before that day&#xA;--    (the ECB publishes no rates on weekends and holidays -&gt; the previous working day is used)&#xA;UPDATE i&#xA;SET    ExchangeRateToEUR = CASE WHEN i.CurrencyCode = 'EUR' THEN 1 ELSE ISNULL(r.RateToEUR, 1) END&#xA;FROM   dbo.stg_Invoices i&#xA;OUTER APPLY (SELECT TOP 1 cr.RateToEUR&#xA;             FROM   dbo.stg_CurrencyRate cr&#xA;             WHERE  cr.CurrencyCode = i.CurrencyCode AND cr.RateDate &lt;= i.InvoiceDate&#xA;             ORDER BY cr.RateDate DESC) r;&#xA;&#xA;-- 3. Shipping per line, proportional to the line total:&#xA;--    ShippingAllocated = ROUND(ShippingCost * LineTotal / SUM(LineTotal), 6)&#xA;--    (an invoice whose lines are all 0 splits the shipping equally)&#xA;UPDATE l&#xA;SET    ShippingAllocated = ROUND(CASE WHEN x.SumLines = 0 THEN i.ShippingCost / x.Cnt&#xA;                                      ELSE i.ShippingCost * l.LineTotal / x.SumLines END, 6)&#xA;FROM   dbo.stg_InvoiceLines l&#xA;JOIN   dbo.stg_Invoices i ON i.InvoiceID = l.InvoiceID&#xA;JOIN  (SELECT InvoiceID, SUM(LineTotal) AS SumLines, COUNT(*) AS Cnt&#xA;       FROM dbo.stg_InvoiceLines GROUP BY InvoiceID) x ON x.InvoiceID = l.InvoiceID;&#xA;&#xA;-- 4. EUR measures: amount * ExchangeRateToEUR (6 decimals)&#xA;UPDATE i SET ShippingCostEUR = ROUND(i.ShippingCost * i.ExchangeRateToEUR, 6)&#xA;FROM   dbo.stg_Invoices i;&#xA;&#xA;UPDATE l&#xA;SET    UnitPriceEUR         = ROUND(l.UnitPrice * i.ExchangeRateToEUR, 6),&#xA;       LineTotalEUR         = ROUND(l.LineTotal * i.ExchangeRateToEUR, 6),&#xA;       LineVATEUR           = ROUND(l.LineVAT   * i.ExchangeRateToEUR, 6),&#xA;       LineTotalWithVATEUR  = ROUND((l.LineTotal + l.LineVAT) * i.ExchangeRateToEUR, 6),&#xA;       ShippingAllocatedEUR = ROUND(l.ShippingAllocated * i.ExchangeRateToEUR, 6)&#xA;FROM   dbo.stg_InvoiceLines l&#xA;JOIN   dbo.stg_Invoices i ON i.InvoiceID = l.InvoiceID;&#xA;&#xA;-- 5. Rounding residual: the lines must add up exactly to the invoice shipping (original and EUR).&#xA;--    The difference goes to the largest line of the invoice.&#xA;WITH ranked AS (&#xA;    SELECT l.InvoiceLineID, l.InvoiceID,&#xA;           ROW_NUMBER() OVER (PARTITION BY l.InvoiceID ORDER BY l.LineTotal DESC, l.InvoiceLineID) AS rn&#xA;    FROM   dbo.stg_InvoiceLines l&#xA;), diff AS (&#xA;    SELECT i.InvoiceID,&#xA;           i.ShippingCost    - SUM(l.ShippingAllocated)    AS Res,&#xA;           i.ShippingCostEUR - SUM(l.ShippingAllocatedEUR) AS ResEUR&#xA;    FROM   dbo.stg_Invoices i JOIN dbo.stg_InvoiceLines l ON l.InvoiceID = i.InvoiceID&#xA;    GROUP BY i.InvoiceID, i.ShippingCost, i.ShippingCostEUR&#xA;)&#xA;UPDATE l&#xA;SET    ShippingAllocated    = l.ShippingAllocated    + d.Res,&#xA;       ShippingAllocatedEUR = l.ShippingAllocatedEUR + d.ResEUR&#xA;FROM   dbo.stg_InvoiceLines l&#xA;JOIN   ranked r ON r.InvoiceLineID = l.InvoiceLineID AND r.rn = 1&#xA;JOIN   diff d   ON d.InvoiceID = l.InvoiceID&#xA;WHERE  d.Res &lt;&gt; 0 OR d.ResEUR &lt;&gt; 0;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Update Watermarks"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -9311,6 +9628,22 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       DTS:From="Package\Match Customers"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 13"
+      DTS:To="Package\Load Currency Rates" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 14]"
+      DTS:CreationName=""
+      DTS:DTSID="{0280FE8C-DD55-4534-BB48-18336F232F6C}"
+      DTS:From="Package\Load Currency Rates"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 14"
+      DTS:To="Package\Allocate Shipping and EUR" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 15]"
+      DTS:CreationName=""
+      DTS:DTSID="{51FE397B-94A6-4957-A8FB-E261660F815F}"
+      DTS:From="Package\Allocate Shipping and EUR"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 15"
       DTS:To="Package\Update Watermarks" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
@@ -9427,12 +9760,20 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
           TopLeft="94.8,860.0" />
         <NodeLayout
           Size="210.4,41.6"
-          Id="Package\Update Watermarks"
+          Id="Package\Load Currency Rates"
           TopLeft="94.8,930.0" />
         <NodeLayout
           Size="210.4,41.6"
-          Id="Package\End Run Log"
+          Id="Package\Allocate Shipping and EUR"
           TopLeft="94.8,1000.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Update Watermarks"
+          TopLeft="94.8,1070.0" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\End Run Log"
+          TopLeft="94.8,1140.0" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="200.0,61.6">
@@ -9523,7 +9864,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="200.0,971.6">
+          TopLeft="200.0,1111.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -9722,6 +10063,50 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 13]"
           TopLeft="200.0,901.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 14]"
+          TopLeft="200.0,971.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4"
+              Start="0,0"
+              End="0,20.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 15]"
+          TopLeft="200.0,1041.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -11112,6 +11497,57 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Fuzzy Group Customers\stg_CustomerFuzzyGroups">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Currency Rates">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172.0,41.6"
+          Id="Package\Load Currency Rates\CurrencyRates csv"
+          TopLeft="164,30" />
+        <NodeLayout
+          Size="172.0,41.6"
+          Id="Package\Load Currency Rates\stg_CurrencyRate"
+          TopLeft="164,140" />
+        <EdgeLayout
+          Id="Package\Load Currency Rates.Paths[Flat File Source Output]"
+          TopLeft="250,71.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.4"
+              Start="0,0"
+              End="0,60.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Currency Rates\stg_CurrencyRate">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

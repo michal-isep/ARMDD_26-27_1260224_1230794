@@ -15,7 +15,10 @@ SELECT  CAST(LTRIM(RTRIM(i.invoice_stamp_id)) AS VARCHAR(25))     AS InvoiceID,
         CAST((SELECT SUM(ABS(l.line_total)) FROM dbo.invoices_lines l
               WHERE l.invoice_stamp_id = i.invoice_stamp_id) AS DECIMAL(19,6)) AS SumLinesTotal,
         CAST(CAST(i.create_date AS datetime) + CAST(i.create_time AS datetime) AS datetime2(0))           AS CreatedAt,
-        CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) AS UpdatedAt,
+        -- A10: last change of the invoice OR any of its lines, so a changed invoice is always extracted complete
+        GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),
+                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))
+                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) AS UpdatedAt,
         -- A8: reject rules (NULL = valid row, otherwise the row goes to stg_InvoicesDQP)
         CAST(CASE WHEN i.invoice_date IS NULL OR i.invoice_date > CAST(GETDATE() AS date)
                   THEN N'I01: invoice date is missing or in the future'
@@ -26,4 +29,6 @@ SELECT  CAST(LTRIM(RTRIM(i.invoice_stamp_id)) AS VARCHAR(25))     AS InvoiceID,
 FROM    dbo.invoices i
 LEFT JOIN dbo.customers c ON c.number = i.customer
 LEFT JOIN dbo.employees e ON e.number = i.employee
-WHERE   CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)) > ?
+WHERE   GREATEST(CAST(CAST(i.last_update_date AS datetime) + CAST(i.last_update_time AS datetime) AS datetime2(0)),
+                 (SELECT MAX(CAST(CAST(x.last_update_date AS datetime) + CAST(x.last_update_time AS datetime) AS datetime2(0)))
+                  FROM dbo.invoices_lines x WHERE x.invoice_stamp_id = i.invoice_stamp_id)) > ?
