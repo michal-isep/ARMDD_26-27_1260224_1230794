@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Load Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{75645B2A-B28C-4CD7-90FE-560E7C74B42E}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{C99852B5-126A-468D-9BD0-C6A51A7D7647}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -21,7 +21,6 @@
       DTS:refId="Package\Load FactCurrencyRate"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
-      DTS:Disabled="True"
       DTS:DTSID="{F5AB3045-D5AB-4C96-87B2-E11CF66334E7}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
@@ -136,6 +135,84 @@
               </outputs>
             </component>
             <component
+              refId="Package\Load FactCurrencyRate\Data Conversion 1"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrencyRate\Data Conversion 1.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Data Conversion 1.Inputs[Data Conversion Input].Columns[EUR]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="EUR"
+                      lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[EUR]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of EUR]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="3"
+                      lineageId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of EUR]"
+                      name="Copy of EUR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[EUR]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load FactCurrencyRate\Derived Column"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -191,6 +268,29 @@
                           name="FriendlyExpression">RateToEUR == 0 ? (DT_NUMERIC,18,6)0 : (DT_NUMERIC,18,6)ROUND(1.0 / (DT_NUMERIC,18,6)RateToEUR,6)</property>
                       </properties>
                     </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[EUR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="3"
+                      lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[EUR]"
+                      name="EUR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"EUR"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"EUR"</property>
+                      </properties>
+                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -212,6 +312,388 @@
                       refId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrencyRate\Fact already Exist?"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Fact already Exist?"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[FactCurrencyRate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[FactCurrencyRate]) [refTable]
+where [refTable].[DateKey] = ? and [refTable].[SourceCurrencyKey] = ? and [refTable].[DestinationCurrencyKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceCurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DestinationCurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceDestinationExchangeRate" dataType="DT_NUMERIC" length="0" precision="18" scale="6" codePage="0"/&gt;&lt;referenceColumn name="DestinationSourceExchangeRate" dataType="DT_NUMERIC" length="0" precision="18" scale="6" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]};#{Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]};#{Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactCurrencyRate\Fact already Exist?.Connections[OleDbConnection]"
+                  connectionManagerID="{96567BC4-7892-4C3A-BCA5-419D23E8151B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DataMart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DateKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DestinationCurrencyKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input].Columns[CurrencyKey1]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SourceCurrencyKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrencyRate\Fact Equal?"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Fact Equal?"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[FactCurrencyRate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[FactCurrencyRate]) [refTable]
+where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[DateKey] = ? and [refTable].[SourceCurrencyKey] = ? and [refTable].[DestinationSourceExchangeRate] = ? and [refTable].[DestinationCurrencyKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceCurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DestinationCurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceDestinationExchangeRate" dataType="DT_NUMERIC" length="0" precision="18" scale="6" codePage="0"/&gt;&lt;referenceColumn name="DestinationSourceExchangeRate" dataType="DT_NUMERIC" length="0" precision="18" scale="6" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactCurrencyRate\OLE DB Source.Outputs[OLE DB Source Output].Columns[RateToEUR]};#{Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]};#{Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]};#{Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[inverseRate]};#{Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactCurrencyRate\Fact Equal?.Connections[OleDbConnection]"
+                  connectionManagerID="{96567BC4-7892-4C3A-BCA5-419D23E8151B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DataMart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DateKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SourceCurrencyKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input].Columns[CurrencyKey1]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DestinationCurrencyKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input].Columns[inverseRate]"
+                      cachedDataType="numeric"
+                      cachedName="inverseRate"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[inverseRate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DestinationSourceExchangeRate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input].Columns[RateToEUR]"
+                      cachedDataType="numeric"
+                      cachedName="RateToEUR"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      lineageId="Package\Load FactCurrencyRate\OLE DB Source.Outputs[OLE DB Source Output].Columns[RateToEUR]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SourceDestinationExchangeRate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -319,6 +801,12 @@
                       cachedScale="6"
                       externalMetadataColumnId="Package\Load FactCurrencyRate\FactCurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[DestinationSourceExchangeRate]"
                       lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[inverseRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\FactCurrencyRate.Inputs[OLE DB Destination Input].Columns[CurrencyKey1]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\FactCurrencyRate.Inputs[OLE DB Destination Input].ExternalColumns[DestinationCurrencyKey]"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -480,7 +968,7 @@ where [refTable].[CurrencyCode] = ?</property>
                 <output
                   refId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="RedirectRow"
+                  errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Inputs[Lookup Input]">
@@ -638,7 +1126,7 @@ where [refTable].[FullDate] = ?</property>
                 <output
                   refId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="RedirectRow"
+                  errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load FactCurrencyRate\Lookup DateKey.Inputs[Lookup Input]">
@@ -685,6 +1173,166 @@ where [refTable].[FullDate] = ?</property>
                       refId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup euro CurrencyKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimCurrency]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimCurrency]) [refTable]
+where [refTable].[CurrencyCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CurrencyCode" dataType="DT_STR" length="3" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CurrencyName" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Symbol" dataType="DT_WSTR" length="5" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of EUR]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Connections[OleDbConnection]"
+                  connectionManagerID="{96567BC4-7892-4C3A-BCA5-419D23E8151B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DataMart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input].Columns[Copy of EUR]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Copy of EUR"
+                      lineageId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of EUR]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CurrencyCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      name="CurrencyKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CurrencyKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -843,6 +1491,182 @@ where [refTable].[FullDate] = ?</property>
                 </output>
               </outputs>
             </component>
+            <component
+              refId="Package\Load FactCurrencyRate\Update FactCurrencyRate"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update FactCurrencyRate"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[FactCurrencyRate]
+   SET [SourceDestinationExchangeRate] = ?
+      ,[DestinationSourceExchangeRate] = ?
+ WHERE [DateKey] = ? AND
+       [SourceCurrencyKey] = ? AND
+       [DestinationCurrencyKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Connections[OleDbConnection]"
+                  connectionManagerID="{96567BC4-7892-4C3A-BCA5-419D23E8151B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].Columns[RateToEUR]"
+                      cachedDataType="numeric"
+                      cachedName="RateToEUR"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load FactCurrencyRate\OLE DB Source.Outputs[OLE DB Source Output].Columns[RateToEUR]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].Columns[inverseRate]"
+                      cachedDataType="numeric"
+                      cachedName="inverseRate"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output].Columns[inverseRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].Columns[CurrencyKey1]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output].Columns[CurrencyKey]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load FactCurrencyRate\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="numeric"
+                      name="Param_0"
+                      precision="18"
+                      scale="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="numeric"
+                      name="Param_1"
+                      precision="18"
+                      scale="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="i4"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="i4"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
           <paths>
             <path
@@ -851,8 +1675,13 @@ where [refTable].[FullDate] = ?</property>
               name="Data Conversion Output"
               startId="Package\Load FactCurrencyRate\Data Conversion.Outputs[Data Conversion Output]" />
             <path
+              refId="Package\Load FactCurrencyRate.Paths[Data Conversion Output1]"
+              endId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\Load FactCurrencyRate\Data Conversion 1.Outputs[Data Conversion Output]" />
+            <path
               refId="Package\Load FactCurrencyRate.Paths[Derived Column Output]"
-              endId="Package\Load FactCurrencyRate\FactCurrencyRate.Inputs[OLE DB Destination Input]"
+              endId="Package\Load FactCurrencyRate\Data Conversion 1.Inputs[Data Conversion Input]"
               name="Derived Column Output"
               startId="Package\Load FactCurrencyRate\Derived Column.Outputs[Derived Column Output]" />
             <path
@@ -865,6 +1694,26 @@ where [refTable].[FullDate] = ?</property>
               endId="Package\Load FactCurrencyRate\Derived Column.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrencyRate\Lookup CurrencyKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactCurrencyRate.Paths[Lookup Match Output2]"
+              endId="Package\Load FactCurrencyRate\Fact Equal?.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactCurrencyRate.Paths[Lookup Match Output3]"
+              endId="Package\Load FactCurrencyRate\Fact already Exist?.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactCurrencyRate\Lookup euro CurrencyKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactCurrencyRate.Paths[Lookup No Match Output]"
+              endId="Package\Load FactCurrencyRate\Update FactCurrencyRate.Inputs[OLE DB Command Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load FactCurrencyRate\Fact Equal?.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load FactCurrencyRate.Paths[Lookup No Match Output1]"
+              endId="Package\Load FactCurrencyRate\FactCurrencyRate.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load FactCurrencyRate\Fact already Exist?.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\Load FactCurrencyRate.Paths[OLE DB Source Output]"
               endId="Package\Load FactCurrencyRate\Data Conversion.Inputs[Data Conversion Input]"
@@ -904,13 +1753,13 @@ where [refTable].[FullDate] = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="148,41.6"
-          Id="Package\Load FactSales"
-          TopLeft="128.571428845123,85.6470587484565" />
-        <NodeLayout
           Size="187.2,41.6"
           Id="Package\Load FactCurrencyRate"
           TopLeft="326.428572123452,86.4117646301391" />
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\Load FactSales"
+          TopLeft="128.571428845123,85.6470587484565" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -918,22 +1767,30 @@ where [refTable].[FullDate] = ?</property>
     design-time-name="Package\Load FactCurrencyRate">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\Load FactCurrencyRate\Lookup DateKey"
-          TopLeft="326.99999512732,222.999996677041" />
+          Size="152.8,41.6"
+          Id="Package\Load FactCurrencyRate\Derived Column"
+          TopLeft="249.285709111362,354.705878279923" />
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Load FactCurrencyRate\Lookup CurrencyKey"
+          TopLeft="237.285709290176,274.70587786269" />
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Load FactCurrencyRate\OLE DB Source"
-          TopLeft="319.999995231628,58.9999991208315" />
+          TopLeft="234.285709334879,30.7058814985736" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load FactCurrencyRate\Lookup DateKey"
+          TopLeft="241.285709230571,194.705879054783" />
         <NodeLayout
           Size="155.2,41.6"
           Id="Package\Load FactCurrencyRate\Data Conversion"
-          TopLeft="322.999995186925,136.999997958541" />
+          TopLeft="237.285709290176,108.705880336283" />
         <EdgeLayout
           Id="Package\Load FactCurrencyRate.Paths[OLE DB Source Output]"
-          TopLeft="397.699995209277,100.599999120832">
+          TopLeft="311.985709312528,72.3058814985741">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -954,66 +1811,8 @@ where [refTable].[FullDate] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Data Conversion Output]"
-          TopLeft="402.599995157122,178.599997958541">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,44.3999987185001"
-              Start="0,0"
-              End="0,36.8999987185001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,36.8999987185001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="175.2,41.6"
-          Id="Package\Load FactCurrencyRate\Lookup CurrencyKey"
-          TopLeft="322.999995186925,302.999995484948" />
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output]"
-          TopLeft="407.599995157122,264.599996677041">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.3999988079071"
-              Start="0,0"
-              End="0,30.8999988079071">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,30.8999988079071" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,9.64531190395354,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="161.6,41.6"
-          Id="Package\Load FactCurrencyRate\FactCurrencyRate"
-          TopLeft="328.999995097518,467.399993309379" />
-        <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Load FactCurrencyRate\Derived Column"
-          TopLeft="334.999995008111,382.999995902181" />
-        <EdgeLayout
           Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output1]"
-          TopLeft="410.999995097518,344.599995484948">
+          TopLeft="325.285709200769,316.30587786269">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1036,19 +1835,219 @@ where [refTable].[FullDate] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Derived Column Output]"
-          TopLeft="410.599995052815,424.599995902181">
+          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output]"
+          TopLeft="321.885709260374,236.305879054783">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,42.799997407198"
+              EndConnector="0,38.3999988079073"
               Start="0,0"
-              End="0,35.299997407198">
+              End="0,30.8999988079073">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.299997407198" />
+                    End="0,30.8999988079073" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.64531190395364,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Data Conversion Output]"
+          TopLeft="316.885709260374,150.305880336283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.3999987185"
+              Start="0,0"
+              End="0,36.8999987185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.8999987185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="132,41.6"
+          Id="Package\Load FactCurrencyRate\Fact Equal?"
+          TopLeft="532.857143991456,561.988235164751" />
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\Load FactCurrencyRate\FactCurrencyRate"
+          TopLeft="257.571423516893,652.85881669937" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Load FactCurrencyRate\Fact already Exist?"
+          TopLeft="252.857143395409,563.576470443452" />
+        <NodeLayout
+          Size="198.4,41.6"
+          Id="Package\Load FactCurrencyRate\Update FactCurrencyRate"
+          TopLeft="493.571429622113,653.929411558256" />
+        <NodeLayout
+          Size="199.2,41.6"
+          Id="Package\Load FactCurrencyRate\Lookup euro CurrencyKey"
+          TopLeft="233.57142906864,491.235293935998" />
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output]"
+          TopLeft="595.814286806784,603.588235164751">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.3411763935048"
+              Start="0,0"
+              End="0,42.8411763935048">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8411763935048" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,15.6159006967524,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output1]"
+          TopLeft="337.214283456151,605.176470443452">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6823462559175"
+              Start="0,0"
+              End="0,40.1823462559175">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1823462559175" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,14.2864856279588,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output2]"
+          TopLeft="419.257143395409,583.582352804101">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="113.600000596047,0"
+              Start="0,0"
+              End="106.100000596047,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="106.100000596047,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="4.85861357927329,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output3]"
+          TopLeft="334.614286232025,532.835293935998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.7411765074539"
+              Start="0,0"
+              End="0,23.2411765074539">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.2411765074539" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,5.81590075372696,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load FactCurrencyRate\Data Conversion 1"
+          TopLeft="255.714286258634,419.87058815687" />
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Derived Column Output]"
+          TopLeft="325.685709111362,396.305878279923">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.4285771472722,23.5647098769463"
+              Start="0,0"
+              End="12.4285771472722,16.0647098769463">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.78235493847316" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.78235493847316"
+                    Point2="0,11.7823549384732"
+                    Point3="4,11.7823549384732" />
+                  <mssgle:LineSegment
+                    End="8.42857714727222,11.7823549384732" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.42857714727222,11.7823549384732"
+                    Point2="12.4285771472722,11.7823549384732"
+                    Point3="12.4285771472722,15.7823549384732" />
+                  <mssgle:LineSegment
+                    End="12.4285771472722,16.0647098769463" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Data Conversion Output1]"
+          TopLeft="335.642857663637,461.47058815687">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.7647057791281"
+              Start="0,0"
+              End="0,22.2647057791281">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.2647057791281" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1061,7 +2060,7 @@ where [refTable].[FullDate] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\Lookup DateKey">
+    design-time-name="Package\Load FactCurrencyRate\Lookup CurrencyKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -1071,12 +2070,12 @@ where [refTable].[FullDate] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[DimDate]</Value>
+          type="q3:string">[dbo].[DimCurrency]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1097,7 +2096,43 @@ where [refTable].[FullDate] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\Lookup CurrencyKey">
+    design-time-name="Package\Load FactCurrencyRate\Lookup DateKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimDate]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrencyRate\FactCurrencyRate">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrencyRate\Lookup euro CurrencyKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -1116,19 +2151,6 @@ where [refTable].[FullDate] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\FactCurrencyRate">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
