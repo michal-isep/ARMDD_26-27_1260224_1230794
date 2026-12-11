@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Load Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{0B5CEB10-3B34-4A16-915C-66426BF1C018}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{75645B2A-B28C-4CD7-90FE-560E7C74B42E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -21,6 +21,7 @@
       DTS:refId="Package\Load FactCurrencyRate"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
+      DTS:Disabled="True"
       DTS:DTSID="{F5AB3045-D5AB-4C96-87B2-E11CF66334E7}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
@@ -909,7 +910,7 @@ where [refTable].[FullDate] = ?</property>
         <NodeLayout
           Size="187.2,41.6"
           Id="Package\Load FactCurrencyRate"
-          TopLeft="366.428572208602,118.52941166081" />
+          TopLeft="326.428572123452,86.4117646301391" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
