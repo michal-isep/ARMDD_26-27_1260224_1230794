@@ -1,7 +1,7 @@
 # MoreRhythm Data Mart – Part 2 Report: sections by Person A (1260224)
 
 > Scope: SSIS project setup and master package (A6), incremental extraction into the Staging Area (A7),
-> data cleansing and DQP tables (A8).
+> data cleansing and DQP tables (A8), customer de-duplication (A9).
 > Related files: `SSIS/MoreRhythm_ETL/MoreRhythm_ETL/` (`Project.params`, `Data Mart ETL Package.dtsx`,
 > `Load Staging Area.dtsx`, `SQL Scripts/Staging Area/`, `SQL Scripts/Data Mart/`, `SQL Scripts/Extract/`).
 
@@ -164,6 +164,11 @@ Already during extraction the queries:
 The full queries are in `SQL Scripts/Extract/`. Rows that cannot be corrected automatically (e.g. the
 two products without any data, `Z001` and `CORSR`) are handled by the cleansing step and the DQP tables.
 
+The supplier extraction also takes the contact data needed by `DimSupplier` (phone, mobile, e-mail,
+contact name and position, address, and `PaymentTerms` from `days_pay_invoices`). Because the source
+only stores the currency as text (`EURO`), the staging table `stg_Currency` provides the name and symbol
+of each ISO currency for `DimCurrency` (EUR – Euro – €, GBP – Pound sterling – £).
+
 ### 2.4 Run log and error handling
 
 Every run is recorded in `etl_RunLog`. An **OnError event handler** on the package runs the task
@@ -323,3 +328,136 @@ invoices with `QualityFlags` (I04, I05, I07, `EURO` → `EUR`) and invoice lines
 *Figure 17 – After the second run: nothing changed in the source, so 0 rows were extracted and the
 `stg_` tables are empty (they are emptied at the start of every run). The DQP tables keep their history:
 still the same 2 products from run 21, no duplicates.*
+
+---
+
+## 4. Customer De-duplication
+
+### 4.1 The problem
+
+The same real customer sometimes exists two or three times in the source, because it was registered
+again with a small difference. If nothing is done, the Data Mart counts one customer as two, and its
+sales are split between them. Three cases exist in the data:
+
+| Customers | Name in the source | What is the same | What differs |
+|---|---|---|---|
+| 10 and 18 | *Eira e Beira, lda* (twice) | everything, including the tax number | only the record (created twice) |
+| 5 and 26 | *Coro Nossa Senhora Assunção* / *Coro N. Senhora Assunção* | zip code, phone, address | `N.` abbreviation, two digits of the tax number swapped |
+| 8 and 22 | *Luz e Som, lda* / *Luz e Som Lda.* | zip code, address | punctuation, two digits of the tax number swapped |
+
+The rules were defined in the Part 1 report (Section 7.2). A9 implements them in `Load Staging Area`
+with three new tasks after Cleanse Staging.
+
+![Load Staging Area with de-duplication](screenshots/part2/a9_control_flow.png)
+
+*Figure 18 – Control flow after A9: Prepare Customer Matching → Fuzzy Group Customers → Match Customers.*
+
+| Task | Type | What it does |
+|---|---|---|
+| Prepare Customer Matching | Execute SQL | copies the extracted customers into `stg_CustomerMatchBase` in a standard form |
+| Fuzzy Group Customers | Data Flow (**Fuzzy Grouping**) | groups customers with the same zip code and a similar name |
+| Match Customers | Execute SQL | confirms the duplicates, chooses the survivor, fills `CustomerDuplicate_Lookup`, re-keys the sales |
+
+### 4.2 Standardisation
+
+To compare two customers, both are first written in the same form (A8 already made `CustomerNameNorm`):
+
+| Field | Rule | Example |
+|---|---|---|
+| `CustomerNameNorm` | upper case, no accents or punctuation, `N.` → `NOSSA`, `LDA` / `S.A.` removed | *Coro N. Senhora Assunção* → `CORO NOSSA SENHORA ASSUNCAO` |
+| `AddressNorm` | the same, plus `R.` → `RUA`, `Av.` → `AVENIDA` | *R. Almirante Pinheiro Azevedo* → `RUA ALMIRANTE PINHEIRO AZEVEDO` |
+| `PhoneDigits` | digits only | `245 475 457` → `245475457` |
+| `Completeness` | number of filled fields among tax number, phone, mobile, e-mail, contact, address | customer 26 → 5 |
+| `Matchable` | internal branches (`Interno`) and the generic cash customer are never merged | customers 2, 20, 24, 25 → 0 |
+
+`stg_CustomerMatchBase` is **not** emptied between runs: it keeps the last version of every customer
+ever extracted. So in an incremental run a new customer is also compared with the old ones.
+
+### 4.3 Fuzzy Grouping
+
+The data flow *Fuzzy Group Customers* reads the matchable customers and sends them through the SSIS
+**Fuzzy Grouping** transformation:
+
+| Column | Match type | Minimum similarity |
+|---|---|---|
+| `CustomerNameNorm` | Fuzzy | 0.80 |
+| `ZipCode` | Exact | – |
+
+Requiring the same zip code is the **blocking** step of the rules: only customers in the same zip code are
+compared, so the number of comparisons stays small on large data. Fuzzy Grouping gives every row a
+`_key_in` (its own id) and a `_key_out` (the id of the first row of its group); rows with the same
+`_key_out` belong together. The result is written to `stg_CustomerFuzzyGroups`.
+
+![Fuzzy Group Customers data flow](screenshots/part2/a9_dataflow_fuzzy.png)
+
+*Figure 19 – Data flow `Fuzzy Group Customers`: 22 matchable customers in, 22 rows with their group key out.*
+
+![Fuzzy Grouping columns](screenshots/part2/a9_fuzzy_columns.png)
+
+*Figure 20 – Fuzzy Grouping editor: `CustomerNameNorm` fuzzy with minimum similarity 0.80, `ZipCode` exact.*
+
+On the sample it finds exactly three groups: {5, 26}, {8, 22} and {10, 18}.
+
+### 4.4 Matching rules
+
+*Match Customers* turns the groups into confirmed duplicate pairs:
+
+- **M1 – same tax number** (`SAME_NIF`, score 1): two matchable customers with the same tax number are
+  the same customer. Pair {10, 18}.
+- **M2 – fuzzy** (`FUZZY_NAME_ZIP`): same Fuzzy Grouping group **and** at least one extra piece of
+  evidence, so that two different people with a similar name in the same zip code are not merged:
+  the tax numbers differ in at most 2 digits, or the same phone, mobile or e-mail, or at least 80 % of the
+  address words are the same. Pairs {5, 26} (tax number differs in 2 digits, same phone, same address) and
+  {8, 22} (tax number differs in 2 digits, address words 4 of 5).
+
+Pairs are then joined into groups (if A = B and B = C, then {A, B, C} is one customer), by repeating an
+update until no group changes.
+
+### 4.5 Survivor and survivorship
+
+In each group one record is kept, the **survivor**, chosen in this order:
+
+1. a customer that was already a survivor in an earlier run (its Data Mart key stays the same);
+2. a valid tax number check digit;
+3. the most complete record;
+4. the record created first;
+5. the lowest id.
+
+| Group | Survivor | Why |
+|---|---|---|
+| {10, 18} | **10** | equally complete, 10 was created first |
+| {5, 26} | **26** | more complete (e-mail and mobile; customer 5's e-mail was invalid) |
+| {8, 22} | **8** | equally complete, 8 was created first |
+
+Empty fields of the survivor are then filled from the other members (**survivorship**), most recently
+updated first: customer 26 gets the contact name *Maria* from 5, customer 8 gets the phone from 22.
+
+### 4.6 CustomerDuplicate_Lookup and the sales
+
+Every customer gets one row in `CustomerDuplicate_Lookup`: `SourceCustomerID → SurvivorCustomerID`,
+with `MatchRule` `SELF`, `SAME_NIF` or `FUZZY_NAME_ZIP`, the score and the `RunID`. An existing row is
+**never changed** by a later run, so a customer key in the Data Mart never moves.
+
+The task then fills `SurvivorCustomerID` in `stg_Customers` and in `stg_Invoices`. The Data Mart uses it:
+
+- `DimCustomer` loads only survivors (`SurvivorCustomerID = CustomerID`): **26 → 23 customers**;
+- `FactSales` looks up the customer with `SurvivorCustomerID`, so the 5 invoices of customers 5, 18
+  and 22 count for their survivor.
+
+### 4.7 Test
+
+| Check | Expected | Result |
+|---|---|---|
+| groups found by Fuzzy Grouping | {5, 26}, {8, 22}, {10, 18} | ✔ |
+| `CustomerDuplicate_Lookup` | 23 SELF, 1 SAME_NIF (18 → 10), 2 FUZZY_NAME_ZIP (5 → 26, 22 → 8) | ✔ |
+| customers after de-duplication | 23 of 26 | ✔ |
+| invoices re-keyed | 5 | ✔ |
+| second full load | same 26 rows, nothing added or changed | ✔ |
+| incremental run without changes | 0 rows, lookup unchanged | ✔ |
+
+The queries are in `SQL Scripts/Tests/A9_Verify.sql`.
+
+![A9 verification](screenshots/part2/a9_verify_results.png)
+
+*Figure 21 – Results of `A9_Verify.sql`: the three Fuzzy Grouping groups, the duplicates with their
+survivor and rule, 26 → 23 customers, the survivors after survivorship and the 5 re-keyed invoices.*
