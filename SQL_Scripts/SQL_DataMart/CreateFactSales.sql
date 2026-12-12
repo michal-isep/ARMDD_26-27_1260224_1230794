@@ -1,7 +1,7 @@
 IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'FactSales')	
 	CREATE TABLE [dbo].[FactSales](
-		[InvoiceID] [char](25) NOT NULL,
-		[InvoiceLineID] [char](25) NOT NULL,
+		[InvoiceID] [varchar](25) NOT NULL,
+		[InvoiceLineID] [varchar](25) NOT NULL,
 		[CustomerKey] [int] NOT NULL,
 		[ProductKey] [int] NOT NULL,
 		[EmployeeKey] [int] NOT NULL,
