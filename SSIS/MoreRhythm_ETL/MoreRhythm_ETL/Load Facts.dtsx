@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Load Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="46"
-  DTS:VersionGUID="{7AF09059-1EB6-4C53-B755-C789EF4E9C32}">
+  DTS:VersionBuild="47"
+  DTS:VersionGUID="{0D14CA38-1EE2-40C6-A71F-B5E81A64088C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1813,6 +1813,201 @@ where [refTable].[CurrencyCode] = ?</property>
               </outputs>
             </component>
             <component
+              refId="Package\Load FactSales\Data Conversion 1"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input].Columns[UnitPriceOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="UnitPriceOriginalCurrency"
+                      cachedPrecision="38"
+                      cachedScale="12"
+                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input].Columns[LineAmountWithoutVATOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="LineAmountWithoutVATOriginalCurrency"
+                      cachedPrecision="38"
+                      cachedScale="12"
+                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input].Columns[VATAmountOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="VATAmountOriginalCurrency"
+                      cachedPrecision="38"
+                      cachedScale="12"
+                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input].Columns[LineAmountWithVATOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="LineAmountWithVATOriginalCurrency"
+                      cachedPrecision="38"
+                      cachedScale="12"
+                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input].Columns[ShippingCostAllocatedOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="ShippingCostAllocatedOriginalCurrency"
+                      cachedPrecision="38"
+                      cachedScale="12"
+                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]"
+                      name="Copy of UnitPriceOriginalCurrency"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]"
+                      name="Copy of LineAmountWithoutVATOriginalCurrency"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]"
+                      name="Copy of VATAmountOriginalCurrency"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]"
+                      name="Copy of LineAmountWithVATOriginalCurrency"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]"
+                      name="Copy of ShippingCostAllocatedOriginalCurrency"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load FactSales\Derived Column"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -2341,7 +2536,7 @@ where [refTable].[InvoiceID] = ? and [refTable].[InvoiceLineID] = ? and [refTabl
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[InvoiceID]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[InvoiceLineID]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[Quantity]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[UnitPriceEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineTotalEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineVATEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineTotalWithVATEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[ShippingAllocatedEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[DateKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[CurrencyKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[CustomerKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[ProductKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[EmployeeKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[SupplierKey]};#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]};#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]};#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]};#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]};#{Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]};</property>
+                  name="ParameterMap">#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[InvoiceID]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[InvoiceLineID]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[Quantity]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[UnitPriceEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineTotalEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineVATEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineTotalWithVATEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[ShippingAllocatedEUR]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[DateKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[CurrencyKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[CustomerKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[ProductKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[EmployeeKey]};#{Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[SupplierKey]};#{Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]};#{Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]};#{Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]};#{Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]};#{Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2605,17 +2800,17 @@ where [refTable].[InvoiceID] = ? and [refTable].[InvoiceLineID] = ? and [refTabl
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[ShippingCostAllocatedOriginalCurrency]"
+                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[Copy of UnitPriceOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="ShippingCostAllocatedOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]">
+                      cachedName="Copy of UnitPriceOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]">
                       <properties>
                         <property
                           dataType="System.String"
                           description="Specifies the column in the reference table that a column joins."
-                          name="JoinToReferenceColumn">ShippingCostAllocatedStandardCurrency</property>
+                          name="JoinToReferenceColumn">UnitPriceStandardCurrency</property>
                         <property
                           dataType="System.Null"
                           description="Specifies the column in the reference table from which a column is copied."
@@ -2623,48 +2818,12 @@ where [refTable].[InvoiceID] = ? and [refTable].[InvoiceLineID] = ? and [refTabl
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[LineAmountWithVATOriginalCurrency]"
+                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[Copy of LineAmountWithoutVATOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="LineAmountWithVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]">
-                      <properties>
-                        <property
-                          dataType="System.String"
-                          description="Specifies the column in the reference table that a column joins."
-                          name="JoinToReferenceColumn">LineAmountWithVATStandardCurrency</property>
-                        <property
-                          dataType="System.Null"
-                          description="Specifies the column in the reference table from which a column is copied."
-                          name="CopyFromReferenceColumn" />
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[VATAmountOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="VATAmountOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]">
-                      <properties>
-                        <property
-                          dataType="System.String"
-                          description="Specifies the column in the reference table that a column joins."
-                          name="JoinToReferenceColumn">VATAmountStandardCurrency</property>
-                        <property
-                          dataType="System.Null"
-                          description="Specifies the column in the reference table from which a column is copied."
-                          name="CopyFromReferenceColumn" />
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[LineAmountWithoutVATOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="LineAmountWithoutVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]">
+                      cachedName="Copy of LineAmountWithoutVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -2677,17 +2836,53 @@ where [refTable].[InvoiceID] = ? and [refTable].[InvoiceLineID] = ? and [refTabl
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[UnitPriceOriginalCurrency]"
+                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[Copy of VATAmountOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="UnitPriceOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]">
+                      cachedName="Copy of VATAmountOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]">
                       <properties>
                         <property
                           dataType="System.String"
                           description="Specifies the column in the reference table that a column joins."
-                          name="JoinToReferenceColumn">UnitPriceStandardCurrency</property>
+                          name="JoinToReferenceColumn">VATAmountStandardCurrency</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[Copy of LineAmountWithVATOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of LineAmountWithVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">LineAmountWithVATStandardCurrency</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input].Columns[Copy of ShippingCostAllocatedOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of ShippingCostAllocatedOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ShippingCostAllocatedStandardCurrency</property>
                         <property
                           dataType="System.Null"
                           description="Specifies the column in the reference table from which a column is copied."
@@ -2912,45 +3107,45 @@ where [refTable].[InvoiceID] = ? and [refTable].[InvoiceLineID] = ? and [refTabl
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[LineAmountWithoutVATStandardCurrency]"
                       lineageId="Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[LineTotalEUR]" />
                     <inputColumn
-                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[UnitPriceOriginalCurrency]"
+                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Copy of UnitPriceOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="UnitPriceOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
+                      cachedName="Copy of UnitPriceOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPriceOriginalCurrency]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]" />
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]" />
                     <inputColumn
-                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[LineAmountWithoutVATOriginalCurrency]"
+                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Copy of LineAmountWithoutVATOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="LineAmountWithoutVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
+                      cachedName="Copy of LineAmountWithoutVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[LineAmountWithoutVATOriginalCurrency]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]" />
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]" />
                     <inputColumn
-                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[VATAmountOriginalCurrency]"
+                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Copy of VATAmountOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="VATAmountOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
+                      cachedName="Copy of VATAmountOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[VATAmountOriginalCurrency]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]" />
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]" />
                     <inputColumn
-                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[LineAmountWithVATOriginalCurrency]"
+                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Copy of LineAmountWithVATOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="LineAmountWithVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
+                      cachedName="Copy of LineAmountWithVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[LineAmountWithVATOriginalCurrency]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]" />
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]" />
                     <inputColumn
-                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[ShippingCostAllocatedOriginalCurrency]"
+                      refId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Copy of ShippingCostAllocatedOriginalCurrency]"
                       cachedDataType="numeric"
-                      cachedName="ShippingCostAllocatedOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
+                      cachedName="Copy of ShippingCostAllocatedOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
                       externalMetadataColumnId="Package\Load FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ShippingCostAllocatedOriginalCurrency]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]" />
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -5607,46 +5802,6 @@ where [refTable].[SupplierID] = ?</property>
                       externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
                       lineageId="Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[ShippingAllocatedEUR]" />
                     <inputColumn
-                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[UnitPriceOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="UnitPriceOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[UnitPriceOriginalCurrency]" />
-                    <inputColumn
-                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[LineAmountWithoutVATOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="LineAmountWithoutVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithoutVATOriginalCurrency]" />
-                    <inputColumn
-                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[VATAmountOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="VATAmountOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[VATAmountOriginalCurrency]" />
-                    <inputColumn
-                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[LineAmountWithVATOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="LineAmountWithVATOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_9]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[LineAmountWithVATOriginalCurrency]" />
-                    <inputColumn
-                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[ShippingCostAllocatedOriginalCurrency]"
-                      cachedDataType="numeric"
-                      cachedName="ShippingCostAllocatedOriginalCurrency"
-                      cachedPrecision="38"
-                      cachedScale="12"
-                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_10]"
-                      lineageId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output].Columns[ShippingCostAllocatedOriginalCurrency]" />
-                    <inputColumn
                       refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[InvoiceID]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -5698,6 +5853,46 @@ where [refTable].[SupplierID] = ?</property>
                       cachedName="DateKey"
                       externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_17]"
                       lineageId="Package\Load FactSales\Union All.Outputs[Union All Output 1].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[Copy of UnitPriceOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of UnitPriceOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of UnitPriceOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[Copy of LineAmountWithoutVATOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of LineAmountWithoutVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithoutVATOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[Copy of VATAmountOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of VATAmountOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of VATAmountOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[Copy of LineAmountWithVATOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of LineAmountWithVATOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_9]"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of LineAmountWithVATOriginalCurrency]" />
+                    <inputColumn
+                      refId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].Columns[Copy of ShippingCostAllocatedOriginalCurrency]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of ShippingCostAllocatedOriginalCurrency"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactSales\Update FactSales.Inputs[OLE DB Command Input].ExternalColumns[Param_10]"
+                      lineageId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output].Columns[Copy of ShippingCostAllocatedOriginalCurrency]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -5979,15 +6174,20 @@ where [refTable].[SupplierID] = ?</property>
               name="Data Conversion Output"
               startId="Package\Load FactSales\Data Conversion.Outputs[Data Conversion Output]" />
             <path
+              refId="Package\Load FactSales.Paths[Data Conversion Output1]"
+              endId="Package\Load FactSales\Fact Already Exist?.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\Load FactSales\Data Conversion 1.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output1]"
+              endId="Package\Load FactSales\Data Conversion 1.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output]" />
+            <path
               refId="Package\Load FactSales.Paths[Derived Column Output]"
               endId="Package\Load FactSales\Union All.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load FactSales\SupplierKey null.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output1]"
-              endId="Package\Load FactSales\Fact Already Exist?.Inputs[Lookup Input]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Derived Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load FactSales.Paths[Lookup Match Output]"
               endId="Package\Load FactSales\Lookup CurrencyKey.Inputs[Lookup Input]"
@@ -6019,15 +6219,15 @@ where [refTable].[SupplierID] = ?</property>
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup SupplierKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output6]"
-              endId="Package\Load FactSales\Derived Column.Inputs[Derived Column Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactSales\Lookup InverseRate.Outputs[Lookup Match Output]" />
-            <path
               refId="Package\Load FactSales.Paths[Lookup Match Output7]"
               endId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Fact Already Exist?.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Lookup Match Output6]"
+              endId="Package\Load FactSales\Derived Column.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactSales\Lookup InverseRate.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load FactSales.Paths[Lookup No Match Output]"
               endId="Package\Load FactSales\SupplierKey null.Inputs[Derived Column Input]"
@@ -6476,7 +6676,7 @@ where [refTable].[SupplierID] = ?</property>
     design-time-name="Package\Load FactSales">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\Load FactSales\Lookup ProductKey"
@@ -6500,7 +6700,7 @@ where [refTable].[SupplierID] = ?</property>
         <NodeLayout
           Size="122.4,41.6"
           Id="Package\Load FactSales\FactSales"
-          TopLeft="368.650794435555,981.915032246799" />
+          TopLeft="371.031746821576,1046.76470539802" />
         <NodeLayout
           Size="172,41.6"
           Id="Package\Load FactSales\Lookup InverseRate"
@@ -6512,7 +6712,7 @@ where [refTable].[SupplierID] = ?</property>
         <NodeLayout
           Size="167.2,41.6"
           Id="Package\Load FactSales\Fact Already Exist?"
-          TopLeft="344.444445177676,894.130718631763" />
+          TopLeft="346.825397563696,958.980391782988" />
         <NodeLayout
           Size="177.6,41.6"
           Id="Package\Load FactSales\Lookup CustomerKey"
@@ -6630,28 +6830,6 @@ where [refTable].[SupplierID] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output1]"
-          TopLeft="426.150794387657,862.827450826449">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,31.3032678053139"
-              Start="0,0"
-              End="0,23.8032678053139">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.8032678053139" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Load FactSales.Paths[Derived Column Output]"
           TopLeft="583.57776814477,624.307185282237">
           <EdgeLayout.Curve>
@@ -6753,7 +6931,7 @@ where [refTable].[SupplierID] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactSales.Paths[Lookup No Match Output1]"
-          TopLeft="428.947619806615,935.730718631763">
+          TopLeft="431.328572192636,1000.58039178299">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -6886,10 +7064,10 @@ where [refTable].[SupplierID] = ?</property>
         <NodeLayout
           Size="132,41.6"
           Id="Package\Load FactSales\Fact Equal?"
-          TopLeft="626.190477523472,891.869280798488" />
+          TopLeft="628.571429909493,956.718953949713" />
         <EdgeLayout
           Id="Package\Load FactSales.Paths[Lookup Match Output7]"
-          TopLeft="511.644445177676,913.799999715125">
+          TopLeft="514.025397563697,978.64967286635">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -6907,48 +7085,84 @@ where [refTable].[SupplierID] = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="5.33162945414831,5,96.3827734375,11.609375"
+              BoundingBox="5.33162945414833,5,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
           Size="159.2,41.6"
           Id="Package\Load FactSales\Update FactSales"
-          TopLeft="601.587302867923,1008.99346373353" />
+          TopLeft="615.873017184048,1052.60130683801" />
         <EdgeLayout
           Id="Package\Load FactSales.Paths[Lookup No Match Output2]"
-          TopLeft="692.190477523472,933.469280798488">
+          TopLeft="695.02222354677,998.318953949713">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-11.0031746555495,75.5241829350371"
+              EndConnector="0,54.2823528882968"
               Start="0,0"
-              End="-11.0031746555495,68.0241829350371">
+              End="0,46.7823528882968">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.7620914675185" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,33.7620914675185"
-                    Point2="0,37.7620914675185"
-                    Point3="-4,37.7620914675185" />
-                  <mssgle:LineSegment
-                    End="-7.00317465554951,37.7620914675185" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-7.00317465554951,37.7620914675185"
-                    Point2="-11.0031746555495,37.7620914675185"
-                    Point3="-11.0031746555495,41.7620914675185" />
-                  <mssgle:LineSegment
-                    End="-11.0031746555495,68.0241829350371" />
+                    End="0,46.7823528882968" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-61.3079740465248,42.7620914675185,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,17.5864889441484,111.6127734375,11.609375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load FactSales\Data Conversion 1"
+          TopLeft="346.031746768357,893.568627303515" />
+        <EdgeLayout
+          Id="Package\Load FactSales.Paths[Derived Column Output1]"
+          TopLeft="426.344445182998,862.827450826449">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.7411764770668"
+              Start="0,0"
+              End="0,23.2411764770668">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.2411764770668" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactSales.Paths[Data Conversion Output1]"
+          TopLeft="429.428572166027,935.168627303515">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.8117644794722"
+              Start="0,0"
+              End="0,16.3117644794722">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.3117644794722" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
