@@ -2,14 +2,14 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'DimProduct')
 BEGIN
 	CREATE TABLE [dbo].[DimProduct](
 		[ProductKey] [int] IDENTITY(1,1) NOT NULL,
-		[ProductID] [char](18) NOT NULL,
-		[ProductDesignation] [char](60) NULL,
-		[CategoryName] [varchar](35) NULL,
-		[FamilyReference] [varchar](18) NULL,
-		[FamilyName] [varchar](60) NULL,
-		[Classification] [varchar](20) NULL,
-		[StandardUnitPrice] [numeric](19,6) NULL,
-		[VATRate] [numeric](2,0) NULL,
+		[ProductID] [varchar](18) NOT NULL,
+		[ProductDesignation] [nvarchar](60) NULL,
+		[CategoryName] [nvarchar](35) NULL,
+		[FamilyReference] [nvarchar](18) NULL,
+		[FamilyName] [nvarchar](60) NULL,
+		[Classification] [nvarchar](20) NULL,
+		[StandardUnitPrice] [decimal](19,6) NULL,
+		[VATRate] [decimal](5,2) NULL,
 		[EffectiveDate] [datetime] NOT NULL,
 		[ExpiredDate] [datetime] NULL,
 		[IsCurrent] [nvarchar](3) NOT NULL	

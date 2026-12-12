@@ -11,8 +11,8 @@
   DTS:LocaleID="1045"
   DTS:ObjectName="Load Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{C99852B5-126A-468D-9BD0-C6A51A7D7647}">
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{DBF3CAE4-EF3B-4ED1-A704-B4EEC7187D27}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1769,25 +1769,71 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Load FactCurrencyRate\Derived Column"
-          TopLeft="249.285709111362,354.705878279923" />
+          Size="164.8,41.6"
+          Id="Package\Load FactCurrencyRate\Data Conversion 1"
+          TopLeft="255.714286258634,419.87058815687" />
+        <NodeLayout
+          Size="199.2,41.6"
+          Id="Package\Load FactCurrencyRate\Lookup euro CurrencyKey"
+          TopLeft="233.57142906864,491.235293935998" />
         <NodeLayout
           Size="175.2,41.6"
           Id="Package\Load FactCurrencyRate\Lookup CurrencyKey"
           TopLeft="237.285709290176,274.70587786269" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load FactCurrencyRate\Lookup DateKey"
+          TopLeft="241.285709230571,194.705879054783" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Load FactCurrencyRate\Derived Column"
+          TopLeft="249.285709111362,354.705878279923" />
+        <NodeLayout
+          Size="198.4,41.6"
+          Id="Package\Load FactCurrencyRate\Update FactCurrencyRate"
+          TopLeft="493.571429622113,653.929411558256" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Load FactCurrencyRate\Fact already Exist?"
+          TopLeft="252.857143395409,563.576470443452" />
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Load FactCurrencyRate\OLE DB Source"
           TopLeft="234.285709334879,30.7058814985736" />
         <NodeLayout
           Size="155.2,41.6"
-          Id="Package\Load FactCurrencyRate\Lookup DateKey"
-          TopLeft="241.285709230571,194.705879054783" />
-        <NodeLayout
-          Size="155.2,41.6"
           Id="Package\Load FactCurrencyRate\Data Conversion"
           TopLeft="237.285709290176,108.705880336283" />
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\Load FactCurrencyRate\FactCurrencyRate"
+          TopLeft="257.571423516893,652.85881669937" />
+        <NodeLayout
+          Size="132,41.6"
+          Id="Package\Load FactCurrencyRate\Fact Equal?"
+          TopLeft="532.857143991456,561.988235164751" />
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Data Conversion Output]"
+          TopLeft="316.885709260374,150.305880336283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.3999987185"
+              Start="0,0"
+              End="0,36.8999987185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.8999987185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrencyRate.Paths[OLE DB Source Output]"
           TopLeft="311.985709312528,72.3058814985741">
@@ -1808,6 +1854,102 @@ where [refTable].[CurrencyCode] = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output1]"
+          TopLeft="337.214283456151,605.176470443452">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6823462559175"
+              Start="0,0"
+              End="0,40.1823462559175">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1823462559175" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,14.2864856279588,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output]"
+          TopLeft="595.814286806784,603.588235164751">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.3411763935048"
+              Start="0,0"
+              End="0,42.8411763935048">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8411763935048" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,15.6159006967524,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output3]"
+          TopLeft="334.614286232025,532.835293935998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.7411765074539"
+              Start="0,0"
+              End="0,23.2411765074539">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.2411765074539" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,5.81590075372696,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output2]"
+          TopLeft="419.257143395409,583.582352804101">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="113.600000596047,0"
+              Start="0,0"
+              End="106.100000596047,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="106.100000596047,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="4.85861357927329,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1858,148 +2000,6 @@ where [refTable].[CurrencyCode] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Data Conversion Output]"
-          TopLeft="316.885709260374,150.305880336283">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,44.3999987185"
-              Start="0,0"
-              End="0,36.8999987185">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,36.8999987185" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="132,41.6"
-          Id="Package\Load FactCurrencyRate\Fact Equal?"
-          TopLeft="532.857143991456,561.988235164751" />
-        <NodeLayout
-          Size="161.6,41.6"
-          Id="Package\Load FactCurrencyRate\FactCurrencyRate"
-          TopLeft="257.571423516893,652.85881669937" />
-        <NodeLayout
-          Size="166.4,41.6"
-          Id="Package\Load FactCurrencyRate\Fact already Exist?"
-          TopLeft="252.857143395409,563.576470443452" />
-        <NodeLayout
-          Size="198.4,41.6"
-          Id="Package\Load FactCurrencyRate\Update FactCurrencyRate"
-          TopLeft="493.571429622113,653.929411558256" />
-        <NodeLayout
-          Size="199.2,41.6"
-          Id="Package\Load FactCurrencyRate\Lookup euro CurrencyKey"
-          TopLeft="233.57142906864,491.235293935998" />
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output]"
-          TopLeft="595.814286806784,603.588235164751">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.3411763935048"
-              Start="0,0"
-              End="0,42.8411763935048">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,42.8411763935048" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,15.6159006967524,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Lookup No Match Output1]"
-          TopLeft="337.214283456151,605.176470443452">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.6823462559175"
-              Start="0,0"
-              End="0,40.1823462559175">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,40.1823462559175" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,14.2864856279588,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output2]"
-          TopLeft="419.257143395409,583.582352804101">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="113.600000596047,0"
-              Start="0,0"
-              End="106.100000596047,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="106.100000596047,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="4.85861357927329,5,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrencyRate.Paths[Lookup Match Output3]"
-          TopLeft="334.614286232025,532.835293935998">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,30.7411765074539"
-              Start="0,0"
-              End="0,23.2411765074539">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.2411765074539" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,5.81590075372696,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Load FactCurrencyRate\Data Conversion 1"
-          TopLeft="255.714286258634,419.87058815687" />
         <EdgeLayout
           Id="Package\Load FactCurrencyRate.Paths[Derived Column Output]"
           TopLeft="325.685709111362,396.305878279923">
@@ -2060,17 +2060,63 @@ where [refTable].[CurrencyCode] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\Lookup CurrencyKey">
+    design-time-name="Package\Load FactCurrencyRate\Lookup euro CurrencyKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
           type="q3:string">[dbo].[DimCurrency]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrencyRate\Lookup CurrencyKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimCurrency]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrencyRate\Lookup DateKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimDate]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -2096,29 +2142,6 @@ where [refTable].[CurrencyCode] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\Lookup DateKey">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[DimDate]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Load FactCurrencyRate\FactCurrencyRate">
     <Properties>
       <Property>
@@ -2128,29 +2151,6 @@ where [refTable].[CurrencyCode] = ?</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrencyRate\Lookup euro CurrencyKey">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[DimCurrency]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
