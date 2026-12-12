@@ -25,4 +25,8 @@ Save each screenshot here with exactly this file name. `Documentation/Part2_Repo
 | `a9_dataflow_fuzzy.png` | 19 | Data Flow tab → `Fuzzy Group Customers` after a run: 22 rows on both arrows |
 | `a9_fuzzy_columns.png` | 20 | `Fuzzy Group Customers` → double-click `Fuzzy Grouping` → Columns tab (CustomerNameNorm Fuzzy 0.80, ZipCode Exact) |
 | `a9_verify_results.png` | 21 | SSMS: whole result of `SQL Scripts/Tests/A9_Verify.sql` (F5) |
+| `a10_control_flow.png` | 22 | `Load Staging Area` Control Flow after a run, all 17 tasks green (zoom out so all fit) |
+| `a10_dataflow_rates.png` | 23 | Data Flow tab → `Load Currency Rates` after a run: 1,506 rows on the arrow |
+| `a10_flatfile_expression.png` | 24 | Connection Managers → `FF_CurrencyRates` → Properties → Expressions: ConnectionString = `@[$Project::PackagePath] + "Files\\CurrencyRates.csv"` |
+| `a10_verify_results.png` | 25 | SSMS: whole result of `SQL Scripts/Tests/A10_Verify.sql` (F5) after a full load |
 
