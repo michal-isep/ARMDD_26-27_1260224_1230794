@@ -1,7 +1,7 @@
 # MoreRhythm Data Mart – Part 2 Report: sections by Person A (1260224)
 
 > Scope: SSIS project setup and master package (A6), incremental extraction into the Staging Area (A7),
-> data cleansing and DQP tables (A8), customer de-duplication (A9).
+> data cleansing and DQP tables (A8), customer de-duplication (A9), shipping allocation and conversion to EUR (A10).
 > Related files: `SSIS/MoreRhythm_ETL/MoreRhythm_ETL/` (`Project.params`, `Data Mart ETL Package.dtsx`,
 > `Load Staging Area.dtsx`, `SQL Scripts/Staging Area/`, `SQL Scripts/Data Mart/`, `SQL Scripts/Extract/`).
 
@@ -461,3 +461,126 @@ The queries are in `SQL Scripts/Tests/A9_Verify.sql`.
 
 *Figure 21 – Results of `A9_Verify.sql`: the three Fuzzy Grouping groups, the duplicates with their
 survivor and rule, 26 → 23 customers, the survivors after survivorship and the 5 re-keyed invoices.*
+
+---
+
+## 5. Shipping Allocation and Conversion to EUR
+
+### 5.1 The problem
+
+Two things in the source do not fit the Data Mart directly:
+
+- **Shipping** is stored once per invoice, but the fact table `FactSales` has one row per invoice **line**.
+  The shipping cost must be divided over the lines, and the parts must add up exactly to the invoice.
+- The Data Mart uses the **euro** as standard currency (the company plans a branch in the UK). Every amount
+  must exist in the original currency and in EUR, converted with the rate of the **invoice date**.
+
+A10 adds two tasks to `Load Staging Area`, after the de-duplication:
+
+![Load Staging Area with A10](screenshots/part2/a10_control_flow.png)
+
+*Figure 22 – Control flow after A10: Load Currency Rates → Allocate Shipping and EUR (17 tasks).*
+
+| Task | Type | What it does |
+|---|---|---|
+| Load Currency Rates | Data Flow | `Files\CurrencyRates.csv` → `stg_CurrencyRate` |
+| Allocate Shipping and EUR | Execute SQL | rate per invoice, shipping per line, all EUR measures |
+
+### 5.2 Exchange rates
+
+The source has no exchange rates. The rates come from the **European Central Bank** (euro foreign exchange
+reference rates, file `eurofxref-hist.csv`: one row per working day since 1999, one column per currency, value =
+units of the currency for 1 €). From it, `Files\CurrencyRates.csv` keeps the currencies of the business
+(EUR and GBP) from 2024 onwards, in the form the Data Mart needs:
+
+| CurrencyCode | RateDate | RateToEUR |
+|---|---|---|
+| EUR | 2025-01-31 | 1.000000 |
+| GBP | 2025-01-31 | 1.196058 |
+
+`RateToEUR` is the value of **1 unit of the currency in euro**, so `RateToEUR = 1 / ECB rate`
+(ECB on 2025-01-31: 1 € = 0.83608 £ → 1 £ = 1 / 0.83608 = 1.196058 €). An amount in EUR is then simply `amount × RateToEUR`.
+The file has 1 506 rows (753 days × 2 currencies). The table has a check `RateToEUR > 0`.
+
+The data flow reads the file with a **Flat File connection manager** (`FF_CurrencyRates`). Its path is not fixed:
+an expression builds it from the project parameter, `@[$Project::PackagePath] + "Files\\CurrencyRates.csv"`, so the
+project works on any computer. The file uses a point as decimal separator, so the connection uses the locale
+English (United States) and does not depend on the regional settings of the computer. Because it is a small
+reference file, it is reloaded in full in every run (`stg_CurrencyRate` is emptied by *Truncate Staging*).
+
+![Load Currency Rates data flow](screenshots/part2/a10_dataflow_rates.png)
+
+*Figure 23 – Data flow `Load Currency Rates`: 1 506 rates loaded.*
+
+![Flat file path expression](screenshots/part2/a10_flatfile_expression.png)
+
+*Figure 24 – The path of `FF_CurrencyRates` comes from the project parameter `PackagePath`.*
+
+**Rate of the invoice date.** The ECB publishes no rates on weekends and holidays. The rate used is the last
+one published **on or before** the invoice date (a Saturday invoice uses Friday's rate). EUR invoices always get 1.
+An invoice in a foreign currency with no rate at all is **rejected** (new rule **I09**) to `stg_InvoicesDQP`, with
+its lines (L04), in the same way as an unknown currency (I06).
+
+### 5.3 Shipping allocation
+
+Rule S1 (A8) has already corrected the shipping of two invoices (`shipping_cost` → `total_for_vat − products_total`).
+The corrected shipping is divided over the lines **in proportion to the line total**:
+
+`ShippingAllocated = ROUND(ShippingCost × LineTotal / SUM(LineTotal of the invoice), 6)`
+
+Rounding can leave a tiny difference, so the **rest goes to the largest line** of the invoice. Then the lines always
+add up exactly to the invoice. If all lines of an invoice were 0, the shipping is split equally.
+
+Example, invoice `ADM06013159066,541488606` (shipping 51.45, lines total 2 058):
+
+| Line total | Share | ShippingAllocated |
+|---|---|---|
+| 1 322 | 64.24 % | 33.05 |
+| 680 | 33.04 % | 17.00 |
+| 56 | 2.72 % | 1.40 |
+| **2 058** | | **51.45** |
+
+### 5.4 EUR measures
+
+Every amount is kept in the original currency and in EUR (rounded to 6 decimals):
+
+| Original | EUR | Formula |
+|---|---|---|
+| `UnitPrice` | `UnitPriceEUR` | `UnitPrice × ExchangeRateToEUR` |
+| `LineTotal` | `LineTotalEUR` | `LineTotal × ExchangeRateToEUR` |
+| `LineVAT` | `LineVATEUR` | `LineVAT × ExchangeRateToEUR` |
+| `LineTotal + LineVAT` | `LineTotalWithVATEUR` | `(LineTotal + LineVAT) × ExchangeRateToEUR` |
+| `ShippingAllocated` | `ShippingAllocatedEUR` | `ShippingAllocated × ExchangeRateToEUR`, rest to the largest line |
+| `ShippingCost` (invoice) | `ShippingCostEUR` | `ShippingCost × ExchangeRateToEUR` |
+
+These are the pairs *original currency / standard currency* of `FactSales`.
+
+### 5.5 Incremental loads: always the whole invoice
+
+The allocation needs **all lines** of an invoice. Before A10, if only one line changed in the source, only that line
+was extracted (without its invoice and the other lines), so its share could not be computed. Now an invoice counts as
+changed when the invoice **or any of its lines** changed (`UpdatedAt` of the invoice = the latest of both), and all its
+lines are extracted with it. The watermark moves to that time, so the invoice is not read again in the next run.
+
+### 5.6 Test
+
+| Check | Expected | Result |
+|---|---|---|
+| rates loaded | EUR and GBP, 753 days each | ✔ |
+| shipping of the lines = shipping of the invoices | 982.895 = 982.895 (also in EUR), 0 invoices different | ✔ |
+| lines without EUR values | 0 of 93 | ✔ |
+| GBP invoice (simulated) | rate of its own date, 51.45 £ → 61.537184 €, lines add up exactly | ✔ |
+| foreign currency without rate (simulated) | invoice and its 3 lines rejected with I09 / L04 | ✔ |
+| incremental run, nothing changed | 0 rows | ✔ |
+| incremental run, one line changed | the invoice and all its 3 lines extracted, shipping split again | ✔ |
+| next run | 0 rows (not read again) | ✔ |
+
+The issue planned the check "allocated shipping = 990.395". That is the total of `shipping_cost` **before** rule S1.
+After the correction of the two invoices (27.70 → 25.20 and 26.275 → 21.275, together −7.50), the invoice shipping is
+**982.895**, and the allocation matches it exactly.
+
+The queries are in `SQL Scripts/Tests/A10_Verify.sql`.
+
+![A10 verification](screenshots/part2/a10_verify_results.png)
+
+*Figure 25 – Results of `A10_Verify.sql`: rates, shipping check, the two S1 invoices and their lines, EUR measures.*
