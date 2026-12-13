@@ -1,0 +1,172 @@
+table DimDate
+	lineageTag: fd10adbb-42e2-4319-9684-3ab19ced8744
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e47a9d0b-7874-4e50-931b-008274da971e
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: e6cea1cd-8375-4f55-b6de-650ab4525203
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		variation Variation
+			isDefault
+			relationship: 2a8950b8-8ca0-4b97-a17f-c3b758d77bab
+			defaultHierarchy: LocalDateTable_9a644647-b741-4811-905d-58a11a6299dd.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 44bc3b9a-ab86-48d8-b42a-846c5ce92147
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semester
+		dataType: int64
+		formatString: 0
+		lineageTag: aae0b7a3-1fff-4a3c-a21f-a9fc88a5b20a
+		summarizeBy: none
+		sourceColumn: Semester
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cdb69a4-a603-4a3b-ae1e-a6f31e09fe52
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b9f479f-26a2-44ab-83f4-242b4bfa7fad
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 4be67b05-07e3-47d3-b764-8516dd0f3018
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a2d482d-3c72-460e-b4ba-82d7689d6ca9
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 03274c9d-0fba-4176-a21a-e2e2ca41e6fa
+		summarizeBy: none
+		sourceColumn: DayNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c742ab2-24e0-43c8-921f-4aae9c4aad0e
+		summarizeBy: none
+		sourceColumn: DayNumberOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: bb47bfd6-36b7-4017-8710-0a4f00ff7106
+		summarizeBy: none
+		sourceColumn: DayNumberOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 0c3f933d-39c2-4262-a654-87390fa1d72d
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend
+		dataType: string
+		lineageTag: 57348f8a-67a5-40bf-b269-e1f216ba7cfb
+		summarizeBy: none
+		sourceColumn: Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 3f0bb616-ad78-4ad9-ba18-ef14086bd3d4
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: b8015a36-a008-407b-b17d-0367cecb1499
+
+		level Year
+			lineageTag: 4736f73c-7838-4c47-b022-b36834721fa8
+			column: Year
+
+		level Semester
+			lineageTag: 83c0a3b5-357d-4388-9ca5-fad981e593bb
+			column: Semester
+
+		level Quarter
+			lineageTag: 822f9037-f0cb-480c-a7f1-61097e006eda
+			column: Quarter
+
+		level MonthName
+			lineageTag: a8f19b4f-f546-4fc5-aedf-1baef1267fef
+			column: MonthName
+
+	hierarchy Quarter-Month
+		lineageTag: 954870ba-6b43-4c92-be86-bb1be7f59cec
+
+		level Quarter
+			lineageTag: 74305f29-8365-4bd9-aea6-80bf81f9e7a7
+			column: Quarter
+
+		level MonthName
+			lineageTag: e71b09ae-e72f-4dbb-a1d4-646c219b3eeb
+			column: MonthName
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimDate = Źródło{[Schema="dbo",Item="DimDate"]}[Data]
+				in
+				    dbo_DimDate
+

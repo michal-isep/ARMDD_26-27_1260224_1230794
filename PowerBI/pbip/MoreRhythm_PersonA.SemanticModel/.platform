@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MoreRhythm_PersonA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c188d628-27a5-4bd0-a012-13d92b5aa613"
+  }
+}

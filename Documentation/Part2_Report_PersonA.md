@@ -1,7 +1,7 @@
 # MoreRhythm Data Mart – Part 2 Report: sections by Person A (1260224)
 
 > Scope: SSIS project setup and master package (A6), incremental extraction into the Staging Area (A7),
-> data cleansing and DQP tables (A8), customer de-duplication (A9).
+> data cleansing and DQP tables (A8), customer de-duplication (A9), shipping allocation and conversion to EUR (A10).
 > Related files: `SSIS/MoreRhythm_ETL/MoreRhythm_ETL/` (`Project.params`, `Data Mart ETL Package.dtsx`,
 > `Load Staging Area.dtsx`, `SQL Scripts/Staging Area/`, `SQL Scripts/Data Mart/`, `SQL Scripts/Extract/`).
 
@@ -461,3 +461,281 @@ The queries are in `SQL Scripts/Tests/A9_Verify.sql`.
 
 *Figure 21 – Results of `A9_Verify.sql`: the three Fuzzy Grouping groups, the duplicates with their
 survivor and rule, 26 → 23 customers, the survivors after survivorship and the 5 re-keyed invoices.*
+
+---
+
+## 5. Shipping Allocation and Conversion to EUR
+
+### 5.1 The problem
+
+Two things in the source do not fit the Data Mart directly:
+
+- **Shipping** is stored once per invoice, but the fact table `FactSales` has one row per invoice **line**.
+  The shipping cost must be divided over the lines, and the parts must add up exactly to the invoice.
+- The Data Mart uses the **euro** as standard currency (the company plans a branch in the UK). Every amount
+  must exist in the original currency and in EUR, converted with the rate of the **invoice date**.
+
+A10 adds two tasks to `Load Staging Area`, after the de-duplication:
+
+![Load Staging Area with A10](screenshots/part2/a10_control_flow.png)
+
+*Figure 22 – Control flow after A10: Load Currency Rates → Allocate Shipping and EUR (17 tasks).*
+
+| Task | Type | What it does |
+|---|---|---|
+| Load Currency Rates | Data Flow | `Files\CurrencyRates.csv` → `stg_CurrencyRate` |
+| Allocate Shipping and EUR | Execute SQL | rate per invoice, shipping per line, all EUR measures |
+
+### 5.2 Exchange rates
+
+The source has no exchange rates. The rates come from the **European Central Bank** (euro foreign exchange
+reference rates, file `eurofxref-hist.csv`: one row per working day since 1999, one column per currency, value =
+units of the currency for 1 €). From it, `Files\CurrencyRates.csv` keeps the currencies of the business
+(EUR and GBP) from 2024 onwards, in the form the Data Mart needs:
+
+| CurrencyCode | RateDate | RateToEUR |
+|---|---|---|
+| EUR | 2025-01-31 | 1.000000 |
+| GBP | 2025-01-31 | 1.196058 |
+
+`RateToEUR` is the value of **1 unit of the currency in euro**, so `RateToEUR = 1 / ECB rate`
+(ECB on 2025-01-31: 1 € = 0.83608 £ → 1 £ = 1 / 0.83608 = 1.196058 €). An amount in EUR is then simply `amount × RateToEUR`.
+The file has 1 506 rows (753 days × 2 currencies). The table has a check `RateToEUR > 0`.
+
+The data flow reads the file with a **Flat File connection manager** (`FF_CurrencyRates`). Its path is not fixed:
+an expression builds it from the project parameter, `@[$Project::PackagePath] + "Files\\CurrencyRates.csv"`, so the
+project works on any computer. The file uses a point as decimal separator, so the connection uses the locale
+English (United States) and does not depend on the regional settings of the computer. Because it is a small
+reference file, it is reloaded in full in every run (`stg_CurrencyRate` is emptied by *Truncate Staging*).
+
+![Load Currency Rates data flow](screenshots/part2/a10_dataflow_rates.png)
+
+*Figure 23 – Data flow `Load Currency Rates`: 1 506 rates loaded.*
+
+![Flat file path expression](screenshots/part2/a10_flatfile_expression.png)
+
+*Figure 24 – The path of `FF_CurrencyRates` comes from the project parameter `PackagePath`.*
+
+**Rate of the invoice date.** The ECB publishes no rates on weekends and holidays. The rate used is the last
+one published **on or before** the invoice date (a Saturday invoice uses Friday's rate). EUR invoices always get 1.
+An invoice in a foreign currency with no rate at all is **rejected** (new rule **I09**) to `stg_InvoicesDQP`, with
+its lines (L04), in the same way as an unknown currency (I06).
+
+### 5.3 Shipping allocation
+
+Rule S1 (A8) has already corrected the shipping of two invoices (`shipping_cost` → `total_for_vat − products_total`).
+The corrected shipping is divided over the lines **in proportion to the line total**:
+
+`ShippingAllocated = ROUND(ShippingCost × LineTotal / SUM(LineTotal of the invoice), 6)`
+
+Rounding can leave a tiny difference, so the **rest goes to the largest line** of the invoice. Then the lines always
+add up exactly to the invoice. If all lines of an invoice were 0, the shipping is split equally.
+
+Example, invoice `ADM06013159066,541488606` (shipping 51.45, lines total 2 058):
+
+| Line total | Share | ShippingAllocated |
+|---|---|---|
+| 1 322 | 64.24 % | 33.05 |
+| 680 | 33.04 % | 17.00 |
+| 56 | 2.72 % | 1.40 |
+| **2 058** | | **51.45** |
+
+### 5.4 EUR measures
+
+Every amount is kept in the original currency and in EUR (rounded to 6 decimals):
+
+| Original | EUR | Formula |
+|---|---|---|
+| `UnitPrice` | `UnitPriceEUR` | `UnitPrice × ExchangeRateToEUR` |
+| `LineTotal` | `LineTotalEUR` | `LineTotal × ExchangeRateToEUR` |
+| `LineVAT` | `LineVATEUR` | `LineVAT × ExchangeRateToEUR` |
+| `LineTotal + LineVAT` | `LineTotalWithVATEUR` | `(LineTotal + LineVAT) × ExchangeRateToEUR` |
+| `ShippingAllocated` | `ShippingAllocatedEUR` | `ShippingAllocated × ExchangeRateToEUR`, rest to the largest line |
+| `ShippingCost` (invoice) | `ShippingCostEUR` | `ShippingCost × ExchangeRateToEUR` |
+
+These are the pairs *original currency / standard currency* of `FactSales`.
+
+### 5.5 Incremental loads: always the whole invoice
+
+The allocation needs **all lines** of an invoice. Before A10, if only one line changed in the source, only that line
+was extracted (without its invoice and the other lines), so its share could not be computed. Now an invoice counts as
+changed when the invoice **or any of its lines** changed (`UpdatedAt` of the invoice = the latest of both), and all its
+lines are extracted with it. The watermark moves to that time, so the invoice is not read again in the next run.
+
+### 5.6 Test
+
+| Check | Expected | Result |
+|---|---|---|
+| rates loaded | EUR and GBP, 753 days each | ✔ |
+| shipping of the lines = shipping of the invoices | 982.895 = 982.895 (also in EUR), 0 invoices different | ✔ |
+| lines without EUR values | 0 of 93 | ✔ |
+| GBP invoice (simulated) | rate of its own date, 51.45 £ → 61.537184 €, lines add up exactly | ✔ |
+| foreign currency without rate (simulated) | invoice and its 3 lines rejected with I09 / L04 | ✔ |
+| incremental run, nothing changed | 0 rows | ✔ |
+| incremental run, one line changed | the invoice and all its 3 lines extracted, shipping split again | ✔ |
+| next run | 0 rows (not read again) | ✔ |
+
+The issue planned the check "allocated shipping = 990.395". That is the total of `shipping_cost` **before** rule S1.
+After the correction of the two invoices (27.70 → 25.20 and 26.275 → 21.275, together −7.50), the invoice shipping is
+**982.895**, and the allocation matches it exactly.
+
+The queries are in `SQL Scripts/Tests/A10_Verify.sql`.
+
+![A10 verification](screenshots/part2/a10_verify_results.png)
+
+*Figure 25 – Results of `A10_Verify.sql`: rates, shipping check, the two S1 invoices and their lines, EUR measures.*
+
+## 6. Analyses in Power BI
+
+### 6.1 The model
+
+The report `PowerBI/MoreRhythm_PersonA.pbix` (also kept as a Power BI project in `PowerBI/pbip/`, a text format that
+works well with Git) reads the Data Mart `MoreRhythm_DataMart` in **Import** mode, after a full run of the ETL
+(`Data Mart ETL Package`): 93 sales lines, 23 customers, 65 products, 14 suppliers, 6 employees.
+
+It imports the fact table `FactSales` and the dimensions `DimDate`, `DimCustomer`, `DimProduct`, `DimEmployee`,
+`DimSupplier` and `DimCurrency`. `FactCurrencyRate` is not needed: the amounts in `FactSales` are already in EUR.
+Each dimension has a *many-to-one* relationship with `FactSales` on its surrogate key, with single filter
+direction (a star schema). The keys in `FactSales` are hidden, so the user only sees descriptive fields.
+
+![Power BI model](screenshots/part2/a11_model.png)
+
+*Figure 26 – Model view: `FactSales` in the middle, one relationship to each dimension.*
+
+Other settings:
+
+- `DimDate` is marked as the **date table** (key `FullDate`), which makes the time-intelligence functions work.
+- `MonthName` is **sorted by** `Month`, so the months appear January, February, … and not alphabetically.
+- Numeric attributes of the dimensions (year, quarter, IDs) do not summarize; all totals come from measures.
+
+**Hierarchies** (the roll-up and drill-down paths of the analyses):
+
+| Hierarchy | Table | Levels |
+|---|---|---|
+| Calendar | DimDate | Year → Semester → Quarter → MonthName |
+| Quarter-Month | DimDate | Quarter → MonthName |
+| Product | DimProduct | CategoryName → FamilyName → ProductDesignation |
+| Customer geography | DimCustomer | Zone → City → CustomerName |
+| Zone-Customer | DimCustomer | Zone → CustomerName |
+| Organisation | DimEmployee | Department → Role → EmployeeName |
+
+**Measures** (all in EUR, the standard currency):
+
+| Measure | DAX |
+|---|---|
+| Sales incl VAT | `SUM ( FactSales[LineAmountWithVATStandardCurrency] )` |
+| Sales excl VAT | `SUM ( FactSales[LineAmountWithoutVATStandardCurrency] )` |
+| VAT | `SUM ( FactSales[VATAmountStandardCurrency] )` |
+| Shipping | `SUM ( FactSales[ShippingCostAllocatedStandardCurrency] )` |
+| Units sold | `SUM ( FactSales[Quantity] )` |
+| Share of sales % | `DIVIDE ( [Sales excl VAT], CALCULATE ( [Sales excl VAT], ALLSELECTED ( DimEmployee ) ) )` |
+| Rank in zone | `IF ( ISINSCOPE ( DimCustomer[CustomerName] ) && NOT ISBLANK ( [Sales incl VAT] ), RANKX ( FILTER ( ALLSELECTED ( DimCustomer[CustomerName] ), NOT ISBLANK ( [Sales incl VAT] ) ), [Sales incl VAT], , DESC, DENSE ) )` |
+| Sales YTD | `IF ( NOT ISBLANK ( [Sales incl VAT] ), TOTALYTD ( [Sales incl VAT], DimDate[FullDate] ) )` |
+| Sales previous month | `IF ( NOT ISBLANK ( [Sales incl VAT] ), CALCULATE ( [Sales incl VAT], DATEADD ( DimDate[FullDate], -1, MONTH ) ) )` |
+| MoM growth % | `IF ( NOT ISBLANK ( [Sales incl VAT] ), DIVIDE ( [Sales incl VAT] - [Sales previous month], [Sales previous month] ) )` |
+
+The quantity measure is called *Units sold* because a measure cannot have the same name as the column `Quantity`.
+The time measures return nothing for months without sales, so charts and tables stop at the last month with data.
+
+Every number in this chapter was also checked with SQL directly on the Data Mart (`SQL Scripts/Tests/A11_Expected.sql`)
+and with DAX queries on the model; all results are the same.
+
+### 6.2 Required analyses
+
+Each analysis is one report page with a **matrix** and **page filters** for the period (and the categories in A9).
+
+**A1 – Sales incl. VAT, first semester 2025, by geographical zone and product category.**
+Filters `Year = 2025`, `Semester = 1`. Total **48 358.43 €**; Centro sells the most (19 665.24 €), Cordas is the
+strongest category (21 158.46 €).
+
+![A1](screenshots/part2/a11_a1.png)
+
+*Figure 27 – A1: zone × category, sales incl. VAT.*
+
+![A1 filters](screenshots/part2/a11_a1_filters.png)
+
+*Figure 28 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
+
+**A2 – Shipping costs, February 2025, by customer city and product family.** Filters `Year = 2025`, `Month = 2`.
+The cities are the columns, because the family names are long. Total **304.25 €**.
+
+![A2](screenshots/part2/a11_a2.png)
+
+*Figure 29 – A2: product family × customer city, allocated shipping.*
+
+**A3 – Quantities sold, first quarter 2025, by supplier and employee.** Filters `Year = 2025`, `Quarter = 1`.
+Total **263 units**; the largest cell is Bruno Silva Matos × Jorge Junqueira (52).
+
+![A3](screenshots/part2/a11_a3.png)
+
+*Figure 30 – A3: supplier × employee, units sold.*
+
+**A4 – Sales excl. VAT and VAT, 2025, by customer and employee.** Filter `Year = 2025`. Two measures per employee.
+Total **39 315.80 €** without VAT and **9 042.63 €** VAT.
+
+![A4](screenshots/part2/a11_a4.png)
+
+*Figure 31 – A4: customer × employee, sales excl. VAT and VAT.*
+
+**A9 – Sales excl. VAT and shipping per customer with roll-up to zone, per month with roll-up to quarter, 2025,
+categories Ar, Cordas and Membranas.** Filters `Year = 2025`, `CategoryName in (Ar, Cordas, Membranas)`. Rows use the
+hierarchy *Zone-Customer*, columns the hierarchy *Quarter-Month*, so the matrix shows the subtotal of each zone and of
+each quarter. Total **33 967.00 €** sales and **849.10 €** shipping (Q1 25 538.00 €, Q2 8 429.00 €).
+
+![A9](screenshots/part2/a11_a9.png)
+
+*Figure 32 – A9: customers grouped by zone × months grouped by quarter.*
+
+### 6.3 Own analyses (from simple to complex)
+
+**O1 – Sales over time with drill-down (simple).** Column chart on the hierarchy *Calendar*, drilled down from Year to
+Month with *Expand all down one level*: the axis shows month, quarter, semester and year together. February is the
+best month (12 175.00 €); May has only one day of sales.
+
+![O1](screenshots/part2/a11_o1.png)
+
+*Figure 33 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
+
+**O2 – Products: category → family → product (simple–medium).** Matrix on the hierarchy *Product*, sorted by sales.
+Cordas brings the most money (17 202.00 € from 51 units); Pilhas sells the most units (112) but only 116.00 € —
+many cheap items. Expanding Cordas shows its best product, the Guitarra portuguesa (4 724.00 €).
+
+![O2](screenshots/part2/a11_o2.png)
+
+*Figure 34 – O2: units and sales by product hierarchy, Cordas expanded.*
+
+**O3 – Share of sales by organisation (medium).** Matrix on the hierarchy *Organisation* with the measure
+*Share of sales %*. Because it uses `ALLSELECTED`, the share is always of the total that is visible.
+Elvira Cristina P. Andrade sells 26.4 % alone; the two directors together 35.3 %.
+
+![O3](screenshots/part2/a11_o3.png)
+
+*Figure 35 – O3: Department → Role → Employee with share of sales.*
+
+**O4 – Best customers inside each zone (medium–complex).** Matrix on *Zone-Customer* with *Rank in zone*. `RANKX`
+over `ALLSELECTED` customers ranks the customers again inside each zone. The number 1 of Norte, Coro N. Senhora
+Assunção (9 491.91 €), is the customer that A9 de-duplicated (customers 5 and 26 together).
+
+![O4](screenshots/part2/a11_o4.png)
+
+*Figure 36 – O4: customers ranked inside each zone.*
+
+**O5 – Running total and month-over-month growth (complex).** Combo chart with monthly sales (columns) and the
+year-to-date total (line, `TOTALYTD`), and a table with the previous month (`DATEADD`) and the growth. The running
+total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, April +69.3 %, May −76.9 %.
+
+![O5](screenshots/part2/a11_o5.png)
+
+*Figure 37 – O5: monthly sales, year-to-date total and month-over-month growth.*
+
+### 6.4 Check of the results
+
+| Analysis | Power BI | SQL on the Data Mart |
+|---|---|---|
+| A1 total / Centro × Ar / Norte × Cordas | 48 358.43 / 7 826.49 / 8 209.02 | same |
+| A2 total | 304.25 | same |
+| A3 total / Bruno Silva Matos × Jorge Junqueira | 263 / 52 | same |
+| A4 sales excl. VAT / VAT | 39 315.80 / 9 042.63 | same |
+| A9 sales / shipping | 33 967.00 / 849.10 | same |
+| O3 Elvira | 26.4 % | same |
+| O5 YTD May | 48 358.43 | same |

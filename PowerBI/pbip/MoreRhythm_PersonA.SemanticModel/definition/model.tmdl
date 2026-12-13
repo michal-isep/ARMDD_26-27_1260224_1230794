@@ -1,0 +1,35 @@
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCurrency","DimCustomer","DimDate","DimEmployee","DimProduct","DimSupplier","FactSales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCurrency
+ref table DimCustomer
+ref table DateTableTemplate_a9815d98-4e4c-4662-9dfa-efd7dbb54b1a
+ref table LocalDateTable_6c51200c-f7c2-4dcd-8f50-6a2313567c6f
+ref table LocalDateTable_85f30830-5bea-44c2-9e85-6a2116f29bc1
+ref table DimDate
+ref table LocalDateTable_9a644647-b741-4811-905d-58a11a6299dd
+ref table DimEmployee
+ref table LocalDateTable_3a491df2-d0f9-48f2-9ebc-9590203a6e84
+ref table LocalDateTable_c2c82b93-50dc-4a78-ae7a-e66f27b690a5
+ref table DimProduct
+ref table LocalDateTable_04328ac3-b97a-4dee-bfae-7e5f40cffd46
+ref table LocalDateTable_cd5c4732-9c23-42e7-af98-aa7bc4fe5a23
+ref table DimSupplier
+ref table LocalDateTable_e41b8381-7d46-4a43-a1dc-36cdf583035f
+ref table LocalDateTable_56266bdc-9771-478d-a135-6830dd88844a
+ref table FactSales
+
+ref cultureInfo pl-PL
+

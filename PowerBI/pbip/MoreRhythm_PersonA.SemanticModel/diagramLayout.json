@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 733.9751138603873,
+            "y": 656.80932688894177
+          },
+          "nodeIndex": "DimCurrency",
+          "nodeLineageTag": "1604883c-07f5-46c2-9677-44e48ff7650b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 869.43650286376635,
+            "y": 279.20223348146
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "c6731912-8697-4a9c-a40c-67fea2733068",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 310.31923515274525
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "fd10adbb-42e2-4319-9684-3ab19ced8744",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 181.77601418596987,
+            "y": -43.415825486346648
+          },
+          "nodeIndex": "DimEmployee",
+          "nodeLineageTag": "5cf33dbd-74a0-4696-98f9-8c47dd71c1df",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 582.434568528216,
+            "y": -50
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "63afbefe-b452-4f23-8481-14e312883d61",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.21661273083373,
+            "y": 657.19435036663822
+          },
+          "nodeIndex": "DimSupplier",
+          "nodeLineageTag": "43e9ac56-10a6-4ae4-9d2b-a5a2c03d43d4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 468.78256743625263,
+            "y": 303.741819947257
+          },
+          "nodeIndex": "FactSales",
+          "nodeLineageTag": "f8954546-8ecb-4be2-a41f-dc37e10e1893",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Wszystkie tabele",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Wszystkie tabele",
+  "defaultDiagram": "Wszystkie tabele"
+}
