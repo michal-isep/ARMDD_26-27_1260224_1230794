@@ -15,6 +15,7 @@ DOC = Path(__file__).resolve().parent
 PART_A = DOC / "Part2_Report_PersonA.md"
 PART_B = DOC / "Part2_Report_PersonB.md"
 PART_SSAS = DOC / "Part2_Report_SSAS.md"
+PART_OPT = DOC / "Part2_Report_Optimizations.md"
 OUT = DOC / "Part2_FinalReport.md"
 
 COVER = """<div class="cover">
@@ -42,6 +43,8 @@ COVER = """<div class="cover">
 """
 
 INTRO = """## Introduction
+
+The report of Part 1 (revised version) is included at the beginning of this document; Part 2 starts after it.
 
 Part 1 designed the MoreRhythm data mart: the architecture, the dimensional model, the Staging Area, the mapping
 from the source and the data quality rules. This report describes **Part 2**, the implementation:
@@ -121,11 +124,12 @@ def main():
     b_main = [c for c in b if not is_power_bi(c[1])]
     b_pbi = [c for c in b if is_power_bi(c[1])]
     ssas = split_chapters(PART_SSAS.read_text(encoding="utf-8")) if PART_SSAS.exists() else []
+    opt = split_chapters(PART_OPT.read_text(encoding="utf-8")) if PART_OPT.exists() else []
 
     # Section references inside a part point to that part's own numbers.
     chapters, n = [], 0
     for tag, (old, chunk) in [("A", c) for c in a_etl] + [("B", c) for c in b_main] + [("S", c) for c in ssas] + \
-                             [("A", c) for c in a_pbi] + [("B", c) for c in b_pbi]:
+                             [("A", c) for c in a_pbi] + [("B", c) for c in b_pbi] + [("S", c) for c in opt]:
         n += 1
         chapters.append((tag, renumber(chunk, old, n)))
 
