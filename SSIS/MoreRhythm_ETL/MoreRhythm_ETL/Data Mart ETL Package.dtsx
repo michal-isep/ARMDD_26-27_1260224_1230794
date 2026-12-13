@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0"?>
-<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+<DTS:Executable
+  DTS:DelayValidation="True" xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/3/2026 2:49:15 AM"
   DTS:CreationName="Microsoft.Package"
@@ -63,6 +64,7 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Create DBs"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
@@ -73,6 +75,7 @@
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
+  DTS:DelayValidation="True"
           DTS:refId="Package\Create DBs\Create Data Mart Database"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -97,6 +100,7 @@
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
+  DTS:DelayValidation="True"
           DTS:refId="Package\Create DBs\Create Staging Area Database"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -151,6 +155,7 @@
           <DTS:Variables />
           <DTS:Executables>
             <DTS:Executable
+  DTS:DelayValidation="True"
               DTS:refId="Package\Create DBs\Foreach DM Create Table Script\Execute DM Script"
               DTS:CreationName="Microsoft.ExecuteSQLTask"
               DTS:Description="Execute SQL Task"
@@ -209,6 +214,7 @@
           <DTS:Variables />
           <DTS:Executables>
             <DTS:Executable
+  DTS:DelayValidation="True"
               DTS:refId="Package\Create DBs\Foreach SA Create Table Script\Execute SA Script"
               DTS:CreationName="Microsoft.ExecuteSQLTask"
               DTS:Description="Execute SQL Task"
@@ -257,6 +263,7 @@
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load Business Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -274,6 +281,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load Facts"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -291,6 +299,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load Staging Area"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -308,6 +317,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load Temporal Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
