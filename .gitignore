@@ -18,3 +18,10 @@ desktop.ini
 # Power BI project local files
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Analysis Services project local files
+SSAS/**/.vs/
+SSAS/**/bin/
+SSAS/**/obj/
+SSAS/**/*.settings
+SSAS/**/*.smproj.user
