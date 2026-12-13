@@ -1,0 +1,217 @@
+table DimCustomer
+	lineageTag: c6731912-8697-4a9c-a40c-67fea2733068
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b9c3446b-783b-4f67-8bd9-375de745cd0b
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: double
+		lineageTag: ec95da58-9747-4639-b549-a0fa8bd81ac9
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustomerName
+		dataType: string
+		lineageTag: 92f7aa65-f72c-4ee2-8e85-baccc8f93265
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxNumber
+		dataType: string
+		lineageTag: 4d86ba03-e3f0-43e9-85c8-aa2b5e4aeb53
+		summarizeBy: none
+		sourceColumn: TaxNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 1298d172-1267-430c-9477-6d599a1392ea
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mobile
+		dataType: string
+		lineageTag: 4e0a968f-0707-43cd-9e6a-27700034c6a8
+		summarizeBy: none
+		sourceColumn: Mobile
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactName
+		dataType: string
+		lineageTag: 144564fd-cdd4-4b4b-b0e3-b06168064029
+		summarizeBy: none
+		sourceColumn: ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 8476058c-bba1-4a0c-9d87-81dc0bd78317
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 711b16fe-b1b0-46aa-bf4b-be89c44f3473
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5282e6a8-23a1-401f-b82c-49d69473dea6
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: dba40b47-0247-40f5-9664-ef6750a1d2e4
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		lineageTag: 4394077a-d545-4628-b7b2-f777ba70f22d
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 4328ea28-7376-4123-81b4-3f1ab3492969
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: d07d73be-a24d-4d12-a3f9-8b54ab56d3cb
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seller
+		dataType: double
+		lineageTag: b146a89b-8ee5-4a13-a524-e45042abcf7d
+		summarizeBy: none
+		sourceColumn: Seller
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentTerms
+		dataType: double
+		lineageTag: 205b3090-5315-4bc8-aab4-1c1a46e3207a
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Segment
+		dataType: string
+		lineageTag: 9c122878-7a15-489d-93fd-291a8124ff84
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bb24d67a-6fd3-4a13-b1d1-a0e637e1e83b
+		summarizeBy: none
+		sourceColumn: EffectiveDate
+
+		variation Variation
+			isDefault
+			relationship: 2fbe8d0d-62cf-4638-a273-f0c2265727c1
+			defaultHierarchy: LocalDateTable_6c51200c-f7c2-4dcd-8f50-6a2313567c6f.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a576194f-b54f-4481-a274-d7d44b8516b8
+		summarizeBy: none
+		sourceColumn: ExpiredDate
+
+		variation Variation
+			isDefault
+			relationship: cbcdf3e0-96f1-4468-9996-1089b5ac85e2
+			defaultHierarchy: LocalDateTable_85f30830-5bea-44c2-9e85-6a2116f29bc1.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: string
+		lineageTag: 7d396ba3-b777-42b4-bdd6-5a8f949678ee
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Customer geography'
+		lineageTag: 0ef97fd2-8e1a-4058-8d79-fa7d9adf25e0
+
+		level Zone
+			lineageTag: dc530378-c1e1-46d6-a45c-14eb9ef1a5eb
+			column: Zone
+
+		level City
+			lineageTag: eccae1a6-f036-4048-bd22-7877257afd22
+			column: City
+
+		level CustomerName
+			lineageTag: 3413eabc-e963-48eb-aa3e-210ed96f7ce8
+			column: CustomerName
+
+	hierarchy Zone-Customer
+		lineageTag: 005e1754-6770-4ded-af19-a91d9e8d8d4e
+
+		level Zone
+			lineageTag: ff58b13d-6eba-4791-9b5e-33f915135608
+			column: Zone
+
+		level CustomerName
+			lineageTag: d2e26c38-d2cc-447a-9c9a-a5936560d044
+			column: CustomerName
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimCustomer = Źródło{[Schema="dbo",Item="DimCustomer"]}[Data]
+				in
+				    dbo_DimCustomer
+

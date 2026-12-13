@@ -1,0 +1,130 @@
+table DimEmployee
+	lineageTag: 5cf33dbd-74a0-4696-98f9-8c47dd71c1df
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f47131b3-845f-4347-925e-0fb7b38488c3
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: double
+		lineageTag: 0b510fbe-a2f2-4c4d-b74e-48113c19b4d6
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmployeeCode
+		dataType: string
+		lineageTag: b1689626-a981-439c-9276-7a6465294d81
+		summarizeBy: none
+		sourceColumn: EmployeeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 58555c16-7eeb-45f3-8b0f-3f07077a25ed
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 5faa0066-ccf0-414b-a0cf-259f2603f959
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerName
+		dataType: string
+		lineageTag: c327e20c-8785-4832-8727-4ca6e9e934e2
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: d4280456-e537-4f10-b9fb-406bba48c37a
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 81c64e0d-cae6-43f1-ba9c-a7860db13cf0
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: df238b95-12d9-43f5-ae07-f39b7164a634
+		summarizeBy: none
+		sourceColumn: EffectiveDate
+
+		variation Variation
+			isDefault
+			relationship: 9f55fdeb-f629-48c7-9aba-3ffb6fee9372
+			defaultHierarchy: LocalDateTable_3a491df2-d0f9-48f2-9ebc-9590203a6e84.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2f7eb53-5fcc-41ac-83be-4b94bcc9b37b
+		summarizeBy: none
+		sourceColumn: ExpiredDate
+
+		variation Variation
+			isDefault
+			relationship: cdba1407-532a-4a04-9cb3-ab7b4ad2c9f6
+			defaultHierarchy: LocalDateTable_c2c82b93-50dc-4a78-ae7a-e66f27b690a5.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: string
+		lineageTag: 90e6c8bb-5101-4660-941a-ba8bbc33eb15
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Organisation
+		lineageTag: de0a9c95-08fb-4495-aebe-5b77d41b7cfd
+
+		level Department
+			lineageTag: d3cd4677-c303-48c3-b6a0-1e62b2644d3d
+			column: Department
+
+		level Role
+			lineageTag: 02bd02d2-fe62-4b3b-ba95-86d41f7555bc
+			column: Role
+
+		level EmployeeName
+			lineageTag: f6c4a66f-0899-409a-b27c-516e92635a1f
+			column: EmployeeName
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimEmployee = Źródło{[Schema="dbo",Item="DimEmployee"]}[Data]
+				in
+				    dbo_DimEmployee
+

@@ -1,0 +1,240 @@
+table FactSales
+	lineageTag: f8954546-8ecb-4be2-a41f-dc37e10e1893
+
+	measure 'Sales incl VAT' = SUM ( FactSales[LineAmountWithVATStandardCurrency] )
+		formatString: #,0.00
+		lineageTag: b3754595-8404-4a50-893a-7df1ea75b732
+
+	measure 'Sales excl VAT' = SUM ( FactSales[LineAmountWithoutVATStandardCurrency] )
+		formatString: #,0.00
+		lineageTag: 66f52719-3fd6-4255-9b6b-78d89f519006
+
+	measure VAT = SUM ( FactSales[VATAmountStandardCurrency] )
+		formatString: #,0.00
+		lineageTag: 9f331f5e-3de3-4499-8013-8b399a59a98e
+
+	measure Shipping = SUM ( FactSales[ShippingCostAllocatedStandardCurrency] )
+		formatString: #,0.00
+		lineageTag: bcfd4dc9-d787-491d-8ec6-ee143b3985f3
+
+	measure 'Units sold' = SUM ( FactSales[Quantity] )
+		formatString: #,0
+		lineageTag: 3940db73-466b-48c3-9404-61cf062ec708
+
+	measure 'Share of sales %' = DIVIDE ( [Sales excl VAT], CALCULATE ( [Sales excl VAT], ALLSELECTED ( DimEmployee ) ) )
+		formatString: 0.0%
+		lineageTag: fa152b59-2e5e-49ff-9089-3aad0822ad05
+
+	measure 'Rank in zone' = IF ( ISINSCOPE ( DimCustomer[CustomerName] ) && NOT ISBLANK ( [Sales incl VAT] ), RANKX ( FILTER ( ALLSELECTED ( DimCustomer[CustomerName] ), NOT ISBLANK ( [Sales incl VAT] ) ), [Sales incl VAT], , DESC, DENSE ) )
+		formatString: 0
+		lineageTag: 2867df62-4775-492c-be4b-e38c4293d86c
+
+	measure 'Sales YTD' = IF ( NOT ISBLANK ( [Sales incl VAT] ), TOTALYTD ( [Sales incl VAT], DimDate[FullDate] ) )
+		formatString: #,0.00
+		lineageTag: f2a4f132-1af1-4a81-a060-6acb89d1f8fc
+
+	measure 'Sales previous month' = IF ( NOT ISBLANK ( [Sales incl VAT] ), CALCULATE ( [Sales incl VAT], DATEADD ( DimDate[FullDate], -1, MONTH ) ) )
+		formatString: #,0.00
+		lineageTag: 42c4248d-e7e2-4f0e-b848-e807db55279f
+
+	measure 'MoM growth %' = IF ( NOT ISBLANK ( [Sales incl VAT] ), DIVIDE ( [Sales incl VAT] - [Sales previous month], [Sales previous month] ) )
+		formatString: 0.0%
+		lineageTag: a32d81f6-0cac-49e1-b0ac-db6d9cf43e8c
+
+	column InvoiceID
+		dataType: string
+		lineageTag: d03de527-ab25-41d9-8fc4-7164fc4769de
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceLineID
+		dataType: string
+		lineageTag: d0c5b2fb-65dc-447f-8960-a46d832658be
+		summarizeBy: none
+		sourceColumn: InvoiceLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 700f3ef8-73b9-4c88-b447-a158dfc89a77
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1135515-5c7c-408c-8169-a7604efdf97e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c6778d9-ed04-42f4-95ed-e675e8d8b9f1
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5bb600f-7385-4232-b4c1-25ab7bca7aff
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c187165-a278-4528-8c76-0a2cadda4046
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b755b88c-d28c-4b6b-9196-b06040fe76b0
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 9a2caefc-bef4-475b-b9d8-3c5207b193dc
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceOriginalCurrency
+		dataType: double
+		lineageTag: 887260fe-7f9a-4659-8185-1f5ba310855e
+		summarizeBy: none
+		sourceColumn: UnitPriceOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineAmountWithoutVATOriginalCurrency
+		dataType: double
+		lineageTag: 0336a75f-0d00-4f35-8b61-3f81be939d01
+		summarizeBy: none
+		sourceColumn: LineAmountWithoutVATOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmountOriginalCurrency
+		dataType: double
+		lineageTag: 1584404c-84f4-4cfa-8263-bc3a24e4f526
+		summarizeBy: none
+		sourceColumn: VATAmountOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineAmountWithVATOriginalCurrency
+		dataType: double
+		lineageTag: 0b82c7e9-bf35-493d-bdf7-0ef302b5356c
+		summarizeBy: none
+		sourceColumn: LineAmountWithVATOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingCostAllocatedOriginalCurrency
+		dataType: double
+		lineageTag: a55ef910-0e67-465d-8e18-096d079847f8
+		summarizeBy: none
+		sourceColumn: ShippingCostAllocatedOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceStandardCurrency
+		dataType: double
+		lineageTag: b7c87e92-06ad-440e-9bd6-2bedf3e66f27
+		summarizeBy: none
+		sourceColumn: UnitPriceStandardCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineAmountWithoutVATStandardCurrency
+		dataType: double
+		lineageTag: 4a12e8c7-60bb-4017-915c-6b3f729de955
+		summarizeBy: none
+		sourceColumn: LineAmountWithoutVATStandardCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmountStandardCurrency
+		dataType: double
+		lineageTag: 4d7c830d-5c07-423f-9a3e-75558bedb5a6
+		summarizeBy: none
+		sourceColumn: VATAmountStandardCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineAmountWithVATStandardCurrency
+		dataType: double
+		lineageTag: 90d92d19-61c8-4bc7-9034-eddb67f2febd
+		summarizeBy: none
+		sourceColumn: LineAmountWithVATStandardCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingCostAllocatedStandardCurrency
+		dataType: double
+		lineageTag: f60a93f2-5858-496a-851f-633ea26496fd
+		summarizeBy: none
+		sourceColumn: ShippingCostAllocatedStandardCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_FactSales = Źródło{[Schema="dbo",Item="FactSales"]}[Data]
+				in
+				    dbo_FactSales
+
+	annotation PBI_ResultType = Table
+
