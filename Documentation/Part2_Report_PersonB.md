@@ -23,7 +23,7 @@ These dimensions describe calendar and currency standards, which do not change, 
 
 ![Load DimDate](<screenshots/part2/Load DimDate.png>)
 
-*Figure X – Control flow `Load Temporal Dimensions.*
+*Figure X – Control flow `Load Temporal Dimensions`.*
 
 **DimCurrency.** The data flow reads `stg_Currency` (ISO code, name, symbol: EUR – Euro – €, GBP – Pound sterling – £). A **Lookup** on `DimCurrency` by `CurrencyCode` separates the rows:
 - *No Match Output* → inserted into `DimCurrency` (new currency);
@@ -184,7 +184,7 @@ The source query joins three staging tables:
 
 *Figure G: FactSales rows (1st run)*
 
-![Load 1st Run FactCurrencyRate](<screenshots/part2/1st Run.png>)
+![Load 1st Run FactCurrencyRate](<screenshots/part2/1st Run FactCurrencyRate.png>)
 
 *Figure H: FactCurrencyRate rows (1st run FactCurrencyRate)*
 
@@ -197,7 +197,7 @@ The source query joins three staging tables:
 ### 8.1 Model additions
 
 The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VAT`, `VAT`, `Shipping`,
-`Units sold`) are those of Section [6.1]. For the analyses below, the following hierarchies were added:
+`Units sold`) are those of the previous chapter (model of the first part of the analyses). For the analyses below, the following hierarchies were added:
 
 | Hierarchy | Table | Levels | Used in |
 |---|---|---|---|
@@ -210,7 +210,7 @@ The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VA
 ### 8.2 Required analyses
 
 **A5 – Sales incl. VAT on the last day of each month, 2025, by product category, drill-down to product.**
-Filter `Year = 2025` and "". Columns: `MonthName`; rows: hierarchy *Category-Product*; value: *Sales incl VAT*.
+Filters `Year = 2025` and last day of the month (`FullDate = EOMONTH(FullDate)`). Columns: `MonthName`; rows: hierarchy *Category-Product*; value: *Sales incl VAT*.
 Last days with sales: 31 Jan, 28 Feb, 31 Mar, 30 Apr.
 
 ![A5](screenshots/part2/b12_a5.png)
@@ -218,13 +218,13 @@ Last days with sales: 31 Jan, 28 Feb, 31 Mar, 30 Apr.
 *Figure X – A5: category × month-end, with the product level expanded.*
 
 **A6 – Sales incl. VAT to customers in the North, week 6 of 2025, by product family, drill-down to product.**
-Filters `Year = 2025`, `Week = 6`, `Zone = Norte`. Result or: The sample has no invoice in week 6 (the
-invoices are dated 31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May), so the page is empty; Figure Y shows the
-same page for week 5, which proves the drill-down.
+Filters `Year = 2025`, `Week = 6`, `Zone = Norte`. The sample has no invoice in week 6 (the
+invoices are dated 31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May), so the page is empty; the figure shows the
+same page for week 5 (1 982.51 €), which proves the drill-down.
 
 ![A6](screenshots/part2/b12_a6.png)
 
-*Figure X – A6: product family → product, North, week 6.*
+*Figure X – A6: product family → product, North, shown for week 5 (week 6 has no sales).*
 
 **A7 – Sales for the first four months of 2025 by customer and product, roll-up only to customer type.**
 Filters `Year = 2025`, `Month = "January, February, March, April"`. Rows: hierarchy *Customer type*; columns/second level: product.
@@ -235,7 +235,7 @@ Total **45 683,18€**; the customer type with the most sales is "Cliente Final"
 *Figure X – A7: customer type → customer × product.*
 
 **A8 – VAT invoiced in spring 2025, by customer city and product family.**
-Filter `Season` to Spring and `Year` to 2025. Total **21 106,80 €**; Bairro Alem Rio concentrates 2 848,68 €.
+Filter `Season` to Spring and `Year` to 2025. Total VAT **3 946,80 €**; Bairro Alem Rio has the most VAT (532,68 €).
 
 ![A8](screenshots/part2/b12_a8.png)
 
@@ -244,12 +244,12 @@ Filter `Season` to Spring and `Year` to 2025. Total **21 106,80 €**; Bairro Al
 **A10 – Sales incl. VAT and quantities at weekends, Q2 2025, families Acessórios, Amplificadores and Teclados,
 by supplier zone (drill to supplier) and customer zone (drill to customer).**
 Filters `Year = 2025`, `Quarter = 2`, `WeekDay = "Sunday" and "Saturday"`, `FamilyName in (...)`. Rows: *Supplier zone*; columns:
-*Zone-Customer*. [The sample has no sales at weekends: all invoice dates are working days (Fri, Fri, Mon, Wed,
-Thu), so the result is empty. Figure Y shows the same page without the weekend filter.]
+*Zone-Customer*. The sample has no sales at weekends: all invoice dates are working days (Fri, Fri, Mon, Wed,
+Thu), and the families Amplificadores and Teclados do not exist in the data, so the result is empty. The figure shows the same page without these two filters.
 
 ![A10](screenshots/part2/b12_a10.png)
 
-*Figure X – A10: supplier zone × customer zone, sales incl. VAT and units.*
+*Figure X – A10: supplier zone and customer zone, Q2 2025, without the weekend and family filters.*
 
 ### 8.3 Own analyses
 
@@ -263,12 +263,12 @@ April.
 *Figure X – P1: sales incl. VAT by month and customer zone.*
 
 **P2 – Sales by department, role and employee (medium).** Column chart on the *Organisation* hierarchy,
-with drill-down from department to employee. Administrativo sells the most (21 984,78 €), followed by Direcção
+with drill-down from department to employee. Administrativo sells the most (20 984,78 € incl. VAT), followed by Direcção
 (17 072,40 €) and Armazenagem (10 301,25 €).
 
 ![P2](screenshots/part2/Own_Analysis_2.png)
 
-*Figure X – P2: sales excl. VAT by Department → Role → Employee.*
+*Figure X – P2: sales incl. VAT by Department → Role → Employee.*
 
 **P3 – Sales share by classification and family (simple).** Treemap on the hierarchy
 *Classification → Family*. Instrumentos accounts for the large majority of sales; Aparelhos, Acessórios, Pilhas
@@ -298,8 +298,9 @@ Funcionário). It shows that a few high-value items matter more than the high-vo
 
 | Analysis | Power BI | SQL on the Data Mart |
 |---|---|---|
-| A5 total | 45 683,18 | same |
-| A7 total | 45 683,18 | same |
-| A8 total | 21 106,80 | same |
-
-
+| A5 sales on the last day of each month, 2025 | 45 683,18 | same |
+| A6 North, week 6 / week 5 | empty / 1 982,51 | same |
+| A7 January–April total / Cliente Final | 45 683,18 / 27 080,91 | same |
+| A8 VAT, spring 2025 / Bairro Alem Rio | 3 946,80 / 532,68 | same |
+| A10 weekends, Q2 2025 | empty | same |
+| P2 Administrativo / Direcção / Armazenagem (incl. VAT) | 20 984,78 / 17 072,40 / 10 301,25 | same |
