@@ -14,6 +14,7 @@ from pathlib import Path
 DOC = Path(__file__).resolve().parent
 PART_A = DOC / "Part2_Report_PersonA.md"
 PART_B = DOC / "Part2_Report_PersonB.md"
+PART_SSAS = DOC / "Part2_Report_SSAS.md"
 OUT = DOC / "Part2_FinalReport.md"
 
 COVER = """<div class="cover">
@@ -69,6 +70,9 @@ duplicate customers, shipping allocated in proportion to the line totals, the eu
 rate of the invoice date, and slowly changing dimensions (Type 1 and Type 2). No absolute path is used: servers,
 databases and the project folder come from project parameters.
 
+The Analysis Services model offers the same Data Mart as a cube with measures in EUR and in the original currency and
+the hierarchies needed by the analyses; its totals are equal to those of the Data Mart.
+
 The Power BI analyses answer the questions of the brief and the team's own questions, and their totals were checked
 against SQL queries on the Data Mart. Some required analyses are empty in this sample (no sales in week 6 or at
 weekends); the report shows them with the filters relaxed to prove that the pages work.
@@ -116,22 +120,23 @@ def main():
     a_pbi = [c for c in a if is_power_bi(c[1])]
     b_main = [c for c in b if not is_power_bi(c[1])]
     b_pbi = [c for c in b if is_power_bi(c[1])]
+    ssas = split_chapters(PART_SSAS.read_text(encoding="utf-8")) if PART_SSAS.exists() else []
 
     # Section references inside a part point to that part's own numbers.
     chapters, n = [], 0
-    for tag, (old, chunk) in [("A", c) for c in a_etl] + [("B", c) for c in b_main] + \
+    for tag, (old, chunk) in [("A", c) for c in a_etl] + [("B", c) for c in b_main] + [("S", c) for c in ssas] + \
                              [("A", c) for c in a_pbi] + [("B", c) for c in b_pbi]:
         n += 1
         chapters.append((tag, renumber(chunk, old, n)))
 
     # One running figure number. Captions: "*Figure 12 – ...*" (A) or "> Figure X: ..." (B).
-    fig_no, maps = 0, {"A": {}, "B": {}}
+    fig_no, maps = 0, {"A": {}, "B": {}, "S": {}}
     cap = re.compile(r"(?m)^(\*Figure |> Figure )(\d+|[A-Z])\b")
     for tag, chunk in chapters:
         for m in cap.finditer(chunk):
             fig_no += 1
             maps[tag].setdefault(m.group(2), []).append(fig_no)
-    out, used_by = [], {"A": {}, "B": {}}
+    out, used_by = [], {"A": {}, "B": {}, "S": {}}
     for tag, chunk in chapters:
         used = used_by[tag]
         def caption(m, tag=tag, used=used):

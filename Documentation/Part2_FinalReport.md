@@ -807,9 +807,113 @@ The source query joins three staging tables:
 
 *Figure 37: 2nd run, nothing changed (FactSales)*
 
-## 8. Analyses in Power BI
+## 8. Analysis Services (SSAS)
 
-### 8.1 The model
+### 8.1 Project
+
+The folder `SSAS\MoreRhythm_SSAS` contains an Analysis Services project (`MoreRhythm_SSAS.smproj`, model file
+`Model.bim`). It builds a semantic model (cube) on top of `MoreRhythm_DataMart`, so the data can be analysed by
+measures, dimensions and hierarchies from Excel, SSMS or Power BI without writing SQL.
+
+The Analysis Services instance on the development server runs in **Tabular** mode, so the project is a tabular model
+(compatibility level 1600, SQL Server 2022 and later). It contains the same elements as a multidimensional cube:
+
+| Multidimensional concept | In this project |
+|---|---|
+| Data source | `MoreRhythm_DataMart` (OLE DB, `localhost`, Windows authentication, service account) |
+| Data source view | the 8 tables of the Data Mart, imported with `SELECT * FROM dbo.<table>` |
+| Dimensions | DimDate, DimCustomer, DimProduct, DimEmployee, DimSupplier, DimCurrency |
+| Measure groups | FactSales, FactCurrencyRate |
+| Dimension usage | relationships fact → dimension on the surrogate keys (many-to-one) |
+| Hierarchies | defined in each dimension table (Section 1.3) |
+
+![SSAS model diagram](screenshots/part2/ssas_diagram.png)
+
+*Figure 38 – Model diagram of `MoreRhythm_SSAS` in Visual Studio: FactSales and FactCurrencyRate with their dimensions.*
+
+### 8.2 Relationships
+
+| From (many) | To (one) | Note |
+|---|---|---|
+| FactSales[CustomerKey], [ProductKey], [EmployeeKey], [SupplierKey], [DateKey], [CurrencyKey] | the six dimensions | star schema |
+| FactCurrencyRate[DateKey] | DimDate[DateKey] | |
+| FactCurrencyRate[SourceCurrencyKey] | DimCurrency[CurrencyKey] | active |
+| FactCurrencyRate[DestinationCurrencyKey] | DimCurrency[CurrencyKey] | inactive (role-playing; only one path to a table can be active) |
+
+The surrogate keys are hidden in the fact tables, so users only see business attributes. `DimDate` is marked as the
+date table (key `FullDate`), `MonthName` is sorted by `Month` and `DayOfWeek` by `DayNumberOfWeek`.
+
+### 8.3 Hierarchies
+
+| Dimension | Hierarchy | Levels |
+|---|---|---|
+| DimDate | Calendar | Year → Semester → Quarter → MonthName → FullDate |
+| DimDate | Year-Week | Year → Week → FullDate |
+| DimDate | Year-Quarter-Month | Year → Quarter → MonthName |
+| DimProduct | Category-Product | CategoryName → ProductDesignation |
+| DimProduct | Family-Product | FamilyName → ProductDesignation |
+| DimProduct | Product | CategoryName → FamilyName → ProductDesignation |
+| DimCustomer | Customer type-Customer | CustomerType → CustomerName |
+| DimCustomer | Zone-Customer | Zone → CustomerName |
+| DimCustomer | Customer geography | Zone → City → CustomerName |
+| DimSupplier | Supplier zone-Supplier | Zone → SupplierName |
+| DimEmployee | Organisation | Department → Role → EmployeeName |
+
+These are the drill paths needed by the analyses A1–A10 (e.g. A9: zone → customer and quarter → month; A10: supplier
+zone → supplier).
+
+### 8.4 Measures
+
+| Folder | Measure | Expression |
+|---|---|---|
+| Sales (EUR) | Sales incl VAT | `SUM ( FactSales[LineAmountWithVATStandardCurrency] )` |
+| Sales (EUR) | Sales excl VAT | `SUM ( FactSales[LineAmountWithoutVATStandardCurrency] )` |
+| Sales (EUR) | VAT | `SUM ( FactSales[VATAmountStandardCurrency] )` |
+| Sales (EUR) | Shipping | `SUM ( FactSales[ShippingCostAllocatedStandardCurrency] )` |
+| Sales (EUR) | Average unit price | `AVERAGE ( FactSales[UnitPriceStandardCurrency] )` |
+| Sales (original currency) | Sales incl VAT / Sales excl VAT / VAT / Shipping (original currency) | the same sums on the `...OriginalCurrency` columns |
+| Counts | Units sold | `SUM ( FactSales[Quantity] )` |
+| Counts | Invoice lines | `COUNTROWS ( FactSales )` |
+| Counts | Invoices | `DISTINCTCOUNT ( FactSales[InvoiceID] )` |
+| Time | Sales YTD | `TOTALYTD ( [Sales incl VAT], DimDate[FullDate] )` (only where there are sales) |
+| Currency | Average rate / Average inverse rate | `AVERAGE` of the two rate columns of FactCurrencyRate |
+
+The measures exist in the standard currency (EUR) and in the original currency of the invoice, the two
+representations of every amount in `FactSales` (Part 1).
+
+### 8.5 Deployment, processing and test
+
+The project deploys to the server `localhost`, database `MoreRhythm_SSAS` (project properties). Processing
+(*Process All*) reads all tables from the Data Mart. The Analysis Services service account
+`NT Service\MSSQLServerOLAPService` has read access (`db_datareader`) to `MoreRhythm_DataMart`.
+
+![SSAS processing](screenshots/part2/ssas_process.png)
+
+*Figure 39 – Process All: the 8 tables loaded (51 500 dates, 23 customers, 65 products, 93 sales lines, 1 506 rates).*
+
+The cube was queried with DAX (SSMS, connection to Analysis Services) and compared with SQL on the Data Mart:
+
+| Check | Cube | SQL on the Data Mart |
+|---|---|---|
+| Invoice lines / invoices | 93 / 37 | 93 / 37 |
+| Sales incl VAT / excl VAT / VAT | 48 358.43 / 39 315.80 / 9 042.63 | same |
+| Shipping | 982.895 | 982.895 |
+| Sales incl VAT 2025 by zone: Centro / Norte / Sul / Espanha | 19 665.24 / 18 209.90 / 6 737.94 / 3 745.35 | same |
+| A9: sales excl VAT 2025, categories Ar, Cordas, Membranas | 33 967.00 | same |
+| A8: VAT, spring 2025 | 3 946.80 | same |
+| Sales YTD Jan → May 2025 | 12 276.38 → 27 251.63 → 34 096.58 → 45 683.18 → 48 358.43 | same |
+
+Example query (SSMS → Connect → Analysis Services → `localhost` → New Query on `MoreRhythm_SSAS`):
+
+```
+EVALUATE
+SUMMARIZECOLUMNS ( DimCustomer[Zone], FILTER ( ALL ( DimDate[Year] ), DimDate[Year] = 2025 ),
+                   "Sales incl VAT", [Sales incl VAT] )
+```
+
+## 9. Analyses in Power BI
+
+### 9.1 The model
 
 The report `PowerBI/MoreRhythm_PersonA.pbix` (also kept as a Power BI project in `PowerBI/pbip/`, a text format that
 works well with Git) reads the Data Mart `MoreRhythm_DataMart` in **Import** mode, after a full run of the ETL
@@ -822,7 +926,7 @@ direction (a star schema). The keys in `FactSales` are hidden, so the user only 
 
 ![Power BI model](screenshots/part2/a11_model.png)
 
-*Figure 38 – Model view: `FactSales` in the middle, one relationship to each dimension.*
+*Figure 40 – Model view: `FactSales` in the middle, one relationship to each dimension.*
 
 Other settings:
 
@@ -862,7 +966,7 @@ The time measures return nothing for months without sales, so charts and tables 
 Every number in this chapter was also checked with SQL directly on the Data Mart (`SQL Scripts/Tests/A11_Expected.sql`)
 and with DAX queries on the model; all results are the same.
 
-### 8.2 Required analyses
+### 9.2 Required analyses
 
 Each analysis is one report page with a **matrix** and **page filters** for the period (and the categories in A9).
 
@@ -872,32 +976,32 @@ strongest category (21 158.46 €).
 
 ![A1](screenshots/part2/a11_a1.png)
 
-*Figure 39 – A1: zone × category, sales incl. VAT.*
+*Figure 41 – A1: zone × category, sales incl. VAT.*
 
 ![A1 filters](screenshots/part2/a11_a1_filters.png)
 
-*Figure 40 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
+*Figure 42 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
 
 **A2 – Shipping costs, February 2025, by customer city and product family.** Filters `Year = 2025`, `Month = 2`.
 The cities are the columns, because the family names are long. Total **304.25 €**.
 
 ![A2](screenshots/part2/a11_a2.png)
 
-*Figure 41 – A2: product family × customer city, allocated shipping.*
+*Figure 43 – A2: product family × customer city, allocated shipping.*
 
 **A3 – Quantities sold, first quarter 2025, by supplier and employee.** Filters `Year = 2025`, `Quarter = 1`.
 Total **263 units**; the largest cell is Bruno Silva Matos × Jorge Junqueira (52).
 
 ![A3](screenshots/part2/a11_a3.png)
 
-*Figure 42 – A3: supplier × employee, units sold.*
+*Figure 44 – A3: supplier × employee, units sold.*
 
 **A4 – Sales excl. VAT and VAT, 2025, by customer and employee.** Filter `Year = 2025`. Two measures per employee.
 Total **39 315.80 €** without VAT and **9 042.63 €** VAT.
 
 ![A4](screenshots/part2/a11_a4.png)
 
-*Figure 43 – A4: customer × employee, sales excl. VAT and VAT.*
+*Figure 45 – A4: customer × employee, sales excl. VAT and VAT.*
 
 **A9 – Sales excl. VAT and shipping per customer with roll-up to zone, per month with roll-up to quarter, 2025,
 categories Ar, Cordas and Membranas.** Filters `Year = 2025`, `CategoryName in (Ar, Cordas, Membranas)`. Rows use the
@@ -906,9 +1010,9 @@ each quarter. Total **33 967.00 €** sales and **849.10 €** shipping (Q1 25 5
 
 ![A9](screenshots/part2/a11_a9.png)
 
-*Figure 44 – A9: customers grouped by zone × months grouped by quarter.*
+*Figure 46 – A9: customers grouped by zone × months grouped by quarter.*
 
-### 8.3 Own analyses (from simple to complex)
+### 9.3 Own analyses (from simple to complex)
 
 **O1 – Sales over time with drill-down (simple).** Column chart on the hierarchy *Calendar*, drilled down from Year to
 Month with *Expand all down one level*: the axis shows month, quarter, semester and year together. February is the
@@ -916,7 +1020,7 @@ best month (12 175.00 €); May has only one day of sales.
 
 ![O1](screenshots/part2/a11_o1.png)
 
-*Figure 45 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
+*Figure 47 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
 
 **O2 – Products: category → family → product (simple–medium).** Matrix on the hierarchy *Product*, sorted by sales.
 Cordas brings the most money (17 202.00 € from 51 units); Pilhas sells the most units (112) but only 116.00 € —
@@ -924,7 +1028,7 @@ many cheap items. Expanding Cordas shows its best product, the Guitarra portugue
 
 ![O2](screenshots/part2/a11_o2.png)
 
-*Figure 46 – O2: units and sales by product hierarchy, Cordas expanded.*
+*Figure 48 – O2: units and sales by product hierarchy, Cordas expanded.*
 
 **O3 – Share of sales by organisation (medium).** Matrix on the hierarchy *Organisation* with the measure
 *Share of sales %*. Because it uses `ALLSELECTED`, the share is always of the total that is visible.
@@ -932,7 +1036,7 @@ Elvira Cristina P. Andrade sells 26.4 % alone; the two directors together 35.3 %
 
 ![O3](screenshots/part2/a11_o3.png)
 
-*Figure 47 – O3: Department → Role → Employee with share of sales.*
+*Figure 49 – O3: Department → Role → Employee with share of sales.*
 
 **O4 – Best customers inside each zone (medium–complex).** Matrix on *Zone-Customer* with *Rank in zone*. `RANKX`
 over `ALLSELECTED` customers ranks the customers again inside each zone. The number 1 of Norte, Coro N. Senhora
@@ -940,7 +1044,7 @@ Assunção (9 491.91 €), is the customer that A9 de-duplicated (customers 5 an
 
 ![O4](screenshots/part2/a11_o4.png)
 
-*Figure 48 – O4: customers ranked inside each zone.*
+*Figure 50 – O4: customers ranked inside each zone.*
 
 **O5 – Running total and month-over-month growth (complex).** Combo chart with monthly sales (columns) and the
 year-to-date total (line, `TOTALYTD`), and a table with the previous month (`DATEADD`) and the growth. The running
@@ -948,9 +1052,9 @@ total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, A
 
 ![O5](screenshots/part2/a11_o5.png)
 
-*Figure 49 – O5: monthly sales, year-to-date total and month-over-month growth.*
+*Figure 51 – O5: monthly sales, year-to-date total and month-over-month growth.*
 
-### 8.4 Check of the results
+### 9.4 Check of the results
 
 | Analysis | Power BI | SQL on the Data Mart |
 |---|---|---|
@@ -962,9 +1066,9 @@ total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, A
 | O3 Elvira | 26.4 % | same |
 | O5 YTD May | 48 358.43 | same |
 
-## 9. Analyses in Power BI – second part
+## 10. Analyses in Power BI – second part
 
-### 9.1 Model additions
+### 10.1 Model additions
 
 The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VAT`, `VAT`, `Shipping`,
 `Units sold`) are those of the previous chapter (model of the first part of the analyses). For the analyses below, the following hierarchies were added:
@@ -977,7 +1081,7 @@ The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VA
 | Supplier zone | DimSupplier | Zone → SupplierName | A10 |
 | Classification-Family | DimProduct | Classification → FamilyName | P1 |
 
-### 9.2 Required analyses
+### 10.2 Required analyses
 
 **A5 – Sales incl. VAT on the last day of each month, 2025, by product category, drill-down to product.**
 Filters `Year = 2025` and last day of the month (`FullDate = EOMONTH(FullDate)`). Columns: `MonthName`; rows: hierarchy *Category-Product*; value: *Sales incl VAT*.
@@ -985,7 +1089,7 @@ Last days with sales: 31 Jan, 28 Feb, 31 Mar, 30 Apr.
 
 ![A5](screenshots/part2/b12_a5.png)
 
-*Figure 50 – A5: category × month-end, with the product level expanded.*
+*Figure 52 – A5: category × month-end, with the product level expanded.*
 
 **A6 – Sales incl. VAT to customers in the North, week 6 of 2025, by product family, drill-down to product.**
 Filters `Year = 2025`, `Week = 6`, `Zone = Norte`. The sample has no invoice in week 6 (the
@@ -994,7 +1098,7 @@ same page for week 5 (1 982.51 €), which proves the drill-down.
 
 ![A6](screenshots/part2/b12_a6.png)
 
-*Figure 51 – A6: product family → product, North, shown for week 5 (week 6 has no sales).*
+*Figure 53 – A6: product family → product, North, shown for week 5 (week 6 has no sales).*
 
 **A7 – Sales for the first four months of 2025 by customer and product, roll-up only to customer type.**
 Filters `Year = 2025`, `Month = "January, February, March, April"`. Rows: hierarchy *Customer type*; columns/second level: product.
@@ -1002,14 +1106,14 @@ Total **45 683,18€**; the customer type with the most sales is "Cliente Final"
 
 ![A7](screenshots/part2/b12_a7.png)
 
-*Figure 52 – A7: customer type → customer × product.*
+*Figure 54 – A7: customer type → customer × product.*
 
 **A8 – VAT invoiced in spring 2025, by customer city and product family.**
 Filter `Season` to Spring and `Year` to 2025. Total VAT **3 946,80 €**; Bairro Alem Rio has the most VAT (532,68 €).
 
 ![A8](screenshots/part2/b12_a8.png)
 
-*Figure 53 – A8: customer city × product family, VAT.*
+*Figure 55 – A8: customer city × product family, VAT.*
 
 **A10 – Sales incl. VAT and quantities at weekends, Q2 2025, families Acessórios, Amplificadores and Teclados,
 by supplier zone (drill to supplier) and customer zone (drill to customer).**
@@ -1019,9 +1123,9 @@ Thu), and the families Amplificadores and Teclados do not exist in the data, so 
 
 ![A10](screenshots/part2/b12_a10.png)
 
-*Figure 54 – A10: supplier zone and customer zone, Q2 2025, without the weekend and family filters.*
+*Figure 56 – A10: supplier zone and customer zone, Q2 2025, without the weekend and family filters.*
 
-### 9.3 Own analyses
+### 10.3 Own analyses
 
 **P1 – Sales over time by customer zone (simple).** Column chart on the *Date* hierarchy
 (Year → Quarter → Month → Day) with the customer zone as legend. Sales concentrate on the invoice dates
@@ -1030,7 +1134,7 @@ April.
 
 ![P1](screenshots/part2/Own_Analysis_1.png)
 
-*Figure 55 – P1: sales incl. VAT by month and customer zone.*
+*Figure 57 – P1: sales incl. VAT by month and customer zone.*
 
 **P2 – Sales by department, role and employee (medium).** Column chart on the *Organisation* hierarchy,
 with drill-down from department to employee. Administrativo sells the most (20 984,78 € incl. VAT), followed by Direcção
@@ -1038,7 +1142,7 @@ with drill-down from department to employee. Administrativo sells the most (20 9
 
 ![P2](screenshots/part2/Own_Analysis_2.png)
 
-*Figure 56 – P2: sales incl. VAT by Department → Role → Employee.*
+*Figure 58 – P2: sales incl. VAT by Department → Role → Employee.*
 
 **P3 – Sales share by classification and family (simple).** Treemap on the hierarchy
 *Classification → Family*. Instrumentos accounts for the large majority of sales; Aparelhos, Acessórios, Pilhas
@@ -1046,7 +1150,7 @@ and Peças share the rest.
 
 ![P3](screenshots/part2/Own_Analysis_3.png)
 
-*Figure 57 – P3: share of sales incl. VAT by classification and family.*
+*Figure 59 – P3: share of sales incl. VAT by classification and family.*
 
 **P4 – Product category mix inside each customer zone (medium).** 100 % stacked columns: axis `Zone`, legend
 `CategoryName`. Cordas make up most of the sales in every zone; Norte is the only zone with a large share
@@ -1054,7 +1158,7 @@ of Leitor de Mp3, and Espanha has no Membranas.
 
 ![P4](screenshots/part2/Own_Analysis_4.png)
 
-*Figure 58 – P4: category mix by customer zone.*
+*Figure 60 – P4: category mix by customer zone.*
 
 **P5 – Quantity sold vs sales value by customer type (complex).** Scatter chart with units sold on the x axis,
 sales incl. VAT on the y axis and one bubble per customer, coloured by type (Cliente Final, Revendedor,
@@ -1062,9 +1166,9 @@ Funcionário). It shows that a few high-value items matter more than the high-vo
 
 ![P5](screenshots/part2/Own_Analysis_5.png)
 
-*Figure 59 – P5: units sold vs sales by customer type.*
+*Figure 61 – P5: units sold vs sales by customer type.*
 
-### 9.4 Check of the results
+### 10.4 Check of the results
 
 | Analysis | Power BI | SQL on the Data Mart |
 |---|---|---|
@@ -1075,7 +1179,7 @@ Funcionário). It shows that a few high-value items matter more than the high-vo
 | A10 weekends, Q2 2025 | empty | same |
 | P2 Administrativo / Direcção / Armazenagem (incl. VAT) | 20 984,78 / 17 072,40 / 10 301,25 | same |
 
-## 10. Conclusions
+## 11. Conclusions
 
 The Integration Services project loads the MoreRhythm data mart from an empty server in one run of the master
 package, and every later run only processes what changed in the source. The tests on new databases gave the
@@ -1087,6 +1191,9 @@ The main decisions of Part 1 were kept: a Staging Area with error tables for rej
 duplicate customers, shipping allocated in proportion to the line totals, the euro as standard currency with the
 rate of the invoice date, and slowly changing dimensions (Type 1 and Type 2). No absolute path is used: servers,
 databases and the project folder come from project parameters.
+
+The Analysis Services model offers the same Data Mart as a cube with measures in EUR and in the original currency and
+the hierarchies needed by the analyses; its totals are equal to those of the Data Mart.
 
 The Power BI analyses answer the questions of the brief and the team's own questions, and their totals were checked
 against SQL queries on the Data Mart. Some required analyses are empty in this sample (no sales in week 6 or at

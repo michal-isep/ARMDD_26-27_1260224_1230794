@@ -1,0 +1,2319 @@
+{
+  "name": "MoreRhythm_SSAS",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "modifiedTime": "2026-12-13T21:24:38.8",
+    "structureModifiedTime": "2026-12-13T21:24:38.826667",
+    "dataSources": [
+      {
+        "name": "MoreRhythm_DataMart",
+        "connectionString": "Provider=MSOLEDBSQL;Data Source=localhost;Initial Catalog=MoreRhythm_DataMart;Integrated Security=SSPI;Persist Security Info=False;Trust Server Certificate=True",
+        "impersonationMode": "impersonateServiceAccount",
+        "modifiedTime": "2026-12-13T21:24:38.826667"
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimDate",
+        "dataCategory": "Time",
+        "modifiedTime": "2026-12-13T21:24:38.816667",
+        "structureModifiedTime": "2026-12-13T21:24:38.816667",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.413333",
+              "refreshedTime": "2026-12-13T21:24:43.413333"
+            }
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "FullDate",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.423333",
+              "refreshedTime": "2026-12-13T21:24:43.423333"
+            }
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "Semester",
+            "dataType": "int64",
+            "sourceColumn": "Semester",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.4",
+              "refreshedTime": "2026-12-13T21:24:43.4"
+            }
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sortByColumn": "Month",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.4",
+              "refreshedTime": "2026-12-13T21:24:43.4"
+            }
+          },
+          {
+            "name": "Week",
+            "dataType": "int64",
+            "sourceColumn": "Week",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "DayNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfYear",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "DayNumberOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfMonth",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "DayNumberOfWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfWeek",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.4",
+              "refreshedTime": "2026-12-13T21:24:43.4"
+            }
+          },
+          {
+            "name": "DayOfWeek",
+            "dataType": "string",
+            "sourceColumn": "DayOfWeek",
+            "sortByColumn": "DayNumberOfWeek",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.4",
+              "refreshedTime": "2026-12-13T21:24:43.4"
+            }
+          },
+          {
+            "name": "Weekend",
+            "dataType": "string",
+            "sourceColumn": "Weekend",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          },
+          {
+            "name": "Season",
+            "dataType": "string",
+            "sourceColumn": "Season",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.826667",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.4",
+              "refreshedTime": "2026-12-13T21:24:43.4"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.823333",
+            "structureModifiedTime": "2026-12-13T21:24:38.823333",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:43.396667",
+              "refreshedTime": "2026-12-13T21:24:43.396667"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:43.396667",
+            "refreshedTime": "2026-12-13T21:24:43.396667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimDate"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:43.603333",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333",
+            "refreshedTime": "2026-12-13T21:24:43.603333",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "Semester",
+                "ordinal": 1,
+                "column": "Semester",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 2,
+                "column": "Quarter",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "MonthName",
+                "ordinal": 3,
+                "column": "MonthName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 4,
+                "column": "FullDate",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Year-Week",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:43.606667",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:43.606667",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "Week",
+                "ordinal": 1,
+                "column": "Week",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 2,
+                "column": "FullDate",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Year-Quarter-Month",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:43.6",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:43.6",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "MonthName",
+                "ordinal": 2,
+                "column": "MonthName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "modifiedTime": "2026-12-13T21:24:38.823333",
+        "structureModifiedTime": "2026-12-13T21:24:38.823333",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "decimal",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "CustomerName",
+            "dataType": "string",
+            "sourceColumn": "CustomerName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "TaxNumber",
+            "dataType": "string",
+            "sourceColumn": "TaxNumber",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Mobile",
+            "dataType": "string",
+            "sourceColumn": "Mobile",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "ContactName",
+            "dataType": "string",
+            "sourceColumn": "ContactName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.433333",
+              "refreshedTime": "2026-12-13T21:24:42.433333"
+            }
+          },
+          {
+            "name": "ZipCode",
+            "dataType": "string",
+            "sourceColumn": "ZipCode",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Zone",
+            "dataType": "string",
+            "sourceColumn": "Zone",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "CustomerType",
+            "dataType": "string",
+            "sourceColumn": "CustomerType",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Seller",
+            "dataType": "decimal",
+            "sourceColumn": "Seller",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "PaymentTerms",
+            "dataType": "decimal",
+            "sourceColumn": "PaymentTerms",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "EffectiveDate",
+            "dataType": "dateTime",
+            "sourceColumn": "EffectiveDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "ExpiredDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ExpiredDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "string",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.42",
+              "refreshedTime": "2026-12-13T21:24:42.42"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.823333",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.433333",
+              "refreshedTime": "2026-12-13T21:24:42.433333"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.416667",
+            "refreshedTime": "2026-12-13T21:24:42.416667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimCustomer"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Customer type-Customer",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.43",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.43",
+            "levels": [
+              {
+                "name": "CustomerType",
+                "ordinal": 0,
+                "column": "CustomerType",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "CustomerName",
+                "ordinal": 1,
+                "column": "CustomerName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Zone-Customer",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.43",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.43",
+            "levels": [
+              {
+                "name": "Zone",
+                "ordinal": 0,
+                "column": "Zone",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "CustomerName",
+                "ordinal": 1,
+                "column": "CustomerName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Customer geography",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.436667",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.436667",
+            "levels": [
+              {
+                "name": "Zone",
+                "ordinal": 0,
+                "column": "Zone",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "City",
+                "ordinal": 1,
+                "column": "City",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "CustomerName",
+                "ordinal": 2,
+                "column": "CustomerName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "modifiedTime": "2026-12-13T21:24:38.823333",
+        "structureModifiedTime": "2026-12-13T21:24:38.823333",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "ProductID",
+            "dataType": "string",
+            "sourceColumn": "ProductID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "ProductDesignation",
+            "dataType": "string",
+            "sourceColumn": "ProductDesignation",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "CategoryName",
+            "dataType": "string",
+            "sourceColumn": "CategoryName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "FamilyReference",
+            "dataType": "string",
+            "sourceColumn": "FamilyReference",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "FamilyName",
+            "dataType": "string",
+            "sourceColumn": "FamilyName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "Classification",
+            "dataType": "string",
+            "sourceColumn": "Classification",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "StandardUnitPrice",
+            "dataType": "decimal",
+            "sourceColumn": "StandardUnitPrice",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "VATRate",
+            "dataType": "decimal",
+            "sourceColumn": "VATRate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "EffectiveDate",
+            "dataType": "dateTime",
+            "sourceColumn": "EffectiveDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "ExpiredDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ExpiredDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "string",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.663333",
+              "refreshedTime": "2026-12-13T21:24:42.663333"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.823333",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.66",
+            "refreshedTime": "2026-12-13T21:24:42.66",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimProduct"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Category-Product",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.663333",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.663333",
+            "levels": [
+              {
+                "name": "CategoryName",
+                "ordinal": 0,
+                "column": "CategoryName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "ProductDesignation",
+                "ordinal": 1,
+                "column": "ProductDesignation",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Family-Product",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.663333",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.663333",
+            "levels": [
+              {
+                "name": "FamilyName",
+                "ordinal": 0,
+                "column": "FamilyName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "ProductDesignation",
+                "ordinal": 1,
+                "column": "ProductDesignation",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          },
+          {
+            "name": "Product",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.663333",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.663333",
+            "levels": [
+              {
+                "name": "CategoryName",
+                "ordinal": 0,
+                "column": "CategoryName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "FamilyName",
+                "ordinal": 1,
+                "column": "FamilyName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "ProductDesignation",
+                "ordinal": 2,
+                "column": "ProductDesignation",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimEmployee",
+        "modifiedTime": "2026-12-13T21:24:38.826667",
+        "structureModifiedTime": "2026-12-13T21:24:38.826667",
+        "columns": [
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "EmployeeID",
+            "dataType": "decimal",
+            "sourceColumn": "EmployeeID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "EmployeeCode",
+            "dataType": "string",
+            "sourceColumn": "EmployeeCode",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "EmployeeName",
+            "dataType": "string",
+            "sourceColumn": "EmployeeName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.63",
+              "refreshedTime": "2026-12-13T21:24:42.63"
+            }
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "sourceColumn": "Role",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "ManagerName",
+            "dataType": "string",
+            "sourceColumn": "ManagerName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.63",
+              "refreshedTime": "2026-12-13T21:24:42.63"
+            }
+          },
+          {
+            "name": "EffectiveDate",
+            "dataType": "dateTime",
+            "sourceColumn": "EffectiveDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.63",
+              "refreshedTime": "2026-12-13T21:24:42.63"
+            }
+          },
+          {
+            "name": "ExpiredDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ExpiredDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.63",
+              "refreshedTime": "2026-12-13T21:24:42.63"
+            }
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "string",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.63",
+              "refreshedTime": "2026-12-13T21:24:42.63"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.626667",
+              "refreshedTime": "2026-12-13T21:24:42.626667"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimEmployee",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.626667",
+            "refreshedTime": "2026-12-13T21:24:42.626667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimEmployee"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Organisation",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.633333",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.633333",
+            "levels": [
+              {
+                "name": "Department",
+                "ordinal": 0,
+                "column": "Department",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "Role",
+                "ordinal": 1,
+                "column": "Role",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "EmployeeName",
+                "ordinal": 2,
+                "column": "EmployeeName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimSupplier",
+        "modifiedTime": "2026-12-13T21:24:38.826667",
+        "structureModifiedTime": "2026-12-13T21:24:38.826667",
+        "columns": [
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "SupplierID",
+            "dataType": "decimal",
+            "sourceColumn": "SupplierID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "SupplierName",
+            "dataType": "string",
+            "sourceColumn": "SupplierName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "Mobile",
+            "dataType": "string",
+            "sourceColumn": "Mobile",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.653333",
+              "refreshedTime": "2026-12-13T21:24:42.653333"
+            }
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "ContactName",
+            "dataType": "string",
+            "sourceColumn": "ContactName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.653333",
+              "refreshedTime": "2026-12-13T21:24:42.653333"
+            }
+          },
+          {
+            "name": "ContactPosition",
+            "dataType": "string",
+            "sourceColumn": "ContactPosition",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "Zip_code",
+            "dataType": "string",
+            "sourceColumn": "Zip_code",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "TaxpayerNumber",
+            "dataType": "string",
+            "sourceColumn": "TaxpayerNumber",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "Zone",
+            "dataType": "string",
+            "sourceColumn": "Zone",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.653333",
+              "refreshedTime": "2026-12-13T21:24:42.653333"
+            }
+          },
+          {
+            "name": "Type",
+            "dataType": "string",
+            "sourceColumn": "Type",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          },
+          {
+            "name": "PaymentTerms",
+            "dataType": "decimal",
+            "sourceColumn": "PaymentTerms",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "Nationality",
+            "dataType": "string",
+            "sourceColumn": "Nationality",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "EffectiveDate",
+            "dataType": "dateTime",
+            "sourceColumn": "EffectiveDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "ExpiredDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ExpiredDate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "string",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.66",
+              "refreshedTime": "2026-12-13T21:24:42.66"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSupplier",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.646667",
+            "refreshedTime": "2026-12-13T21:24:42.646667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimSupplier"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Supplier zone-Supplier",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.656667",
+            "structureModifiedTime": "2026-12-13T21:24:38.836667",
+            "refreshedTime": "2026-12-13T21:24:42.656667",
+            "levels": [
+              {
+                "name": "Zone",
+                "ordinal": 0,
+                "column": "Zone",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              },
+              {
+                "name": "SupplierName",
+                "ordinal": 1,
+                "column": "SupplierName",
+                "modifiedTime": "2026-12-13T21:24:38.836667"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCurrency",
+        "modifiedTime": "2026-12-13T21:24:38.826667",
+        "structureModifiedTime": "2026-12-13T21:24:38.826667",
+        "columns": [
+          {
+            "name": "CurrencyKey",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.616667",
+              "refreshedTime": "2026-12-13T21:24:42.616667"
+            }
+          },
+          {
+            "name": "CurrencyCode",
+            "dataType": "string",
+            "sourceColumn": "CurrencyCode",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.616667",
+              "refreshedTime": "2026-12-13T21:24:42.616667"
+            }
+          },
+          {
+            "name": "CurrencyName",
+            "dataType": "string",
+            "sourceColumn": "CurrencyName",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.616667",
+              "refreshedTime": "2026-12-13T21:24:42.616667"
+            }
+          },
+          {
+            "name": "Symbol",
+            "dataType": "string",
+            "sourceColumn": "Symbol",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.62",
+              "refreshedTime": "2026-12-13T21:24:42.62"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.616667",
+              "refreshedTime": "2026-12-13T21:24:42.616667"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCurrency",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.616667",
+            "refreshedTime": "2026-12-13T21:24:42.616667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.DimCurrency"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactSales",
+        "modifiedTime": "2026-12-13T21:24:38.826667",
+        "structureModifiedTime": "2026-12-13T21:24:38.826667",
+        "columns": [
+          {
+            "name": "InvoiceID",
+            "dataType": "string",
+            "sourceColumn": "InvoiceID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "InvoiceLineID",
+            "dataType": "string",
+            "sourceColumn": "InvoiceLineID",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.64",
+              "refreshedTime": "2026-12-13T21:24:42.64"
+            }
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.64",
+              "refreshedTime": "2026-12-13T21:24:42.64"
+            }
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.64",
+              "refreshedTime": "2026-12-13T21:24:42.64"
+            }
+          },
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          },
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          },
+          {
+            "name": "CurrencyKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CurrencyKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "Quantity",
+            "dataType": "decimal",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "UnitPriceOriginalCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "UnitPriceOriginalCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "LineAmountWithoutVATOriginalCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "LineAmountWithoutVATOriginalCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.64",
+              "refreshedTime": "2026-12-13T21:24:42.64"
+            }
+          },
+          {
+            "name": "VATAmountOriginalCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "VATAmountOriginalCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          },
+          {
+            "name": "LineAmountWithVATOriginalCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "LineAmountWithVATOriginalCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.653333",
+              "refreshedTime": "2026-12-13T21:24:42.653333"
+            }
+          },
+          {
+            "name": "ShippingCostAllocatedOriginalCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "ShippingCostAllocatedOriginalCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          },
+          {
+            "name": "UnitPriceStandardCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "UnitPriceStandardCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          },
+          {
+            "name": "LineAmountWithoutVATStandardCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "LineAmountWithoutVATStandardCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "VATAmountStandardCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "VATAmountStandardCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "LineAmountWithVATStandardCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "LineAmountWithVATStandardCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.646667",
+              "refreshedTime": "2026-12-13T21:24:42.646667"
+            }
+          },
+          {
+            "name": "ShippingCostAllocatedStandardCurrency",
+            "dataType": "decimal",
+            "sourceColumn": "ShippingCostAllocatedStandardCurrency",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.643333",
+              "refreshedTime": "2026-12-13T21:24:42.643333"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.636667",
+            "refreshedTime": "2026-12-13T21:24:42.636667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.FactSales"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales incl VAT",
+            "expression": "SUM ( FactSales[LineAmountWithVATStandardCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (EUR)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Sales excl VAT",
+            "expression": "SUM ( FactSales[LineAmountWithoutVATStandardCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (EUR)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "VAT",
+            "expression": "SUM ( FactSales[VATAmountStandardCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (EUR)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Shipping",
+            "expression": "SUM ( FactSales[ShippingCostAllocatedStandardCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (EUR)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Average unit price",
+            "expression": "AVERAGE ( FactSales[UnitPriceStandardCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (EUR)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Sales incl VAT (original currency)",
+            "expression": "SUM ( FactSales[LineAmountWithVATOriginalCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (original currency)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Sales excl VAT (original currency)",
+            "expression": "SUM ( FactSales[LineAmountWithoutVATOriginalCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (original currency)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "VAT (original currency)",
+            "expression": "SUM ( FactSales[VATAmountOriginalCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (original currency)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Shipping (original currency)",
+            "expression": "SUM ( FactSales[ShippingCostAllocatedOriginalCurrency] )",
+            "formatString": "#,0.00",
+            "displayFolder": "Sales (original currency)",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Units sold",
+            "expression": "SUM ( FactSales[Quantity] )",
+            "formatString": "#,0",
+            "displayFolder": "Counts",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Invoice lines",
+            "expression": "COUNTROWS ( FactSales )",
+            "formatString": "#,0",
+            "displayFolder": "Counts",
+            "dataType": "int64",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Invoices",
+            "expression": "DISTINCTCOUNT ( FactSales[InvoiceID] )",
+            "formatString": "#,0",
+            "displayFolder": "Counts",
+            "dataType": "int64",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Sales YTD",
+            "expression": "IF ( NOT ISBLANK ( [Sales incl VAT] ), TOTALYTD ( [Sales incl VAT], DimDate[FullDate] ) )",
+            "formatString": "#,0.00",
+            "displayFolder": "Time",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          }
+        ]
+      },
+      {
+        "name": "FactCurrencyRate",
+        "modifiedTime": "2026-12-13T21:24:38.826667",
+        "structureModifiedTime": "2026-12-13T21:24:38.826667",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "name": "SourceCurrencyKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SourceCurrencyKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "name": "DestinationCurrencyKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DestinationCurrencyKey",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "name": "SourceDestinationExchangeRate",
+            "dataType": "decimal",
+            "sourceColumn": "SourceDestinationExchangeRate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "name": "DestinationSourceExchangeRate",
+            "dataType": "decimal",
+            "sourceColumn": "DestinationSourceExchangeRate",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-13T21:24:38.83",
+            "structureModifiedTime": "2026-12-13T21:24:38.83",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.65",
+              "refreshedTime": "2026-12-13T21:24:42.65"
+            }
+          },
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2026-12-13T21:24:38.863333",
+            "structureModifiedTime": "2026-12-13T21:24:38.826667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-13T21:24:42.656667",
+              "refreshedTime": "2026-12-13T21:24:42.656667"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactCurrencyRate",
+            "state": "ready",
+            "modifiedTime": "2026-12-13T21:24:42.646667",
+            "refreshedTime": "2026-12-13T21:24:42.646667",
+            "source": {
+              "type": "query",
+              "dataSource": "MoreRhythm_DataMart",
+              "query": "SELECT * FROM dbo.FactCurrencyRate"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Average rate",
+            "expression": "AVERAGE ( FactCurrencyRate[SourceDestinationExchangeRate] )",
+            "formatString": "#,0.000000",
+            "displayFolder": "Currency",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          },
+          {
+            "name": "Average inverse rate",
+            "expression": "AVERAGE ( FactCurrencyRate[DestinationSourceExchangeRate] )",
+            "formatString": "#,0.000000",
+            "displayFolder": "Currency",
+            "dataType": "decimal",
+            "modifiedTime": "2026-12-13T21:24:41.166667",
+            "structureModifiedTime": "2026-12-13T21:24:38.833333"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "FactSales_CustomerKey",
+        "fromTable": "FactSales",
+        "fromColumn": "CustomerKey",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.653333",
+        "refreshedTime": "2026-12-13T21:24:42.653333"
+      },
+      {
+        "name": "FactSales_ProductKey",
+        "fromTable": "FactSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.666667",
+        "refreshedTime": "2026-12-13T21:24:42.666667"
+      },
+      {
+        "name": "FactSales_EmployeeKey",
+        "fromTable": "FactSales",
+        "fromColumn": "EmployeeKey",
+        "toTable": "DimEmployee",
+        "toColumn": "EmployeeKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.653333",
+        "refreshedTime": "2026-12-13T21:24:42.653333"
+      },
+      {
+        "name": "FactSales_SupplierKey",
+        "fromTable": "FactSales",
+        "fromColumn": "SupplierKey",
+        "toTable": "DimSupplier",
+        "toColumn": "SupplierKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.656667",
+        "refreshedTime": "2026-12-13T21:24:42.656667"
+      },
+      {
+        "name": "FactSales_DateKey",
+        "fromTable": "FactSales",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:43.606667",
+        "refreshedTime": "2026-12-13T21:24:43.606667"
+      },
+      {
+        "name": "FactSales_CurrencyKey",
+        "fromTable": "FactSales",
+        "fromColumn": "CurrencyKey",
+        "toTable": "DimCurrency",
+        "toColumn": "CurrencyKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.656667",
+        "refreshedTime": "2026-12-13T21:24:42.656667"
+      },
+      {
+        "name": "FactCurrencyRate_DateKey",
+        "fromTable": "FactCurrencyRate",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:43.62",
+        "refreshedTime": "2026-12-13T21:24:43.62"
+      },
+      {
+        "name": "FactCurrencyRate_SourceCurrencyKey",
+        "fromTable": "FactCurrencyRate",
+        "fromColumn": "SourceCurrencyKey",
+        "toTable": "DimCurrency",
+        "toColumn": "CurrencyKey",
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.66",
+        "refreshedTime": "2026-12-13T21:24:42.66"
+      },
+      {
+        "name": "FactCurrencyRate_DestinationCurrencyKey",
+        "fromTable": "FactCurrencyRate",
+        "fromColumn": "DestinationCurrencyKey",
+        "toTable": "DimCurrency",
+        "toColumn": "CurrencyKey",
+        "isActive": false,
+        "state": "ready",
+        "modifiedTime": "2026-12-13T21:24:42.653333",
+        "refreshedTime": "2026-12-13T21:24:42.653333"
+      }
+    ]
+  }
+}
