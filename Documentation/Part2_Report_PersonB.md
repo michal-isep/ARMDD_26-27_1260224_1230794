@@ -192,5 +192,114 @@ The source query joins three staging tables:
 
 *Figure I: 2nd run, nothing changed (FactSales)*
 
+## 8. Analyses in Power BI – second part
+
+### 8.1 Model additions
+
+The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VAT`, `VAT`, `Shipping`,
+`Units sold`) are those of Section [6.1]. For the analyses below, the following hierarchies were added:
+
+| Hierarchy | Table | Levels | Used in |
+|---|---|---|---|
+| Category-Product | DimProduct | CategoryName → ProductDesignation | A5 |
+| Family-Product | DimProduct | FamilyName → ProductDesignation | A6, A10 |
+| Customer type | DimCustomer | CustomerType → CustomerName | A7 |
+| Supplier zone | DimSupplier | Zone → SupplierName | A10 |
+| Classification-Family | DimProduct | Classification → FamilyName | P1 |
+
+### 8.2 Required analyses
+
+**A5 – Sales incl. VAT on the last day of each month, 2025, by product category, drill-down to product.**
+Filter `Year = 2025` and "". Columns: `MonthName`; rows: hierarchy *Category-Product*; value: *Sales incl VAT*.
+Last days with sales: 31 Jan, 28 Feb, 31 Mar, 30 Apr.
+
+![A5](screenshots/part2/b12_a5.png)
+
+*Figure X – A5: category × month-end, with the product level expanded.*
+
+**A6 – Sales incl. VAT to customers in the North, week 6 of 2025, by product family, drill-down to product.**
+Filters `Year = 2025`, `Week = 6`, `Zone = Norte`. Result or: The sample has no invoice in week 6 (the
+invoices are dated 31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May), so the page is empty; Figure Y shows the
+same page for week 5, which proves the drill-down.
+
+![A6](screenshots/part2/b12_a6.png)
+
+*Figure X – A6: product family → product, North, week 6.*
+
+**A7 – Sales for the first four months of 2025 by customer and product, roll-up only to customer type.**
+Filters `Year = 2025`, `Month = "January, February, March, April"`. Rows: hierarchy *Customer type*; columns/second level: product.
+Total **45 683,18€**; the customer type with the most sales is "Cliente Final" (27 080,91 €).
+
+![A7](screenshots/part2/b12_a7.png)
+
+*Figure X – A7: customer type → customer × product.*
+
+**A8 – VAT invoiced in spring 2025, by customer city and product family.**
+Filter `Season` to Spring and `Year` to 2025. Total **21 106,80 €**; Bairro Alem Rio concentrates 2 848,68 €.
+
+![A8](screenshots/part2/b12_a8.png)
+
+*Figure X – A8: customer city × product family, VAT.*
+
+**A10 – Sales incl. VAT and quantities at weekends, Q2 2025, families Acessórios, Amplificadores and Teclados,
+by supplier zone (drill to supplier) and customer zone (drill to customer).**
+Filters `Year = 2025`, `Quarter = 2`, `WeekDay = "Sunday" and "Saturday"`, `FamilyName in (...)`. Rows: *Supplier zone*; columns:
+*Zone-Customer*. [The sample has no sales at weekends: all invoice dates are working days (Fri, Fri, Mon, Wed,
+Thu), so the result is empty. Figure Y shows the same page without the weekend filter.]
+
+![A10](screenshots/part2/b12_a10.png)
+
+*Figure X – A10: supplier zone × customer zone, sales incl. VAT and units.*
+
+### 8.3 Own analyses
+
+**P1 – Sales over time by customer zone (simple).** Column chart on the *Date* hierarchy
+(Year → Quarter → Month → Day) with the customer zone as legend. Sales concentrate on the invoice dates
+(31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May). Norte leads in February; Sul grows from January to
+April.
+
+![P1](screenshots/part2/Own_Analysis_1.png)
+
+*Figure X – P1: sales incl. VAT by month and customer zone.*
+
+**P2 – Sales by department, role and employee (medium).** Column chart on the *Organisation* hierarchy,
+with drill-down from department to employee. Administrativo sells the most (21 984,78 €), followed by Direcção
+(17 072,40 €) and Armazenagem (10 301,25 €).
+
+![P2](screenshots/part2/Own_Analysis_2.png)
+
+*Figure X – P2: sales excl. VAT by Department → Role → Employee.*
+
+**P3 – Sales share by classification and family (simple).** Treemap on the hierarchy
+*Classification → Family*. Instrumentos accounts for the large majority of sales; Aparelhos, Acessórios, Pilhas
+and Peças share the rest.
+
+![P3](screenshots/part2/Own_Analysis_3.png)
+
+*Figure X – P3: share of sales incl. VAT by classification and family.*
+
+**P4 – Product category mix inside each customer zone (medium).** 100 % stacked columns: axis `Zone`, legend
+`CategoryName`. Cordas make up most of the sales in every zone; Norte is the only zone with a large share
+of Leitor de Mp3, and Espanha has no Membranas.
+
+![P4](screenshots/part2/Own_Analysis_4.png)
+
+*Figure X – P4: category mix by customer zone.*
+
+**P5 – Quantity sold vs sales value by customer type (complex).** Scatter chart with units sold on the x axis,
+sales incl. VAT on the y axis and one bubble per customer, coloured by type (Cliente Final, Revendedor,
+Funcionário). It shows that a few high-value items matter more than the high-volume cheap items.
+
+![P5](screenshots/part2/Own_Analysis_5.png)
+
+*Figure X – P5: units sold vs sales by customer type.*
+
+### 8.4 Check of the results
+
+| Analysis | Power BI | SQL on the Data Mart |
+|---|---|---|
+| A5 total | 45 683,18 | same |
+| A7 total | 45 683,18 | same |
+| A8 total | 21 106,80 | same |
 
 
