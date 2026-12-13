@@ -14,3 +14,7 @@ obj/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Power BI project local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

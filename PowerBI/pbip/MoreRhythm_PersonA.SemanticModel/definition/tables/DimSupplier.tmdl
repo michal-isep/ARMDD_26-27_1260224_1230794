@@ -1,0 +1,191 @@
+table DimSupplier
+	lineageTag: 43e9ac56-10a6-4ae4-9d2b-a5a2c03d43d4
+
+	column SupplierKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d1cdb1d1-cb46-45d2-b589-b19203ec1887
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: double
+		lineageTag: a090d066-377d-4eab-bc08-201a5222c8c5
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SupplierName
+		dataType: string
+		lineageTag: f91076e9-0782-4173-9d76-a04891b71e2c
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 38c21120-5d9d-48a9-8e26-a5416ba426b9
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mobile
+		dataType: string
+		lineageTag: f620782c-a3ea-4a2a-9251-08c52bde5467
+		summarizeBy: none
+		sourceColumn: Mobile
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: f55dd7a0-0199-46d7-9020-a27789ba31d5
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactName
+		dataType: string
+		lineageTag: 02a94319-032a-4008-9599-5372dea908a4
+		summarizeBy: none
+		sourceColumn: ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactPosition
+		dataType: string
+		lineageTag: 60d48c7b-fbd1-4d7b-b67d-99502ff10990
+		summarizeBy: none
+		sourceColumn: ContactPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 95fc5313-25b3-48b7-99da-5d460b9bf07f
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 0b8a0917-ecde-4363-b79a-14a5391ff254
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zip_code
+		dataType: string
+		lineageTag: f2a77ee1-6c01-4243-83a5-eafdb6323223
+		summarizeBy: none
+		sourceColumn: Zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxpayerNumber
+		dataType: string
+		lineageTag: b539a354-23fe-4d6b-99ca-107916412e46
+		summarizeBy: none
+		sourceColumn: TaxpayerNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		lineageTag: 1f7880a5-98cb-499d-a29e-eb65eaec0b10
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 161089df-b0c2-49b6-95c7-e83a9b7fd3bb
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 1cb451d5-0abe-419c-b541-bed5d5345d9b
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: double
+		lineageTag: 29f27136-7653-45e6-982b-52b18832c62c
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nationality
+		dataType: string
+		lineageTag: 4c474b2f-7c62-4cd2-8e01-80a991985acd
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 81bf5170-c0b5-4d57-9f12-99e134d4b6f6
+		summarizeBy: none
+		sourceColumn: EffectiveDate
+
+		variation Variation
+			isDefault
+			relationship: 62b7d8d2-4c74-4f6d-91bf-af7f6fe6ea19
+			defaultHierarchy: LocalDateTable_e41b8381-7d46-4a43-a1dc-36cdf583035f.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e024d659-1fcf-416f-b8cd-13416f71f2d0
+		summarizeBy: none
+		sourceColumn: ExpiredDate
+
+		variation Variation
+			isDefault
+			relationship: 56cb0822-643e-402a-aed1-0c20ef1eaf80
+			defaultHierarchy: LocalDateTable_56266bdc-9771-478d-a135-6830dd88844a.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: string
+		lineageTag: 32df9b46-e1df-4115-8867-2182fe3d75cd
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSupplier = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimSupplier = Źródło{[Schema="dbo",Item="DimSupplier"]}[Data]
+				in
+				    dbo_DimSupplier
+
+	annotation PBI_ResultType = Table
+

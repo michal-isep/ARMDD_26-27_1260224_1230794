@@ -584,3 +584,158 @@ The queries are in `SQL Scripts/Tests/A10_Verify.sql`.
 ![A10 verification](screenshots/part2/a10_verify_results.png)
 
 *Figure 25 – Results of `A10_Verify.sql`: rates, shipping check, the two S1 invoices and their lines, EUR measures.*
+
+## 6. Analyses in Power BI
+
+### 6.1 The model
+
+The report `PowerBI/MoreRhythm_PersonA.pbix` (also kept as a Power BI project in `PowerBI/pbip/`, a text format that
+works well with Git) reads the Data Mart `MoreRhythm_DataMart` in **Import** mode, after a full run of the ETL
+(`Data Mart ETL Package`): 93 sales lines, 23 customers, 65 products, 14 suppliers, 6 employees.
+
+It imports the fact table `FactSales` and the dimensions `DimDate`, `DimCustomer`, `DimProduct`, `DimEmployee`,
+`DimSupplier` and `DimCurrency`. `FactCurrencyRate` is not needed: the amounts in `FactSales` are already in EUR.
+Each dimension has a *many-to-one* relationship with `FactSales` on its surrogate key, with single filter
+direction (a star schema). The keys in `FactSales` are hidden, so the user only sees descriptive fields.
+
+![Power BI model](screenshots/part2/a11_model.png)
+
+*Figure 26 – Model view: `FactSales` in the middle, one relationship to each dimension.*
+
+Other settings:
+
+- `DimDate` is marked as the **date table** (key `FullDate`), which makes the time-intelligence functions work.
+- `MonthName` is **sorted by** `Month`, so the months appear January, February, … and not alphabetically.
+- Numeric attributes of the dimensions (year, quarter, IDs) do not summarize; all totals come from measures.
+
+**Hierarchies** (the roll-up and drill-down paths of the analyses):
+
+| Hierarchy | Table | Levels |
+|---|---|---|
+| Calendar | DimDate | Year → Semester → Quarter → MonthName |
+| Quarter-Month | DimDate | Quarter → MonthName |
+| Product | DimProduct | CategoryName → FamilyName → ProductDesignation |
+| Customer geography | DimCustomer | Zone → City → CustomerName |
+| Zone-Customer | DimCustomer | Zone → CustomerName |
+| Organisation | DimEmployee | Department → Role → EmployeeName |
+
+**Measures** (all in EUR, the standard currency):
+
+| Measure | DAX |
+|---|---|
+| Sales incl VAT | `SUM ( FactSales[LineAmountWithVATStandardCurrency] )` |
+| Sales excl VAT | `SUM ( FactSales[LineAmountWithoutVATStandardCurrency] )` |
+| VAT | `SUM ( FactSales[VATAmountStandardCurrency] )` |
+| Shipping | `SUM ( FactSales[ShippingCostAllocatedStandardCurrency] )` |
+| Units sold | `SUM ( FactSales[Quantity] )` |
+| Share of sales % | `DIVIDE ( [Sales excl VAT], CALCULATE ( [Sales excl VAT], ALLSELECTED ( DimEmployee ) ) )` |
+| Rank in zone | `IF ( ISINSCOPE ( DimCustomer[CustomerName] ) && NOT ISBLANK ( [Sales incl VAT] ), RANKX ( FILTER ( ALLSELECTED ( DimCustomer[CustomerName] ), NOT ISBLANK ( [Sales incl VAT] ) ), [Sales incl VAT], , DESC, DENSE ) )` |
+| Sales YTD | `IF ( NOT ISBLANK ( [Sales incl VAT] ), TOTALYTD ( [Sales incl VAT], DimDate[FullDate] ) )` |
+| Sales previous month | `IF ( NOT ISBLANK ( [Sales incl VAT] ), CALCULATE ( [Sales incl VAT], DATEADD ( DimDate[FullDate], -1, MONTH ) ) )` |
+| MoM growth % | `IF ( NOT ISBLANK ( [Sales incl VAT] ), DIVIDE ( [Sales incl VAT] - [Sales previous month], [Sales previous month] ) )` |
+
+The quantity measure is called *Units sold* because a measure cannot have the same name as the column `Quantity`.
+The time measures return nothing for months without sales, so charts and tables stop at the last month with data.
+
+Every number in this chapter was also checked with SQL directly on the Data Mart (`SQL Scripts/Tests/A11_Expected.sql`)
+and with DAX queries on the model; all results are the same.
+
+### 6.2 Required analyses
+
+Each analysis is one report page with a **matrix** and **page filters** for the period (and the categories in A9).
+
+**A1 – Sales incl. VAT, first semester 2025, by geographical zone and product category.**
+Filters `Year = 2025`, `Semester = 1`. Total **48 358.43 €**; Centro sells the most (19 665.24 €), Cordas is the
+strongest category (21 158.46 €).
+
+![A1](screenshots/part2/a11_a1.png)
+
+*Figure 27 – A1: zone × category, sales incl. VAT.*
+
+![A1 filters](screenshots/part2/a11_a1_filters.png)
+
+*Figure 28 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
+
+**A2 – Shipping costs, February 2025, by customer city and product family.** Filters `Year = 2025`, `Month = 2`.
+The cities are the columns, because the family names are long. Total **304.25 €**.
+
+![A2](screenshots/part2/a11_a2.png)
+
+*Figure 29 – A2: product family × customer city, allocated shipping.*
+
+**A3 – Quantities sold, first quarter 2025, by supplier and employee.** Filters `Year = 2025`, `Quarter = 1`.
+Total **263 units**; the largest cell is Bruno Silva Matos × Jorge Junqueira (52).
+
+![A3](screenshots/part2/a11_a3.png)
+
+*Figure 30 – A3: supplier × employee, units sold.*
+
+**A4 – Sales excl. VAT and VAT, 2025, by customer and employee.** Filter `Year = 2025`. Two measures per employee.
+Total **39 315.80 €** without VAT and **9 042.63 €** VAT.
+
+![A4](screenshots/part2/a11_a4.png)
+
+*Figure 31 – A4: customer × employee, sales excl. VAT and VAT.*
+
+**A9 – Sales excl. VAT and shipping per customer with roll-up to zone, per month with roll-up to quarter, 2025,
+categories Ar, Cordas and Membranas.** Filters `Year = 2025`, `CategoryName in (Ar, Cordas, Membranas)`. Rows use the
+hierarchy *Zone-Customer*, columns the hierarchy *Quarter-Month*, so the matrix shows the subtotal of each zone and of
+each quarter. Total **33 967.00 €** sales and **849.10 €** shipping (Q1 25 538.00 €, Q2 8 429.00 €).
+
+![A9](screenshots/part2/a11_a9.png)
+
+*Figure 32 – A9: customers grouped by zone × months grouped by quarter.*
+
+### 6.3 Own analyses (from simple to complex)
+
+**O1 – Sales over time with drill-down (simple).** Column chart on the hierarchy *Calendar*, drilled down from Year to
+Month with *Expand all down one level*: the axis shows month, quarter, semester and year together. February is the
+best month (12 175.00 €); May has only one day of sales.
+
+![O1](screenshots/part2/a11_o1.png)
+
+*Figure 33 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
+
+**O2 – Products: category → family → product (simple–medium).** Matrix on the hierarchy *Product*, sorted by sales.
+Cordas brings the most money (17 202.00 € from 51 units); Pilhas sells the most units (112) but only 116.00 € —
+many cheap items. Expanding Cordas shows its best product, the Guitarra portuguesa (4 724.00 €).
+
+![O2](screenshots/part2/a11_o2.png)
+
+*Figure 34 – O2: units and sales by product hierarchy, Cordas expanded.*
+
+**O3 – Share of sales by organisation (medium).** Matrix on the hierarchy *Organisation* with the measure
+*Share of sales %*. Because it uses `ALLSELECTED`, the share is always of the total that is visible.
+Elvira Cristina P. Andrade sells 26.4 % alone; the two directors together 35.3 %.
+
+![O3](screenshots/part2/a11_o3.png)
+
+*Figure 35 – O3: Department → Role → Employee with share of sales.*
+
+**O4 – Best customers inside each zone (medium–complex).** Matrix on *Zone-Customer* with *Rank in zone*. `RANKX`
+over `ALLSELECTED` customers ranks the customers again inside each zone. The number 1 of Norte, Coro N. Senhora
+Assunção (9 491.91 €), is the customer that A9 de-duplicated (customers 5 and 26 together).
+
+![O4](screenshots/part2/a11_o4.png)
+
+*Figure 36 – O4: customers ranked inside each zone.*
+
+**O5 – Running total and month-over-month growth (complex).** Combo chart with monthly sales (columns) and the
+year-to-date total (line, `TOTALYTD`), and a table with the previous month (`DATEADD`) and the growth. The running
+total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, April +69.3 %, May −76.9 %.
+
+![O5](screenshots/part2/a11_o5.png)
+
+*Figure 37 – O5: monthly sales, year-to-date total and month-over-month growth.*
+
+### 6.4 Check of the results
+
+| Analysis | Power BI | SQL on the Data Mart |
+|---|---|---|
+| A1 total / Centro × Ar / Norte × Cordas | 48 358.43 / 7 826.49 / 8 209.02 | same |
+| A2 total | 304.25 | same |
+| A3 total / Bruno Silva Matos × Jorge Junqueira | 263 / 52 | same |
+| A4 sales excl. VAT / VAT | 39 315.80 / 9 042.63 | same |
+| A9 sales / shipping | 33 967.00 / 849.10 | same |
+| O3 Elvira | 26.4 % | same |
+| O5 YTD May | 48 358.43 | same |

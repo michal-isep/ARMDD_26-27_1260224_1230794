@@ -1,0 +1,45 @@
+table DimCurrency
+	lineageTag: 1604883c-07f5-46c2-9677-44e48ff7650b
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe91040-bb5b-404b-8fa6-d37b4891296d
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyCode
+		dataType: string
+		lineageTag: 2ff01f7f-b6b4-4c36-9d6e-e49e8c140ba4
+		summarizeBy: none
+		sourceColumn: CurrencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyName
+		dataType: string
+		lineageTag: 256f3f72-2a6a-4596-8add-953deea8c5fe
+		summarizeBy: none
+		sourceColumn: CurrencyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Symbol
+		dataType: string
+		lineageTag: 773bbef7-0a56-4528-bb3f-c7b042004d3c
+		summarizeBy: none
+		sourceColumn: Symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCurrency = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimCurrency = Źródło{[Schema="dbo",Item="DimCurrency"]}[Data]
+				in
+				    dbo_DimCurrency
+

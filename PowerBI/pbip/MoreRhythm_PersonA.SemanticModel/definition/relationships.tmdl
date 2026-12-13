@@ -1,0 +1,69 @@
+relationship 2fbe8d0d-62cf-4638-a273-f0c2265727c1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.EffectiveDate
+	toColumn: LocalDateTable_6c51200c-f7c2-4dcd-8f50-6a2313567c6f.Date
+
+relationship cbcdf3e0-96f1-4468-9996-1089b5ac85e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.ExpiredDate
+	toColumn: LocalDateTable_85f30830-5bea-44c2-9e85-6a2116f29bc1.Date
+
+relationship 2a8950b8-8ca0-4b97-a17f-c3b758d77bab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.FullDate
+	toColumn: LocalDateTable_9a644647-b741-4811-905d-58a11a6299dd.Date
+
+relationship 9f55fdeb-f629-48c7-9aba-3ffb6fee9372
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.EffectiveDate
+	toColumn: LocalDateTable_3a491df2-d0f9-48f2-9ebc-9590203a6e84.Date
+
+relationship cdba1407-532a-4a04-9cb3-ab7b4ad2c9f6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.ExpiredDate
+	toColumn: LocalDateTable_c2c82b93-50dc-4a78-ae7a-e66f27b690a5.Date
+
+relationship 85db40a5-e7cf-4ba8-98de-7a72813972d8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProduct.EffectiveDate
+	toColumn: LocalDateTable_04328ac3-b97a-4dee-bfae-7e5f40cffd46.Date
+
+relationship 489f3a79-55fb-4b5c-aac2-9ee2fa103a0f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProduct.ExpiredDate
+	toColumn: LocalDateTable_cd5c4732-9c23-42e7-af98-aa7bc4fe5a23.Date
+
+relationship 62b7d8d2-4c74-4f6d-91bf-af7f6fe6ea19
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimSupplier.EffectiveDate
+	toColumn: LocalDateTable_e41b8381-7d46-4a43-a1dc-36cdf583035f.Date
+
+relationship 56cb0822-643e-402a-aed1-0c20ef1eaf80
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimSupplier.ExpiredDate
+	toColumn: LocalDateTable_56266bdc-9771-478d-a135-6830dd88844a.Date
+
+relationship AutoDetected_71e9fce6-dedc-4d98-a409-8bd570c0ba95
+	fromColumn: FactSales.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+relationship AutoDetected_4699b4db-ab9d-4898-9ecd-778a435f9245
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship AutoDetected_5a81a3ad-8e0a-45db-a8fb-912309cd1671
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_08974a56-5b42-4f11-98d4-51161d6f7974
+	fromColumn: FactSales.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship AutoDetected_91c5e185-9044-4805-8902-735fe8b2c8ee
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship AutoDetected_6ef09db8-5079-4e9c-8bda-ed99b04986eb
+	fromColumn: FactSales.SupplierKey
+	toColumn: DimSupplier.SupplierKey
+

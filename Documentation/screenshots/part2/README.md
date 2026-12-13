@@ -30,3 +30,15 @@ Save each screenshot here with exactly this file name. `Documentation/Part2_Repo
 | `a10_flatfile_expression.png` | 24 | Connection Managers → `FF_CurrencyRates` → Properties → Expressions: ConnectionString = `@[$Project::PackagePath] + "Files\\CurrencyRates.csv"` |
 | `a10_verify_results.png` | 25 | SSMS: whole result of `SQL Scripts/Tests/A10_Verify.sql` (F5) after a full load |
 
+| `a11_model.png` | 26 | Power BI Model view: FactSales with the relationships to the 6 dimensions |
+| `a11_a1.png` | 27 | Power BI page A1 (matrix zone × category) |
+| `a11_a1_filters.png` | 28 | Page A1 with the Filters pane open (Semester = 1, Year = 2025) |
+| `a11_a2.png` | 29 | Power BI page A2 |
+| `a11_a3.png` | 30 | Power BI page A3 |
+| `a11_a4.png` | 31 | Power BI page A4 |
+| `a11_a9.png` | 32 | Power BI page A9, rows and columns expanded |
+| `a11_o1.png` | 33 | Power BI page O1, drilled down to months |
+| `a11_o2.png` | 34 | Power BI page O2, Cordas expanded |
+| `a11_o3.png` | 35 | Power BI page O3, all levels expanded |
+| `a11_o4.png` | 36 | Power BI page O4, all levels expanded |
+| `a11_o5.png` | 37 | Power BI page O5 |

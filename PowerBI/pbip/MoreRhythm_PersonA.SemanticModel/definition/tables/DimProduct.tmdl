@@ -1,0 +1,140 @@
+table DimProduct
+	lineageTag: 63afbefe-b452-4f23-8481-14e312883d61
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 13020039-eb5a-4152-804d-6e5a89004ecb
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: a428c568-54c9-4749-bc14-2853198e5d7b
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDesignation
+		dataType: string
+		lineageTag: 7dd08895-3935-48a0-9791-d0b80040a618
+		summarizeBy: none
+		sourceColumn: ProductDesignation
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: b2dd84fe-306b-4457-9503-10bf82b6f5ba
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FamilyReference
+		dataType: string
+		lineageTag: fb94ad98-c99c-4943-9aa7-4fe4f9d5045f
+		summarizeBy: none
+		sourceColumn: FamilyReference
+
+		annotation SummarizationSetBy = Automatic
+
+	column FamilyName
+		dataType: string
+		lineageTag: 281f7d0b-f202-478f-aefd-95eca856e44d
+		summarizeBy: none
+		sourceColumn: FamilyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classification
+		dataType: string
+		lineageTag: 10afc23f-ba26-4010-a7f6-9516f431d321
+		summarizeBy: none
+		sourceColumn: Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardUnitPrice
+		dataType: double
+		lineageTag: 336c5a14-7aa2-466c-a091-aea8322cfeea
+		summarizeBy: none
+		sourceColumn: StandardUnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATRate
+		dataType: double
+		lineageTag: 0379da2c-f303-431d-aa28-89a16afe61a2
+		summarizeBy: none
+		sourceColumn: VATRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EffectiveDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 494e710d-ec9b-4a62-8615-cd106c56a7d4
+		summarizeBy: none
+		sourceColumn: EffectiveDate
+
+		variation Variation
+			isDefault
+			relationship: 85db40a5-e7cf-4ba8-98de-7a72813972d8
+			defaultHierarchy: LocalDateTable_04328ac3-b97a-4dee-bfae-7e5f40cffd46.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 684307fb-bd39-4c16-8b53-938ccc6c64a0
+		summarizeBy: none
+		sourceColumn: ExpiredDate
+
+		variation Variation
+			isDefault
+			relationship: 489f3a79-55fb-4b5c-aac2-9ee2fa103a0f
+			defaultHierarchy: LocalDateTable_cd5c4732-9c23-42e7-af98-aa7bc4fe5a23.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: string
+		lineageTag: b7ca0b22-18b9-4fe2-a713-99fccce06a3d
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Product
+		lineageTag: 4df7b448-7d21-420f-be75-f4ba7d58caa8
+
+		level CategoryName
+			lineageTag: 685e82d9-f70e-4fdd-8f79-2636632946e3
+			column: CategoryName
+
+		level FamilyName
+			lineageTag: 4fb600e2-a158-4560-b177-984e56ceeb56
+			column: FamilyName
+
+		level ProductDesignation
+			lineageTag: cbe4d507-f737-4466-8067-19019ed115d2
+			column: ProductDesignation
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("localhost", "MoreRhythm_DataMart"),
+				    dbo_DimProduct = Źródło{[Schema="dbo",Item="DimProduct"]}[Data]
+				in
+				    dbo_DimProduct
+
