@@ -56,6 +56,25 @@ All SQL scripts, packages and the Power BI files are in the GitHub repository `A
 """
 
 
+CONCLUSION = """## {n}. Conclusions
+
+The Integration Services project loads the MoreRhythm data mart from an empty server in one run of the master
+package, and every later run only processes what changed in the source. The tests on new databases gave the
+expected result: 26 source customers become 23 after the de-duplication, all 93 invoice lines reach `FactSales`
+with their shipping share and EUR amounts (shipping 982.895, sales incl. VAT 48 358.43), no fact row points to a
+missing dimension row, and a second run without changes extracts, inserts and updates nothing.
+
+The main decisions of Part 1 were kept: a Staging Area with error tables for rejected rows, fuzzy matching to remove
+duplicate customers, shipping allocated in proportion to the line totals, the euro as standard currency with the
+rate of the invoice date, and slowly changing dimensions (Type 1 and Type 2). No absolute path is used: servers,
+databases and the project folder come from project parameters.
+
+The Power BI analyses answer the questions of the brief and the team's own questions, and their totals were checked
+against SQL queries on the Data Mart. Some required analyses are empty in this sample (no sales in week 6 or at
+weekends); the report shows them with the filters relaxed to prove that the pages work.
+"""
+
+
 def body_of_a(text):
     """Drops the title and scope block before the first chapter."""
     return text[text.index("\n## 1.") + 1:]
@@ -63,8 +82,8 @@ def body_of_a(text):
 
 def normalise_b(text):
     """Person B uses ### for chapters and #### for sections: shift to ## / ###."""
-    text = re.sub(r"(?m)^### (\d+\.)", r"## \1", text)
-    text = re.sub(r"(?m)^#### (\d+\.\d+)", r"### \1", text)
+    text = re.sub(r"(?m)^### (\d+\. )", r"## \1", text)
+    text = re.sub(r"(?m)^#### (\d+\.\d+ )", r"### \1", text)
     return text
 
 
@@ -112,9 +131,9 @@ def main():
         for m in cap.finditer(chunk):
             fig_no += 1
             maps[tag].setdefault(m.group(2), []).append(fig_no)
-    out = []
+    out, used_by = [], {"A": {}, "B": {}}
     for tag, chunk in chapters:
-        used = {}
+        used = used_by[tag]
         def caption(m, tag=tag, used=used):
             key = m.group(2)
             i = used.get(key, 0)
@@ -127,6 +146,7 @@ def main():
                        if m.group(1) in maps[tag] else m.group(0), chunk)
         out.append(chunk)
 
+    out.append(CONCLUSION.format(n=n + 1))
     OUT.write_text(COVER + "\n" + INTRO + "\n" + "\n".join(out), encoding="utf-8")
     print("chapters:", [c.splitlines()[0] for c in out])
     print("figures:", fig_no, "->", OUT.name)

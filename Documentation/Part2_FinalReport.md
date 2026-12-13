@@ -636,7 +636,9 @@ These dimensions describe calendar and currency standards, which do not change, 
 - `DimDate.csv`, with `DateKey` (YYYYMMDD), `FullDate`, `Year`, `Semester`, `Quarter`, `Month`, `MonthName`, `Week`, `DayNumberOfMonth`, `DayNumberOfYear`, `DayNumberOfWeek`, `DayOfWeek`, `Weekend` and `Season`.
 - It is loaded **only if the table is empty** (an Execute SQL Task counts the rows and a precedence constraint skips the data flow otherwise), so the package can run any number of times without duplicating rows.
 
-> Figure 26: Control flow `Load Temporal Dimensions`. *[screenshot]*
+![Load DimDate](<screenshots/part2/Load DimDate.png>)
+
+*Figure 26 – Control flow `Load Temporal Dimensions`.*
 
 **DimCurrency.** The data flow reads `stg_Currency` (ISO code, name, symbol: EUR – Euro – €, GBP – Pound sterling – £). A **Lookup** on `DimCurrency` by `CurrencyCode` separates the rows:
 - *No Match Output* → inserted into `DimCurrency` (new currency);
@@ -644,7 +646,9 @@ These dimensions describe calendar and currency standards, which do not change, 
 
 Since a currency never changes, there is no update path. Supporting a new currency only requires a new row in `stg_Currency`.
 
-> Figure 27: Data flow `Load DimCurrency`. *[screenshot]*
+![Load DimCurrency](<screenshots/part2/Load DimCurrency.png>)
+
+*Figure 27: Data flow `Load DimCurrency`.*
 
 ### 6.3 Slowly Changing Dimensions
 
@@ -665,7 +669,9 @@ The data flow works as follows:
 4. **Changing Attribute Updates** goes to *Update DimProduct* (OLE DB Command).
 5. After the *Union All*, *Set New Record Effective Date* sets `EffectiveDate` and `IsCurrent = 1` (and `ExpiredDate = NULL`) of the new rows, a *Data Conversion* aligns the data types with the dimension, and *Insert into DimProduct* writes them.
 
-> Figure 28: Data flow `Load DimProduct` with the SCD transformation. *[screenshot]*
+![Load DimProduct](<screenshots/part2/Load DimProduct.png>)
+
+*Figure 28: Data flow `Load DimProduct` with the SCD transformation.*
 
 **Other SCD dimensions.** DimCustomer, DimSupplier and DimEmployee follow exactly the same pattern, each with its own business key and attribute classification:
 
@@ -682,16 +688,128 @@ Particularities:
 
 | Check | Expected | Result |
 |---|---|---|
-| 1st run (full load) | all rows inserted | [ ] |
-| 2nd run, nothing changed | 0 rows in New, Historical and Changing outputs | [ ] |
-| Type 1 change in staging (e.g. a product price) | row updated in place, no new row | [ ] |
-| Type 2 change in staging (e.g. a product family) | old row with `IsCurrent = 0` and `ExpiredDate`, new row with `IsCurrent = 1` | [ ] |
-| DimCustomer row count | 23 | [ ] |
-| DimCurrency row count | 2 (EUR, GBP) | [ ] |
+| 1st run (full load) | all rows inserted | ✔ |
+| 2nd run, nothing changed | 0 rows in New, Historical and Changing outputs | ✔ |
+| Type 1 change | row updated in place, no new row | ✔ |
+| Type 2 change | old row with `IsCurrent = 0` and `ExpiredDate`, new row with `IsCurrent = 1` | ✔ |
 
-## 7. Analyses in Power BI
+![Load 1st Run](<screenshots/part2/1st Run.png>)
 
-### 7.1 The model
+*Figure 29: 1st run (full load)*
+
+![Load 2nd run](<screenshots/part2/2nd Run.png>)
+
+*Figure 30: 2nd run, nothing changed *
+
+![Load Type 1 change](<screenshots/part2/Type 1 change.png>)
+
+*Figure 31: Type 1 change*
+
+![Load Type 2 change](<screenshots/part2/Type 2 change.png>)
+
+*Figure 32: Type 2 change*
+
+## 7. Fact Loading
+
+### 7.1 Overview
+
+The fact tables are loaded by the child package `Load Facts`, after all the dimensions, because every fact row needs the surrogate keys of the dimensions. `FactCurrencyRate` is loaded first, because `FactSales` uses its rates.
+
+| Fact table | Grain | Source | Business key |
+|---|---|---|---|
+| FactCurrencyRate | one exchange rate per day and currency | `stg_CurrencyRate` | `DateKey` + `SourceCurrencyKey` + `DestinationCurrencyKey` |
+| FactSales | one invoice line | `stg_InvoiceLines` + `stg_Invoices` + `stg_Products` | all foreign keys + degenerate dimensions (`InvoiceID`, `InvoiceLineID`) |
+
+Both data flows follow the same pattern:
+
+1. **Surrogate key lookups**: each business value of the staging row is replaced by the key of the dimension.
+2. **Fact already exist?**: a Lookup on the fact table by its business key.
+   - *No Match Output* → the row is new and is inserted.
+   - *Match Output* → the row already exists and goes to the next step.
+3. **Fact equal?**: a second Lookup that compares the measures of the row with the stored ones.
+   - *No Match Output* → at least one measure changed, so the row is updated.
+   - *Match Output* → nothing changed and the row is ignored.
+
+This makes the load **incremental and idempotent**: a second run without changes inserts and updates nothing, which is what the brief asks for ("only new data is loaded, and existing data is updated if it has changed").
+
+### 7.2 FactCurrencyRate
+
+![Load FactCurrencyRate](<screenshots/part2/Load FactCurrencyRate.png>)
+
+*Figure 33: Data flow `Load FactCurrencyRate`.*
+
+| Step | Component | What it does |
+|---|---|---|
+| 1 | OLE DB Source | reads `stg_CurrencyRate` (`CurrencyCode`, `RateDate`, `RateToEUR`) |
+| 2 | Data Conversion | aligns the data types with the lookup columns |
+| 3 | Lookup DateKey | `RateDate` → `DimDate.DateKey` |
+| 4 | Lookup CurrencyKey | `CurrencyCode` → `SourceCurrencyKey` (`DimCurrency`) |
+| 5 | Derived Column | `SourceDestinationExchangeRate = RateToEUR`; `DestinationSourceExchangeRate = ROUND(1 / RateToEUR, 6)` |
+| 6 | Data Conversion 1 | converts both rates to `DECIMAL(18,6)`, the type of the table |
+| 7 | Lookup euro CurrencyKey | finds the key of EUR → `DestinationCurrencyKey` (the standard currency) |
+| 8 | Fact already Exist? | Lookup by `DateKey` + `SourceCurrencyKey` + `DestinationCurrencyKey` |
+| 9 | Insert FactCurrencyRate | new rates (*No Match*) |
+| 10 | Fact Equal? / Update FactCurrencyRate | existing rate whose value changed (*No Match* of the comparison) → OLE DB Command `UPDATE` |
+
+The rates are stored in both directions, because the brief asks for the possibility of analysing in several currencies.
+
+### 7.3 FactSales
+
+The source query joins three staging tables:
+
+- `stg_InvoiceLines`: the grain and the measures (quantity, prices, VAT, allocated shipping, in the original currency and in EUR);
+- `stg_Invoices`: invoice date, currency, customer (`SurvivorCustomerID`) and employee;
+- `stg_Products`: used **only to obtain the `SupplierID`** of the product, because the supplier is not stored in the invoice.
+
+![Load FactSales](<screenshots/part2/Load FactSales.png>)
+
+*Figure 34: Data flow `Load FactSales`*
+
+**Surrogate key lookups**
+
+| Lookup | Matched with | Notes |
+|---|---|---|
+| Lookup DateKey | `InvoiceDate` → `DimDate.DateKey` | |
+| Lookup CurrencyKey | `CurrencyCode` → `DimCurrency.CurrencyKey` | |
+| Lookup CustomerKey | `SurvivorCustomerID` → `DimCustomer` | |
+| Lookup ProductKey | `ProductID` → `DimProduct` | |
+| Lookup EmployeeKey | `EmployeeID` → `DimEmployee` | |
+| Lookup SupplierKey | `SupplierID` → `DimSupplier` | *No Match Output* → Derived Column `SupplierKey null` sets `SupplierKey = -1` (Unknown supplier, rule P03); both outputs are joined by a **Union All** |
+
+**Measures.** After the Union All:
+
+1. **Lookup InverseRate** gets from FactCurrencyRate the exchange rate of the invoice currency on the invoice date (DateKey + CurrencyKey), using the last rate published on or before that date.
+2. **Derived Column** calculates the *OriginalCurrency* measures: `UnitPrice`, `LineAmountWithoutVAT`, `VATAmount`, `LineAmountWithVAT` and `ShippingCostAllocated`, each one multiplied by the rate, for example `LineAmountWithoutVATOriginalCurrency * InverseRate`.
+3. **Data Conversion 1** aligns the data types with NUMERIC(19,6).
+
+**Insert or update.** The business key is the combination of all the foreign keys (`CustomerKey`, `ProductKey`, `EmployeeKey`, `SupplierKey`, `DateKey`, `CurrencyKey`) and the degenerate dimensions (`InvoiceID`, `InvoiceLineID`).
+
+- **Fact Already Exist?**: Lookup on `FactSales` by this key. *No Match Output* → **FactSales** (insert).
+- **Fact Equal?**: for the existing rows, a second Lookup compares all the measures. *No Match Output* → **Update FactSales** (OLE DB Command).
+
+### 7.4 Test
+
+| Check | Expected | Result |
+|---|---|---|
+| FactSales rows (1st run) | 93 (all invoice lines) | ✔ |
+| FactCurrencyRate rows (1st run) | 1 506 | ✔ |
+| 2nd run, nothing changed | 0 inserted, 0 updated | ✔ |
+
+![Load 1st Run FactSales](<screenshots/part2/1st Run FactSales.png>)
+
+*Figure 35: FactSales rows (1st run)*
+
+![Load 1st Run FactCurrencyRate](<screenshots/part2/1st Run FactCurrencyRate.png>)
+
+*Figure 36: FactCurrencyRate rows (1st run FactCurrencyRate)*
+
+![2nd Run FactSales](<screenshots/part2/2nd Run FactSales.png>)
+
+*Figure 37: 2nd run, nothing changed (FactSales)*
+
+## 8. Analyses in Power BI
+
+### 8.1 The model
 
 The report `PowerBI/MoreRhythm_PersonA.pbix` (also kept as a Power BI project in `PowerBI/pbip/`, a text format that
 works well with Git) reads the Data Mart `MoreRhythm_DataMart` in **Import** mode, after a full run of the ETL
@@ -704,7 +822,7 @@ direction (a star schema). The keys in `FactSales` are hidden, so the user only 
 
 ![Power BI model](screenshots/part2/a11_model.png)
 
-*Figure 29 – Model view: `FactSales` in the middle, one relationship to each dimension.*
+*Figure 38 – Model view: `FactSales` in the middle, one relationship to each dimension.*
 
 Other settings:
 
@@ -744,7 +862,7 @@ The time measures return nothing for months without sales, so charts and tables 
 Every number in this chapter was also checked with SQL directly on the Data Mart (`SQL Scripts/Tests/A11_Expected.sql`)
 and with DAX queries on the model; all results are the same.
 
-### 7.2 Required analyses
+### 8.2 Required analyses
 
 Each analysis is one report page with a **matrix** and **page filters** for the period (and the categories in A9).
 
@@ -754,32 +872,32 @@ strongest category (21 158.46 €).
 
 ![A1](screenshots/part2/a11_a1.png)
 
-*Figure 30 – A1: zone × category, sales incl. VAT.*
+*Figure 39 – A1: zone × category, sales incl. VAT.*
 
 ![A1 filters](screenshots/part2/a11_a1_filters.png)
 
-*Figure 31 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
+*Figure 40 – The same page with the Filters pane: the period is set by page filters (Semester = 1, Year = 2025).*
 
 **A2 – Shipping costs, February 2025, by customer city and product family.** Filters `Year = 2025`, `Month = 2`.
 The cities are the columns, because the family names are long. Total **304.25 €**.
 
 ![A2](screenshots/part2/a11_a2.png)
 
-*Figure 32 – A2: product family × customer city, allocated shipping.*
+*Figure 41 – A2: product family × customer city, allocated shipping.*
 
 **A3 – Quantities sold, first quarter 2025, by supplier and employee.** Filters `Year = 2025`, `Quarter = 1`.
 Total **263 units**; the largest cell is Bruno Silva Matos × Jorge Junqueira (52).
 
 ![A3](screenshots/part2/a11_a3.png)
 
-*Figure 33 – A3: supplier × employee, units sold.*
+*Figure 42 – A3: supplier × employee, units sold.*
 
 **A4 – Sales excl. VAT and VAT, 2025, by customer and employee.** Filter `Year = 2025`. Two measures per employee.
 Total **39 315.80 €** without VAT and **9 042.63 €** VAT.
 
 ![A4](screenshots/part2/a11_a4.png)
 
-*Figure 34 – A4: customer × employee, sales excl. VAT and VAT.*
+*Figure 43 – A4: customer × employee, sales excl. VAT and VAT.*
 
 **A9 – Sales excl. VAT and shipping per customer with roll-up to zone, per month with roll-up to quarter, 2025,
 categories Ar, Cordas and Membranas.** Filters `Year = 2025`, `CategoryName in (Ar, Cordas, Membranas)`. Rows use the
@@ -788,9 +906,9 @@ each quarter. Total **33 967.00 €** sales and **849.10 €** shipping (Q1 25 5
 
 ![A9](screenshots/part2/a11_a9.png)
 
-*Figure 35 – A9: customers grouped by zone × months grouped by quarter.*
+*Figure 44 – A9: customers grouped by zone × months grouped by quarter.*
 
-### 7.3 Own analyses (from simple to complex)
+### 8.3 Own analyses (from simple to complex)
 
 **O1 – Sales over time with drill-down (simple).** Column chart on the hierarchy *Calendar*, drilled down from Year to
 Month with *Expand all down one level*: the axis shows month, quarter, semester and year together. February is the
@@ -798,7 +916,7 @@ best month (12 175.00 €); May has only one day of sales.
 
 ![O1](screenshots/part2/a11_o1.png)
 
-*Figure 36 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
+*Figure 45 – O1: sales excl. VAT, Year → Semester → Quarter → Month.*
 
 **O2 – Products: category → family → product (simple–medium).** Matrix on the hierarchy *Product*, sorted by sales.
 Cordas brings the most money (17 202.00 € from 51 units); Pilhas sells the most units (112) but only 116.00 € —
@@ -806,7 +924,7 @@ many cheap items. Expanding Cordas shows its best product, the Guitarra portugue
 
 ![O2](screenshots/part2/a11_o2.png)
 
-*Figure 37 – O2: units and sales by product hierarchy, Cordas expanded.*
+*Figure 46 – O2: units and sales by product hierarchy, Cordas expanded.*
 
 **O3 – Share of sales by organisation (medium).** Matrix on the hierarchy *Organisation* with the measure
 *Share of sales %*. Because it uses `ALLSELECTED`, the share is always of the total that is visible.
@@ -814,7 +932,7 @@ Elvira Cristina P. Andrade sells 26.4 % alone; the two directors together 35.3 %
 
 ![O3](screenshots/part2/a11_o3.png)
 
-*Figure 38 – O3: Department → Role → Employee with share of sales.*
+*Figure 47 – O3: Department → Role → Employee with share of sales.*
 
 **O4 – Best customers inside each zone (medium–complex).** Matrix on *Zone-Customer* with *Rank in zone*. `RANKX`
 over `ALLSELECTED` customers ranks the customers again inside each zone. The number 1 of Norte, Coro N. Senhora
@@ -822,7 +940,7 @@ Assunção (9 491.91 €), is the customer that A9 de-duplicated (customers 5 an
 
 ![O4](screenshots/part2/a11_o4.png)
 
-*Figure 39 – O4: customers ranked inside each zone.*
+*Figure 48 – O4: customers ranked inside each zone.*
 
 **O5 – Running total and month-over-month growth (complex).** Combo chart with monthly sales (columns) and the
 year-to-date total (line, `TOTALYTD`), and a table with the previous month (`DATEADD`) and the growth. The running
@@ -830,9 +948,9 @@ total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, A
 
 ![O5](screenshots/part2/a11_o5.png)
 
-*Figure 40 – O5: monthly sales, year-to-date total and month-over-month growth.*
+*Figure 49 – O5: monthly sales, year-to-date total and month-over-month growth.*
 
-### 7.4 Check of the results
+### 8.4 Check of the results
 
 | Analysis | Power BI | SQL on the Data Mart |
 |---|---|---|
@@ -843,3 +961,133 @@ total reaches 48 358.43 € in May; growth: February +22.0 %, March −54.3 %, A
 | A9 sales / shipping | 33 967.00 / 849.10 | same |
 | O3 Elvira | 26.4 % | same |
 | O5 YTD May | 48 358.43 | same |
+
+## 9. Analyses in Power BI – second part
+
+### 9.1 Model additions
+
+The model, relationships and the base measures (`Sales incl VAT`, `Sales excl VAT`, `VAT`, `Shipping`,
+`Units sold`) are those of the previous chapter (model of the first part of the analyses). For the analyses below, the following hierarchies were added:
+
+| Hierarchy | Table | Levels | Used in |
+|---|---|---|---|
+| Category-Product | DimProduct | CategoryName → ProductDesignation | A5 |
+| Family-Product | DimProduct | FamilyName → ProductDesignation | A6, A10 |
+| Customer type | DimCustomer | CustomerType → CustomerName | A7 |
+| Supplier zone | DimSupplier | Zone → SupplierName | A10 |
+| Classification-Family | DimProduct | Classification → FamilyName | P1 |
+
+### 9.2 Required analyses
+
+**A5 – Sales incl. VAT on the last day of each month, 2025, by product category, drill-down to product.**
+Filters `Year = 2025` and last day of the month (`FullDate = EOMONTH(FullDate)`). Columns: `MonthName`; rows: hierarchy *Category-Product*; value: *Sales incl VAT*.
+Last days with sales: 31 Jan, 28 Feb, 31 Mar, 30 Apr.
+
+![A5](screenshots/part2/b12_a5.png)
+
+*Figure 50 – A5: category × month-end, with the product level expanded.*
+
+**A6 – Sales incl. VAT to customers in the North, week 6 of 2025, by product family, drill-down to product.**
+Filters `Year = 2025`, `Week = 6`, `Zone = Norte`. The sample has no invoice in week 6 (the
+invoices are dated 31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May), so the page is empty; the figure shows the
+same page for week 5 (1 982.51 €), which proves the drill-down.
+
+![A6](screenshots/part2/b12_a6.png)
+
+*Figure 51 – A6: product family → product, North, shown for week 5 (week 6 has no sales).*
+
+**A7 – Sales for the first four months of 2025 by customer and product, roll-up only to customer type.**
+Filters `Year = 2025`, `Month = "January, February, March, April"`. Rows: hierarchy *Customer type*; columns/second level: product.
+Total **45 683,18€**; the customer type with the most sales is "Cliente Final" (27 080,91 €).
+
+![A7](screenshots/part2/b12_a7.png)
+
+*Figure 52 – A7: customer type → customer × product.*
+
+**A8 – VAT invoiced in spring 2025, by customer city and product family.**
+Filter `Season` to Spring and `Year` to 2025. Total VAT **3 946,80 €**; Bairro Alem Rio has the most VAT (532,68 €).
+
+![A8](screenshots/part2/b12_a8.png)
+
+*Figure 53 – A8: customer city × product family, VAT.*
+
+**A10 – Sales incl. VAT and quantities at weekends, Q2 2025, families Acessórios, Amplificadores and Teclados,
+by supplier zone (drill to supplier) and customer zone (drill to customer).**
+Filters `Year = 2025`, `Quarter = 2`, `WeekDay = "Sunday" and "Saturday"`, `FamilyName in (...)`. Rows: *Supplier zone*; columns:
+*Zone-Customer*. The sample has no sales at weekends: all invoice dates are working days (Fri, Fri, Mon, Wed,
+Thu), and the families Amplificadores and Teclados do not exist in the data, so the result is empty. The figure shows the same page without these two filters.
+
+![A10](screenshots/part2/b12_a10.png)
+
+*Figure 54 – A10: supplier zone and customer zone, Q2 2025, without the weekend and family filters.*
+
+### 9.3 Own analyses
+
+**P1 – Sales over time by customer zone (simple).** Column chart on the *Date* hierarchy
+(Year → Quarter → Month → Day) with the customer zone as legend. Sales concentrate on the invoice dates
+(31 Jan, 28 Feb, 31 Mar, 30 Apr and 1 May). Norte leads in February; Sul grows from January to
+April.
+
+![P1](screenshots/part2/Own_Analysis_1.png)
+
+*Figure 55 – P1: sales incl. VAT by month and customer zone.*
+
+**P2 – Sales by department, role and employee (medium).** Column chart on the *Organisation* hierarchy,
+with drill-down from department to employee. Administrativo sells the most (20 984,78 € incl. VAT), followed by Direcção
+(17 072,40 €) and Armazenagem (10 301,25 €).
+
+![P2](screenshots/part2/Own_Analysis_2.png)
+
+*Figure 56 – P2: sales incl. VAT by Department → Role → Employee.*
+
+**P3 – Sales share by classification and family (simple).** Treemap on the hierarchy
+*Classification → Family*. Instrumentos accounts for the large majority of sales; Aparelhos, Acessórios, Pilhas
+and Peças share the rest.
+
+![P3](screenshots/part2/Own_Analysis_3.png)
+
+*Figure 57 – P3: share of sales incl. VAT by classification and family.*
+
+**P4 – Product category mix inside each customer zone (medium).** 100 % stacked columns: axis `Zone`, legend
+`CategoryName`. Cordas make up most of the sales in every zone; Norte is the only zone with a large share
+of Leitor de Mp3, and Espanha has no Membranas.
+
+![P4](screenshots/part2/Own_Analysis_4.png)
+
+*Figure 58 – P4: category mix by customer zone.*
+
+**P5 – Quantity sold vs sales value by customer type (complex).** Scatter chart with units sold on the x axis,
+sales incl. VAT on the y axis and one bubble per customer, coloured by type (Cliente Final, Revendedor,
+Funcionário). It shows that a few high-value items matter more than the high-volume cheap items.
+
+![P5](screenshots/part2/Own_Analysis_5.png)
+
+*Figure 59 – P5: units sold vs sales by customer type.*
+
+### 9.4 Check of the results
+
+| Analysis | Power BI | SQL on the Data Mart |
+|---|---|---|
+| A5 sales on the last day of each month, 2025 | 45 683,18 | same |
+| A6 North, week 6 / week 5 | empty / 1 982,51 | same |
+| A7 January–April total / Cliente Final | 45 683,18 / 27 080,91 | same |
+| A8 VAT, spring 2025 / Bairro Alem Rio | 3 946,80 / 532,68 | same |
+| A10 weekends, Q2 2025 | empty | same |
+| P2 Administrativo / Direcção / Armazenagem (incl. VAT) | 20 984,78 / 17 072,40 / 10 301,25 | same |
+
+## 10. Conclusions
+
+The Integration Services project loads the MoreRhythm data mart from an empty server in one run of the master
+package, and every later run only processes what changed in the source. The tests on new databases gave the
+expected result: 26 source customers become 23 after the de-duplication, all 93 invoice lines reach `FactSales`
+with their shipping share and EUR amounts (shipping 982.895, sales incl. VAT 48 358.43), no fact row points to a
+missing dimension row, and a second run without changes extracts, inserts and updates nothing.
+
+The main decisions of Part 1 were kept: a Staging Area with error tables for rejected rows, fuzzy matching to remove
+duplicate customers, shipping allocated in proportion to the line totals, the euro as standard currency with the
+rate of the invoice date, and slowly changing dimensions (Type 1 and Type 2). No absolute path is used: servers,
+databases and the project folder come from project parameters.
+
+The Power BI analyses answer the questions of the brief and the team's own questions, and their totals were checked
+against SQL queries on the Data Mart. Some required analyses are empty in this sample (no sales in week 6 or at
+weekends); the report shows them with the filters relaxed to prove that the pages work.
