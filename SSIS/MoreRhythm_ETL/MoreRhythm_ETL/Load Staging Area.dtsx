@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0"?>
-<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+<DTS:Executable
+  DTS:DelayValidation="True" xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/3/2026 3:58:44 AM"
   DTS:CreationName="Microsoft.Package"
@@ -131,6 +132,7 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\End Run Log"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -155,6 +157,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Customers"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -2184,6 +2187,7 @@ WHERE   CAST(CAST(c.last_update_date AS datetime) + CAST(c.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Employees"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -2830,6 +2834,7 @@ WHERE   CAST(CAST(e.last_update_date AS datetime) + CAST(e.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Invoice Lines"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -4255,6 +4260,7 @@ WHERE   CAST(CAST(e.last_update_date AS datetime) + CAST(e.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Invoices"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -5983,6 +5989,7 @@ WHERE   CAST(CAST(e.last_update_date AS datetime) + CAST(e.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Products"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -7388,6 +7395,7 @@ WHERE   COALESCE(CAST(CAST(p.last_update_date AS datetime) + CAST(p.last_update_
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Extract Suppliers"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -8355,6 +8363,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Get Watermarks"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -8392,6 +8401,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Start Run Log"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -8414,6 +8424,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Truncate Staging"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -8431,6 +8442,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Cleanse Staging"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="A8: corrections and flags (rules of section 7.1)"
@@ -8455,6 +8467,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Prepare Customer Matching"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="A9: standardise customers into stg_CustomerMatchBase"
@@ -8479,6 +8492,7 @@ WHERE   CAST(CAST(s.last_update_date AS datetime) + CAST(s.last_update_time AS d
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Fuzzy Group Customers"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="A9: groups customers with the same zip code and a similar name (0.80)"
@@ -9137,6 +9151,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Match Customers"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="A9: rules M1/M2, groups, survivor, CustomerDuplicate_Lookup, re-key"
@@ -9161,6 +9176,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load Currency Rates"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="A10: Files\CurrencyRates.csv -&gt; stg_CurrencyRate"
@@ -9468,6 +9484,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Allocate Shipping and EUR"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="A10: rate per invoice, shipping per line, EUR measures"
@@ -9492,6 +9509,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Update Watermarks"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -9668,6 +9686,7 @@ WHERE  Matchable = 1 AND CustomerNameNorm IS NOT NULL AND ZipCode IS NOT NULL AN
       </DTS:Variables>
       <DTS:Executables>
         <DTS:Executable
+  DTS:DelayValidation="True"
           DTS:refId="Package.EventHandlers[OnError]\Mark Run Failed"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"

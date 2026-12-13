@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0"?>
-<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+<DTS:Executable
+  DTS:DelayValidation="True" xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/3/2026 3:59:22 AM"
   DTS:CreationName="Microsoft.Package"
@@ -727,6 +728,7 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Is DimDate Empty?"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -1133,6 +1135,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+  DTS:DelayValidation="True"
       DTS:refId="Package\Load DimDate"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
