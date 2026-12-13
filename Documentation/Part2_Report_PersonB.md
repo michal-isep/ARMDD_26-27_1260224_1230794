@@ -22,6 +22,7 @@ These dimensions describe calendar and currency standards, which do not change, 
 - It is loaded **only if the table is empty** (an Execute SQL Task counts the rows and a precedence constraint skips the data flow otherwise), so the package can run any number of times without duplicating rows.
 
 ![Load DimDate](<screenshots/part2/Load DimDate.png>)
+
 *Figure X – Control flow `Load Temporal Dimensions.*
 
 **DimCurrency.** The data flow reads `stg_Currency` (ISO code, name, symbol: EUR – Euro – €, GBP – Pound sterling – £). A **Lookup** on `DimCurrency` by `CurrencyCode` separates the rows:
@@ -31,6 +32,7 @@ These dimensions describe calendar and currency standards, which do not change, 
 Since a currency never changes, there is no update path. Supporting a new currency only requires a new row in `stg_Currency`.
 
 ![Load DimCurrency](<screenshots/part2/Load DimCurrency.png>)
+
 *Figure Y: Data flow `Load DimCurrency`.*
 
 #### 6.3 Slowly Changing Dimensions
@@ -53,6 +55,7 @@ The data flow works as follows:
 5. After the *Union All*, *Set New Record Effective Date* sets `EffectiveDate` and `IsCurrent = 1` (and `ExpiredDate = NULL`) of the new rows, a *Data Conversion* aligns the data types with the dimension, and *Insert into DimProduct* writes them.
 
 ![Load DimProduct](<screenshots/part2/Load DimProduct.png>)
+
 *Figure Z: Data flow `Load DimProduct` with the SCD transformation.*
 
 **Other SCD dimensions.** DimCustomer, DimSupplier and DimEmployee follow exactly the same pattern, each with its own business key and attribute classification:
@@ -76,12 +79,19 @@ Particularities:
 | Type 2 change | old row with `IsCurrent = 0` and `ExpiredDate`, new row with `IsCurrent = 1` | ✔ |
 
 ![Load 1st Run](<screenshots/part2/1st Run.png>)
+
 *Figure A: 1st run (full load)*
-![Load 2nd run](<screenshots/part2/2nd run.png>)
+
+![Load 2nd run](<screenshots/part2/2nd Run.png>)
+
 *Figure B: 2nd run, nothing changed *
+
 ![Load Type 1 change](<screenshots/part2/Type 1 change.png>)
+
 *Figure C: Type 1 change*
+
 ![Load Type 2 change](<screenshots/part2/Type 2 change.png>)
+
 *Figure D: Type 2 change*
 
 ## 7. Fact Loading
@@ -110,6 +120,7 @@ This makes the load **incremental and idempotent**: a second run without changes
 ### 7.2 FactCurrencyRate
 
 ![Load FactCurrencyRate](<screenshots/part2/Load FactCurrencyRate.png>)
+
 *Figure E: Data flow `Load FactCurrencyRate`.*
 
 | Step | Component | What it does |
@@ -136,6 +147,7 @@ The source query joins three staging tables:
 - `stg_Products`: used **only to obtain the `SupplierID`** of the product, because the supplier is not stored in the invoice.
 
 ![Load FactSales](<screenshots/part2/Load FactSales.png>)
+
 *Figure F: Data flow `Load FactSales`*
 
 **Surrogate key lookups**
@@ -169,10 +181,15 @@ The source query joins three staging tables:
 | 2nd run, nothing changed | 0 inserted, 0 updated | ✔ |
 
 ![Load 1st Run FactSales](<screenshots/part2/1st Run FactSales.png>)
+
 *Figure G: FactSales rows (1st run)*
+
 ![Load 1st Run FactCurrencyRate](<screenshots/part2/1st Run.png>)
+
 *Figure H: FactCurrencyRate rows (1st run FactCurrencyRate)*
+
 ![2nd Run FactSales](<screenshots/part2/2nd Run FactSales.png>)
+
 *Figure I: 2nd run, nothing changed (FactSales)*
 
 
